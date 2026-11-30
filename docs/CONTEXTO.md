@@ -1,3 +1,4 @@
+```markdown
 # Contexto de Desenvolvimento: CVRP via Scatter Search (Atividade T2)
 
 ## 1. Visão Geral do Projeto
@@ -13,6 +14,11 @@ Implementação da meta-heurística **Scatter Search** em Python para resolver o
   4. O número total de rotas ativas não pode ultrapassar $K$.
 - **Função Objetivo:** Minimizar a distância total percorrida. Convenção `EUC_2D` da CVRPLIB aplica arredondamento para o inteiro mais próximo: $\lfloor d_{ij} + 0.5 \rfloor$.
 
+### Decisões de Arquitetura e Identidade do Projeto
+- **Simplicidade explicável e fidelidade ao Scatter Search:** Em vez de misturar múltiplas heurísticas aleatórias na geração inicial, o Método 1 usa um único gerador sistemático e 100% determinístico baseado em varredura polar proporcional ao número de clientes $n$.
+- **Separação de responsabilidades (Reparo no Método 2):** O Método 1 permite a criação de veículos fictícios provisórios ($> K$) quando a capacidade aperta, delegando o reparo estrutural para a Fase 1 do Método 2 (`improvement.py`), que também será reaproveitado após a Combinação (Método 5).
+- **Reparo barato + filtro por diversidade:** Em instâncias com ocupação extrema (>98%), soluções que continuam inviáveis após o reparo leve são descartadas, confiando no tamanho da população inicial $P$ para suprir soluções viáveis suficientes para o `RefSet`.
+
 ---
 
 ## 2. Estrutura de Diretórios do Repositório
@@ -23,24 +29,31 @@ cvrp-scattersearch/
 │   │   ├── A/ (27 instâncias .vrp)
 │   │   ├── B/ (23 instâncias .vrp)
 │   │   └── F/ (3 instâncias .vrp)
+│   ├── toy/
+│   │   └── toy-n9-k3.vrp (Instância didática criada para validação passo a passo)
 │   └── instances_summary.csv (Gerado e validado)
 ├── docs/
 ├── experiments/
 │   ├── calibration.py
+│   ├── check_repair_all.py (Validação do Método 1 + Reparo nas 53 instâncias)
+│   ├── debug_diversification.py (Testes unitários/visuais do Método 1)
+│   ├── debug_improvement.py (Testes passo a passo do Método 2)
 │   └── runner.py
-├── scatter_search/ (ou src/scatter_search/)
-│   ├── combination.py
-│   ├── diversification.py
-│   ├── improvement.py
-│   ├── refset.py
-│   ├── scatter_search.py
-│   └── subset_generation.py
 └── src/
-    └── cvrp/
-        ├── instance_reader.py
-        └── models.py
+    ├── cvrp/
+    │   ├── instance_reader.py
+    │   └── models.py
+    └── scatter_search/
+        ├── combination.py
+        ├── diversification.py
+        ├── improvement.py
+        ├── refset.py
+        ├── scatter_search.py
+        └── subset_generation.py
 
 ```
+
+*Ambiente de execução:* Windows (PowerShell), executando módulos a partir da raiz do repositório via `python -m experiments.<nome_do_script>`.
 
 ---
 
@@ -74,39 +87,67 @@ Estruturas de dados otimizadas para $O(1)$ na avaliação de movimentos e $O(n)$
 ### 3.3. `experiments/runner.py` (Validação de Instâncias Concluída)
 
 * Leitura recursiva (`rglob("*.vrp")`) validada nas **53 instâncias** (Sets A, B e F) com `STATUS = OK`.
-* **Insight crítico dos dados:** Muitas instâncias possuem folga de capacidade extremamente apertada (ex: `B-n57-k7` com **99,6%** de ocupação da frota, `A-n45-k6` com **98,8%**, `B-n45-k6` com **98,7%**). Construtores e operadores de combinação precisam lidar com empacotamento restrito em $K$ veículos.
+* **Insight crítico dos dados:** Muitas instâncias possuem folga de capacidade extremamente apertada (ex: `B-n57-k7` com **99,6%** de ocupação da frota, `A-n45-k6` com **98,8%**, `B-n45-k6` com **98,7%**).
 
-### 3.4. `scatter_search/diversification.py` (Código Base Em Análise - Falta Integrar/Testar)
+### 3.4. `src/scatter_search/diversification.py` — Método 1 (Concluído e Validado)
 
-* Função principal: `generate_diverse_population(instance, pop_size=40, seed=42) -> List[Solution]`.
-* Combina 3 heurísticas construtivas (`generate_sweep_solution`, `generate_SeedCluster_solution` com ordenação First-Fit Decreasing perturbada, e `generate_grasp_nn_solution`) + reparador `_try_pack_customers` com troca `1-1` entre rotas para garantir viabilidade em instâncias com >98% de ocupação + filtro de unicidade por assinatura de arcos (`frozenset(sol.get_arcs())`).
+Implementação determinística e sistemática baseada em varredura polar com corte direto por cliente:
+
+* `get_polar_angles(instance, verbose=False)`: Ordena os clientes no ciclo trigonométrico padrão $[0^\circ, 360^\circ)$ em sentido anti-horário (Q1 $\to$ Q2 $\to$ Q3 $\to$ Q4).
+* `get_start_indices(num_customers, proportion=0.5)`: Seleciona $m = \min(n, \max(1, \lfloor \text{proportion} \cdot n \rfloor))$ clientes igualmente espaçados no anel polar como pontos de partida. Isso evita desperdício de cortes em quadrantes vazios quando o depósito não é central (como observado na `A-n32-k5`).
+* `build_solution_from_order(customer_order, instance)`: Aloca clientes sequencialmente mantendo coesão angular; ao atingir $K$ veículos abertos, tenta reaproveitar folga no veículo real mais próximo antes de abrir veículo fictício provisório ($> K$).
+* `generate_diverse_population(instance, proportion=0.5, verbose=False) -> List[Solution]`: Gera população inicial $P$ filtrando soluções duplicadas por `frozenset(sol.get_arcs())`.
+
+### 3.5. `src/scatter_search/improvement.py` — Método 2 (Em Andamento)
+
+Estruturado em duas fases (Reparo + Busca Local):
+
+* **Fase 1 — Reparo (`repair_solution`) [Concluída e Validada nas 53 instâncias]:**
+* Esvazia a rota extra mais leve tentando acomodar seus clientes (do mais pesado ao mais leve) em 3 níveis progressivos:
+1. `_try_direct_insert`: Encaixe direto na melhor posição (`_best_insertion`) de uma rota com folga.
+2. `_try_make_room_relocate`: Move 1 cliente entre duas rotas reais (`1-0`) para abrir espaço.
+3. `_try_lighten_extra`: Troca o cliente pesado da rota extra por um cliente estritamente mais leve de uma rota real (redução estrita de carga garante convergência sem loops).
+
+
+* **Resultado da validação (`experiments/check_repair_all.py`, `proportion=0.5`):**
+* Tempo total nas 53 instâncias (Método 1 + Reparo): **0,48s**.
+* **0 instâncias zeradas**; 52 de 53 instâncias com $\ge 10$ soluções viáveis únicas (apenas `A-n34-k5` teve 9/9 viáveis únicas).
+* Recuperação em instâncias críticas: `B-n57-k7` (0/28 $\to$ 19/28), `A-n45-k6` (0/22 $\to$ 21/22), `A-n61-k9` (0/30 $\to$ 28/30), `B-n64-k9` (0/31 $\to$ 30/31), `F-n135-k7` (32/67 $\to$ 67/67).
+
+
+
+
+* **Fase 2 — Operadores de Busca Local [Código Inserido — Pendente de Revisão Conceitual e Testes]:**
+* Intra-rota: `two_opt_route` e `apply_two_opt` (First-Improvement, $\Delta$ em $O(1)$).
+* Entre-rotas: `relocate_inter_route` (`1-0`) e `swap_inter_route` (`1-1`) (First-Improvement, $\Delta$ em $O(1)$ com checagem de capacidade $Q$, atualização incremental *in-place*).
+* **Pendente:** Revisar e entender linha a linha a lógica dos três operadores (`2-opt`, `Relocate`, `Swap`), rodar a auditoria de custo incremental vs. exato em `experiments/debug_improvement.py` e implementar o orquestrador VND (`improve_solution`).
+
+
 
 ---
 
 ## 4. Ponto de Parada e Próximos Passos (Roadmap)
 
-1. **[PRÓXIMO PASSO IMEDIATO] Testar `diversification.py` ou Implementar o Método 2 (`scatter_search/improvement.py`):**
-* Criar busca local (VND / First-Improvement ou Best-Improvement) combinando movimentos:
-* **Intra-rota:** `2-opt`, `Or-opt` (realocação de 1 ou 2 clientes na mesma rota).
-* **Entre-rotas (Inter-route):** `Relocate` (1-0) e `Swap` (1-1) respeitando a capacidade $Q$ (usando avaliação incremental $\Delta$ em $O(1)$ via `instance.dist_list` e `instance.demand_list`).
+1. **[PRÓXIMO PASSO IMEDIATO] Revisar e Finalizar o Método 2 (`src/scatter_search/improvement.py`):**
+* Destrinchar passo a passo o funcionamento real no código dos 3 operadores já inseridos (`two_opt_route`, `relocate_inter_route` e `swap_inter_route`), possivelmente usando a instância toy `toy-n9-k3.vrp` com prints.
+* Executar `experiments/debug_improvement.py` para validar auditoria (`incremental == exact` e `is_feasible == True`) e medir o ganho de gap.
+* Implementar a função orquestradora `improve_solution(solution, instance)` encadeando **Fase 1 (Reparo)** $\to$ **Fase 2 (VND combinando `2-opt`, `Relocate` e `Swap` até ótimo local)**.
 
 
+2. **Implementar Método 3 (`src/scatter_search/refset.py`):**
+* Construção e atualização do `RefSet` de tamanho $b = b_1 + b_2$ ($b_1$ melhores soluções por custo + $b_2$ soluções mais diversas via `sol.distance_to()`), com proteção `min(b, len(feasible_pop))` para casos como `A-n34-k5`.
 
 
-2. **Implementar Método 3 (`scatter_search/refset.py`):**
-* Construção e atualização do `RefSet` de tamanho $b = b_1 + b_2$ ($b_1$ melhores soluções por custo + $b_2$ soluções mais diversas usando `sol.distance_to()`).
-
-
-3. **Implementar Método 4 (`scatter_search/subset_generation.py`):**
+3. **Implementar Método 4 (`src/scatter_search/subset_generation.py`):**
 * Geração de pares de soluções do `RefSet` (controlando pares já combinados para evitar retrabalho).
 
 
-4. **Implementar Método 5 (`scatter_search/combination.py`):**
-* Combinação estruturada de soluções-pai (preservando arcos comuns e utilizando reparo de capacidade para manter $\le K$ veículos) seguida pelo Método de Melhoramento.
+4. **Implementar Método 5 (`src/scatter_search/combination.py`):**
+* Combinação estruturada de soluções-pai (preservando arcos comuns; rotas excedentes que surgirem serão reparadas pelo próprio Método 2).
 
 
-5. **Orquestrador e Experimentos (`scatter_search/scatter_search.py`, `calibration.py`, `runner.py`):**
-* Loop principal do Scatter Search, calibração de parâmetros e bateria de testes nas 53 instâncias comparando com `CVRPLIB_BKS`.
+5. **Orquestrador e Experimentos (`src/scatter_search/scatter_search.py`, `calibration.py`, `runner.py`):**
+* Loop principal do Scatter Search, calibração de parâmetros (incluindo `proportion` do Método 1 e tamanhos $b_1, b_2$ do `RefSet`) e bateria de testes nas 53 instâncias comparando com `CVRPLIB_BKS`.
 
 
 
