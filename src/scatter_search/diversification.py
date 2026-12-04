@@ -29,7 +29,6 @@ def get_polar_angles(instance: CVRPInstance, verbose: bool = False) -> List[Tupl
 
     return angles
 
-
 def get_start_indices(num_customers: int, proportion: float = 0.5) -> List[int]:
     """
     Escolhe índices de clientes igualmente espaçados no anel polar,
@@ -37,7 +36,6 @@ def get_start_indices(num_customers: int, proportion: float = 0.5) -> List[int]:
     """
     num_cuts = min(num_customers, max(1, int(num_customers * proportion)))
     return [int(i * num_customers / num_cuts) for i in range(num_cuts)]
-
 
 def build_solution_from_order(
     customer_order: List[int],
@@ -91,7 +89,6 @@ def build_solution_from_order(
     sol = Solution(routes)
     sol.evaluate(instance)
     return sol
-
 
 def generate_diverse_population(
     instance: CVRPInstance,
