@@ -2,7 +2,7 @@ from typing import List, Tuple
 from src.cvrp.models import CVRPInstance, Route, Solution
 
 
-def _best_insertion(route: Route, cust: int, instance: CVRPInstance) -> Tuple[int, int]:
+def best_insertion(route: Route, cust: int, instance: CVRPInstance) -> Tuple[int, int]:
     """
     Encontra a posição em 'route' que gera o menor aumento de distância (delta)
     ao inserir o cliente 'cust'. Retorna (menor_delta, melhor_posicao).
@@ -39,7 +39,7 @@ def _try_direct_insert(cust: int, routes: List[Route], instance: CVRPInstance) -
 
     for r in routes:
         if r.load + q_c <= Q:
-            delta, pos = _best_insertion(r, cust, instance)
+            delta, pos = best_insertion(r, cust, instance)
             if delta < best_delta:
                 best_delta = delta
                 best_route = r
@@ -75,11 +75,11 @@ def _try_make_room_relocate(cust: int, routes: List[Route], instance: CVRPInstan
                 r1.customers.pop(idx_a)
                 r1.load -= q_a
 
-                _, pos_a = _best_insertion(r2, a, instance)
+                _, pos_a = best_insertion(r2, a, instance)
                 r2.customers.insert(pos_a, a)
                 r2.load += q_a
 
-                _, pos_c = _best_insertion(r1, cust, instance)
+                _, pos_c = best_insertion(r1, cust, instance)
                 r1.customers.insert(pos_c, cust)
                 r1.load += q_c
                 return True
@@ -118,7 +118,7 @@ def _try_lighten_extra(
     a = r1.customers.pop(idx_a)
     r1.load -= q_a
 
-    _, pos_c = _best_insertion(r1, cust, instance)
+    _, pos_c = best_insertion(r1, cust, instance)
     r1.customers.insert(pos_c, cust)
     r1.load += q_c
 
@@ -428,3 +428,71 @@ def swap_inter_route(
             break
 
     return improved_any
+
+def _two_opt_in_place(sol: Solution, instance: CVRPInstance, verbose: bool = False) -> bool:
+    """Executa 2-opt in-place em todas as rotas da solução."""
+    improved_any = False
+    for idx, route in enumerate(sol.routes, start=1):
+        before = route.cost
+        if two_opt_route(route, instance):
+            improved_any = True
+            if verbose:
+                print(f"    [2-opt] R{idx}: {before} -> {route.cost} (delta={route.cost - before})")
+
+    if improved_any:
+        sol.total_cost = sum(r.cost for r in sol.routes)
+        sol.invalidate_cache()
+    return improved_any
+
+def vnd_local_search(
+    sol: Solution,
+    instance: CVRPInstance,
+    verbose: bool = False,
+) -> Solution:
+    """
+    Fase 2 do Método 2: Variable Neighborhood Descent (Hansen & Mladenović, 2001).
+    Explora N1 (2-opt) -> N2 (Relocate 1-0) -> N3 (Swap 1-1) até ótimo local conjunto.
+    """
+    neighborhoods = [
+        ("2-opt", _two_opt_in_place),
+        ("Relocate", relocate_inter_route),
+        ("Swap", swap_inter_route),
+    ]
+
+    k = 0
+    while k < len(neighborhoods):
+        name, operator = neighborhoods[k]
+        if operator(sol, instance, verbose=verbose):
+            k = 0  # Houve melhora: reinicia na vizinhança mais barata (2-opt)
+        else:
+            k += 1  # Ótimo local em N_k: avança para a próxima vizinhança
+
+    return sol
+
+
+def improve_solution(
+    solution: Solution,
+    instance: CVRPInstance,
+    verbose: bool = False,
+) -> Solution:
+    """
+    Método 2 completo do Scatter Search:
+    Fase 1 (Reparo de inviabilidade de frota) -> Fase 2 (Busca Local via VND).
+    Retorna uma nova Solution sem alterar a original.
+    """
+    sol = repair_solution(solution, instance, verbose=verbose)
+
+    # Se continuou inviável após o reparo, não desperdiça busca local
+    if not sol.is_feasible(instance):
+        return sol
+
+    # Garante custos consistentes antes das atualizações incrementais O(1)
+    sol.evaluate(instance)
+
+    cost_before = sol.total_cost
+    vnd_local_search(sol, instance, verbose=verbose)
+
+    if verbose:
+        print(f"  [VND] Total: {cost_before} -> {sol.total_cost} (ganho={cost_before - sol.total_cost})")
+
+    return sol    

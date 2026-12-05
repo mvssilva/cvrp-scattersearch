@@ -1,0 +1,860 @@
+\documentclass[aspectratio=169, 9pt, xcolor={table}]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage[lining]{nunito}
+\renewcommand{\sfdefault}{Nunito-TLF}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+% ==============================================================================
+% PALETA DE CORES (AZUL PRINCIPAL + VERDE SECUNDÁRIO + NEUTROS)
+% ==============================================================================
+\definecolor{BluePrimary}{HTML}{1976D2}
+\definecolor{BlueLight}{HTML}{2196F3}
+\definecolor{GreenSecondary}{HTML}{43A047}
+\definecolor{CoralSoft}{HTML}{F28B82}
+\definecolor{CharcoalPrimary}{HTML}{1F2937}
+\definecolor{GrayMedium}{HTML}{6B7280}
+\definecolor{BgSubtle}{HTML}{F3F4F6}
+\definecolor{BorderSubtle}{HTML}{E5E7EB}
+
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.8cm, text margin right=0.8cm}
+
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=CharcoalPrimary, bg=white}
+\setbeamercolor{frametitle}{fg=CharcoalPrimary, bg=white}
+\setbeamercolor{framesubtitle}{fg=GrayMedium}
+\setbeamercolor{structure}{fg=BluePrimary}
+\setbeamercolor{item}{fg=BluePrimary}
+\setbeamercolor{block title}{fg=CharcoalPrimary, bg=BorderSubtle!60}
+\setbeamercolor{block body}{fg=CharcoalPrimary, bg=BgSubtle}
+
+% Tipografia mais leve, limpa e proporcional (família Nunito)
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamerfont{frametitle}{size=\large, series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\scriptsize, series=\mdseries}
+\setbeamerfont{block title}{size=\small, series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+\setbeamerfont{footnote}{size=\tiny}
+\setbeamerfont{itemize/enumerate body}{size=\small}
+\setbeamerfont{itemize/enumerate subbody}{size=\footnotesize}
+
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\tiny\textcolor{BluePrimary}{$\blacksquare$}}}
+\setbeamertemplate{itemize subitem}{\textcolor{GrayMedium}{--}}
+\setbeamertemplate{blocks}[default]
+
+% ==============================================================================
+% CABEÇALHO DO SLIDE (FRAMETITLE)
+% ==============================================================================
+\setbeamertemplate{frametitle}{
+    \vspace{0.22cm}
+    \ifx\insertframesubtitle\@empty\else
+        {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\MakeUppercase{\insertframesubtitle}}\par
+        \vspace{0.03cm}
+    \fi
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\par
+    \vspace{0.1cm}
+    \noindent\textcolor{BluePrimary}{\rule{1.2cm}{1.2pt}}\textcolor{BorderSubtle}{\rule{\dimexpr\textwidth-1.2cm\relax}{0.4pt}}
+    \vspace{0.08cm}
+}
+
+% ==============================================================================
+% RODAPÉ COMPACTO COM REFERÊNCIA + NUMERAÇÃO DE PÁGINA
+% ==============================================================================
+\newcommand{\currentref}{Ref.: Autor Fictício et al. (2024) --- arquivo\_referencia.pdf}
+\newcommand{\setref}[1]{\renewcommand{\currentref}{#1}}
+
+\setbeamertemplate{footline}{
+    \leavevmode
+    \hbox{%
+        \begin{beamercolorbox}[wd=\paperwidth, ht=2.2ex, dp=1.0ex, leftskip=0.8cm, rightskip=0.8cm]{normal text}%
+            \textcolor{BorderSubtle}{\rule{\dimexpr\paperwidth-1.6cm\relax}{0.4pt}}\par
+            \vspace{0.08cm}
+            \textcolor{GrayMedium}{\tiny \currentref}%
+            \hfill%
+            \textcolor{CharcoalPrimary}{\tiny\bfseries \insertframenumber}\textcolor{GrayMedium}{\tiny\ / \inserttotalframenumber}%
+        \end{beamercolorbox}%
+    }
+    \vspace{0.1cm}
+}
+
+% Comando auxiliar para o slide de Seção Atual (Sumário com destaque)
+\newcommand{\sectionsummary}[1]{%
+    \begin{frame}{Sumário}
+        \framesubtitle{Seção Atual}
+        \vspace{0.2cm}
+        \begin{itemize}
+            \setlength\itemsep{0.35cm}
+            \item[\ifnum#1=1\textcolor{BluePrimary}{\bfseries 01}\else\textcolor{GrayMedium!55}{01}\fi]
+                  \ifnum#1=1{\normalsize\bfseries\textcolor{BluePrimary}{O Problema (CVRP)}}\else{\normalsize\textcolor{GrayMedium!65}{O Problema (CVRP)}}\fi
+            \item[\ifnum#1=2\textcolor{BluePrimary}{\bfseries 02}\else\textcolor{GrayMedium!55}{02}\fi]
+                  \ifnum#1=2{\normalsize\bfseries\textcolor{BluePrimary}{A Meta-heurística (Scatter Search)}}\else{\normalsize\textcolor{GrayMedium!65}{A Meta-heurística (Scatter Search)}}\fi
+            \item[\ifnum#1=3\textcolor{BluePrimary}{\bfseries 03}\else\textcolor{GrayMedium!55}{03}\fi]
+                  \ifnum#1=3{\normalsize\bfseries\textcolor{BluePrimary}{Metodologia e Adaptação}}\else{\normalsize\textcolor{GrayMedium!65}{Metodologia e Adaptação}}\fi
+            \item[\ifnum#1=4\textcolor{BluePrimary}{\bfseries 04}\else\textcolor{GrayMedium!55}{04}\fi]
+                  \ifnum#1=4{\normalsize\bfseries\textcolor{BluePrimary}{Experimentos e Resultados}}\else{\normalsize\textcolor{GrayMedium!65}{Experimentos e Resultados}}\fi
+            \item[\ifnum#1=5\textcolor{BluePrimary}{\bfseries 05}\else\textcolor{GrayMedium!55}{05}\fi]
+                  \ifnum#1=5{\normalsize\bfseries\textcolor{BluePrimary}{Conclusões}}\else{\normalsize\textcolor{GrayMedium!65}{Conclusões}}\fi
+        \end{itemize}
+    \end{frame}
+}
+
+% ==============================================================================
+% INÍCIO DO DOCUMENTO
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% SLIDE 1: CAPA
+% ------------------------------------------------------------------------------
+\setref{}
+\begin{frame}
+    \vspace{0.6cm}
+    {\scriptsize\textcolor{GrayMedium}{UFES \quad\textcolor{BluePrimary}{|}\quad \textcolor{BluePrimary}{|}\quad META-HEURÍSTICAS 2026/2}}\par
+    \vspace{0.45cm}
+    {\huge\bfseries\textcolor{CharcoalPrimary}{Scatter Search para CVRP}}\par
+    \vspace{0.3cm}
+    {\normalsize\textcolor{GrayMedium}{Concepção, adaptação e análise experimental para o Roteamento de Veículos Capacitados}}\par
+    \vspace{0.45cm}
+    \textcolor{BluePrimary}{\rule{2.8cm}{1.5pt}}\par
+    \vspace{0.65cm}
+    {\small\textcolor{GrayMedium}{Alunos:} \textcolor{CharcoalPrimary}{Débora Azevedo e Marcos Silva}}\par
+    \vspace{0.15cm}
+    {\small\textcolor{GrayMedium}{Professora:} \textcolor{CharcoalPrimary}{Maria Claudia Silva Boeres} \quad\textcolor{BorderSubtle}{|}\quad \textcolor{CharcoalPrimary}{Atividade 3 (T2)}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 2: ROTEIRO / SUMÁRIO DA APRESENTAÇÃO
+% ------------------------------------------------------------------------------
+\setref{}
+\begin{frame}{Sumário da Apresentação}
+    \framesubtitle{Roteiro}
+    \vspace{0.35cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.18\textwidth}
+            \tikz[baseline=(c.base)]\node[circle, fill=CoralSoft, text=white, font=\footnotesize\bfseries, minimum size=0.6cm, inner sep=1pt](c){1};\par\vspace{0.18cm}
+            {\small\bfseries\textcolor{CharcoalPrimary}{O Problema}}\par\vspace{0.08cm}
+            {\scriptsize\textcolor{GrayMedium}{Revisão básica do CVRP.}}
+        \end{column}
+        \begin{column}{0.18\textwidth}
+            \tikz[baseline=(c.base)]\node[circle, fill=CoralSoft, text=white, font=\footnotesize\bfseries, minimum size=0.6cm, inner sep=1pt](c){2};\par\vspace{0.18cm}
+            {\small\bfseries\textcolor{CharcoalPrimary}{Scatter Search}}\par\vspace{0.08cm}
+            {\scriptsize\textcolor{GrayMedium}{Visão geral dos 5 passos.}}
+        \end{column}
+        \begin{column}{0.18\textwidth}
+            \tikz[baseline=(c.base)]\node[circle, fill=CoralSoft, text=white, font=\footnotesize\bfseries, minimum size=0.6cm, inner sep=1pt](c){3};\par\vspace{0.18cm}
+            {\small\bfseries\textcolor{CharcoalPrimary}{Metodologia}}\par\vspace{0.08cm}
+            {\scriptsize\textcolor{GrayMedium}{Adaptação completa ao CVRP.}}
+        \end{column}
+        \begin{column}{0.18\textwidth}
+            \tikz[baseline=(c.base)]\node[circle, fill=CoralSoft, text=white, font=\footnotesize\bfseries, minimum size=0.6cm, inner sep=1pt](c){4};\par\vspace{0.18cm}
+            {\small\bfseries\textcolor{CharcoalPrimary}{Resultados}}\par\vspace{0.08cm}
+            {\scriptsize\textcolor{GrayMedium}{Calibração, tabelas e gráficos.}}
+        \end{column}
+        \begin{column}{0.18\textwidth}
+            \tikz[baseline=(c.base)]\node[circle, fill=CoralSoft, text=white, font=\footnotesize\bfseries, minimum size=0.6cm, inner sep=1pt](c){5};\par\vspace{0.18cm}
+            {\small\bfseries\textcolor{CharcoalPrimary}{Conclusões}}\par\vspace{0.08cm}
+            {\scriptsize\textcolor{GrayMedium}{Síntese e próximos passos.}}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 3: SEÇÃO ATUAL 01
+% ------------------------------------------------------------------------------
+\setref{Ref.: Seção 01 --- O Problema (CVRP)}
+\sectionsummary{1}
+
+% ------------------------------------------------------------------------------
+% SLIDE 4: O PROBLEMA: CVRP
+% ------------------------------------------------------------------------------
+\setref{Ref.: Autor Fictício A (2020) --- definicao\_cvrp.pdf}
+\begin{frame}{O Problema: CVRP}
+    \framesubtitle{01 O Problema}
+    \begin{columns}[c, onlytextwidth]
+        \begin{column}{0.53\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.2cm}
+                \item \textbf{Definição:} [Texto padrão descrevendo a definição principal do problema].
+                \item \textbf{Restrição de visita:} [Texto padrão sobre a regra de atendimento dos clientes].
+                \item \textbf{Capacidade ($Q$):} [Texto padrão sobre o limite de carga dos veículos].
+                \item \textbf{Objetivo:} [Texto padrão sobre a função objetivo a ser minimizada].
+                \item \textbf{Complexidade:} [Texto padrão justificando o uso de meta-heurísticas].
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.44\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.76]
+                % Depósito central
+                \node[fill=CharcoalPrimary, minimum size=0.4cm, inner sep=0pt] (D) at (0,0) {};
+                % Rota 1 (Azul principal)
+                \node[circle, fill=BluePrimary, inner sep=2.2pt] (A1) at (-1.6, 1.4) {};
+                \node[circle, fill=BluePrimary, inner sep=2.2pt] (A2) at (-2.5, 0.3) {};
+                \node[circle, fill=BluePrimary, inner sep=2.2pt] (A3) at (-1.4, -0.5) {};
+                \draw[BluePrimary, thick] (D) -- (A1) -- (A2) -- (A3) -- (D);
+                % Rota 2 (Verde secundário)
+                \node[circle, fill=GreenSecondary, inner sep=2.2pt] (B1) at (1.3, 1.6) {};
+                \node[circle, fill=GreenSecondary, inner sep=2.2pt] (B2) at (2.5, 0.9) {};
+                \node[circle, fill=GreenSecondary, inner sep=2.2pt] (B3) at (1.9, -0.3) {};
+                \draw[GreenSecondary, thick] (D) -- (B1) -- (B2) -- (B3) -- (D);
+                % Rota 3 (Cinza médio tracejada)
+                \node[circle, fill=GrayMedium, inner sep=2.2pt] (C1) at (-0.9, -1.6) {};
+                \node[circle, fill=GrayMedium, inner sep=2.2pt] (C2) at (0.5, -1.9) {};
+                \node[circle, fill=GrayMedium, inner sep=2.2pt] (C3) at (1.5, -1.2) {};
+                \draw[GrayMedium, thick, dashed] (D) -- (C1) -- (C2) -- (C3) -- (D);
+            \end{tikzpicture}
+            \par\vspace{0.15cm}
+            {\scriptsize\textcolor{GrayMedium}{Esquema ilustrativo: depósito central (quadrado) e 3 rotas capacitadas}}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 5: SEÇÃO ATUAL 02
+% ------------------------------------------------------------------------------
+\setref{Ref.: Seção 02 --- A Meta-heurística (Scatter Search)}
+\sectionsummary{2}
+
+% ------------------------------------------------------------------------------
+% SLIDE 6: VISÃO GERAL: SCATTER SEARCH
+% ------------------------------------------------------------------------------
+\setref{Ref.: Glover, Laguna \& Martí (2000) --- scatter\_search\_base.pdf}
+\begin{frame}{Visão Geral: Scatter Search}
+    \framesubtitle{02 A Meta-heurística}
+    \centering
+    \vspace{0.1cm}
+    \includegraphics[width=0.92\textwidth, height=0.72\textheight, keepaspectratio]{fotos/5metodosSS.png}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 7: SEÇÃO ATUAL 03
+% ------------------------------------------------------------------------------
+\setref{Ref.: Seção 03 --- Metodologia e Adaptação}
+\sectionsummary{3}
+
+% ------------------------------------------------------------------------------
+% SLIDE 8: REPRESENTAÇÃO E ALGORITMO GERAL
+% ------------------------------------------------------------------------------
+\setref{Ref.: Autor Fictício B (2022) --- arquitetura\_algoritmo.pdf}
+\begin{frame}{Representação e Algoritmo Geral}
+    \framesubtitle{03 Metodologia e Adaptação}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Representação da Solução}
+                \begin{itemize}
+                    \setlength\itemsep{0.16cm}
+                    \item \textbf{Estrutura:} [Texto padrão sobre a estrutura de dados].
+                    \item \textbf{Função objetivo:} [Texto padrão sobre o cálculo do custo].
+                    \item \textbf{Viabilidade:} [Texto padrão sobre a condição de viabilidade].
+                    \item \textbf{Visualização:} [Inserir exemplo ilustrativo de solução].
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{Arquitetura da Implementação}
+                \begin{itemize}
+                    \setlength\itemsep{0.16cm}
+                    \item \textbf{Pseudocódigo:} [Inserir visão resumida em blocos].
+                    \item \textbf{Intensificação:} [Texto padrão sobre busca local].
+                    \item \textbf{Diversificação:} [Texto padrão sobre diversidade].
+                    \item \textbf{Código-fonte:} [Inserir link do repositório].
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9A: PASSO 1.1 - ORDENAÇÃO POLAR
+% ------------------------------------------------------------------------------
+\setref{Ref.: Autor Fictício C (2021) --- geracao\_diversificada.pdf}
+\begin{frame}{1. Geração Diversificada}
+    \framesubtitle{03 Metodologia \textperiodcentered\ Passo 1.1 --- Ordenação Polar}
+    \begin{columns}[c, onlytextwidth]
+        \begin{column}{0.52\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.2cm}
+                \item \textbf{Ângulo polar:} calculado via coordenadas cartesianas em relação ao depósito ($0^\circ$ a $360^\circ$).
+                \item \textbf{Ordenação:} clientes ordenados em sentido anti-horário (1º ao 4º quadrante).
+                \item \textbf{Diversificação determinística:} cada solução inicia a construção em um cliente diferente da sequência.
+                \item \textbf{Proporção de partidas:} controlada por parâmetro (atual: $50\%$, sujeito à calibração).
+                \item \textbf{Exemplo:} instância com 50 clientes $\rightarrow$ 25 pontos iniciais igualmente espaçados na ordem angular.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.45\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.76]
+                \draw[BorderSubtle, fill=BgSubtle, thick] (0,0) circle (2.3cm);
+                \draw[BorderSubtle, dashed] (0,0) circle (1.4cm);
+                % Setor destacado
+                \fill[BluePrimary!14] (0,0) -- (30:2.3cm) arc (30:-25:2.3cm) -- cycle;
+                \draw[BluePrimary, thick] (0,0) -- (30:2.3cm);
+                \draw[GrayMedium, dashed, thick] (0,0) -- (-25:2.3cm);
+                \draw[GrayMedium, dashed, thick] (0,0) -- (135:2.3cm);
+                \draw[GrayMedium, dashed, thick] (0,0) -- (225:2.3cm);
+                % Depósito
+                \node[fill=CharcoalPrimary, minimum size=0.34cm, inner sep=0pt] (D) at (0,0) {};
+                % Clientes no setor ativo
+                \node[circle, fill=BluePrimary, inner sep=2pt] (P1) at (18:1.3cm) {};
+                \node[circle, fill=BluePrimary, inner sep=2pt] (P2) at (0:1.9cm) {};
+                \node[circle, fill=BluePrimary, inner sep=2pt] (P3) at (-18:1.2cm) {};
+                \draw[BluePrimary, thick] (D) -- (P1) -- (P2) -- (P3) -- (D);
+                % Outros clientes
+                \foreach \ang/\rad in {65/1.6, 105/1.8, 165/1.2, 200/1.7, 275/1.6, 305/1.7} {
+                    \node[circle, fill=CharcoalPrimary, inner sep=1.9pt] at (\ang:\rad cm) {};
+                }
+            \end{tikzpicture}
+            \par\vspace{0.15cm}
+            {\scriptsize\textcolor{GrayMedium}{Varredura polar a partir de diferentes clientes iniciais}}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9B: PASSO 1.2 - VARREDURA BIDIRECIONAL
+% ------------------------------------------------------------------------------
+\setref{Ref.: Autor Fictício C (2021) --- geracao\_diversificada.pdf}
+\begin{frame}{1. Geração Diversificada}
+    \framesubtitle{03 Metodologia \textperiodcentered\ Passo 1.2 --- Varredura Bidirecional}
+    \begin{columns}[c, onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.2cm}
+                \item \textbf{Motivação:} em instâncias menores, um único sentido pode gerar um conjunto inicial $P$ reduzido.
+                \item \textbf{Requisito do Scatter Search:} $P$ deve ser maior que o $\text{RefSet}$ para garantir opções de qualidade e diversidade.
+                \item \textbf{Dois sentidos:} cada ponto inicial é varrido no sentido \textbf{anti-horário} e depois no \textbf{horário} (baixo custo).
+                \item \textbf{Impacto:} inverter o sentido altera os agrupamentos nas fronteiras entre rotas.
+                \item \textbf{Filtragem:} soluções duplicadas ou apenas invertidas (espelhadas) são descartadas de $P$.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.50\textwidth}
+            \centering
+            \begin{tikzpicture}[scale=0.92]
+                % === CÍRCULO ESQUERDO: ANTI-HORÁRIO ===
+                \begin{scope}[shift={(0,0)}]
+                    \draw[BorderSubtle, fill=BgSubtle, thick] (0,0) circle (1.35cm);
+                    % Setor agrupado anti-horário (30° a 145°)
+                    \fill[BluePrimary!14] (0,0) -- (30:1.35cm) arc (30:145:1.35cm) -- cycle;
+                    \draw[BluePrimary, thick] (0,0) -- (30:1.35cm);
+                    \draw[GrayMedium, dashed, thin] (0,0) -- (145:1.35cm);
+                    % Seta curva anti-horária
+                    \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (35:1.58cm) arc (35:140:1.58cm);
+                    % Depósito
+                    \node[fill=CharcoalPrimary, minimum size=0.26cm, inner sep=0pt] (DL) at (0,0) {};
+                    % Clientes agrupados no sentido anti-horário
+                    \node[circle, fill=BluePrimary, draw=white, line width=0.6pt, inner sep=2.4pt] (L0) at (30:0.95cm) {};
+                    \node[circle, fill=BluePrimary, inner sep=1.8pt] (L1) at (78:1.05cm) {};
+                    \node[circle, fill=BluePrimary, inner sep=1.8pt] (L2) at (128:0.88cm) {};
+                    \draw[BluePrimary, thick] (DL) -- (L0) -- (L1) -- (L2) -- (DL);
+                    % Demais clientes
+                    \foreach \ang/\rad in {178/0.98, 225/1.05, 275/0.85, 320/1.0, 352/0.82} {
+                        \node[circle, fill=CharcoalPrimary, inner sep=1.7pt] at (\ang:\rad cm) {};
+                    }
+                    \node[font=\scriptsize\bfseries, text=BluePrimary] at (0, -1.72) {Anti-horário};
+                \end{scope}
+
+                % === CÍRCULO DIREITO: HORÁRIO ===
+                \begin{scope}[shift={(3.55,0)}]
+                    \draw[BorderSubtle, fill=BgSubtle, thick] (0,0) circle (1.35cm);
+                    % Setor agrupado horário (30° a -75°)
+                    \fill[GreenSecondary!14] (0,0) -- (30:1.35cm) arc (30:-75:1.35cm) -- cycle;
+                    \draw[GreenSecondary, thick] (0,0) -- (30:1.35cm);
+                    \draw[GrayMedium, dashed, thin] (0,0) -- (-75:1.35cm);
+                    % Seta curva horária
+                    \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (25:1.58cm) arc (25:-70:1.58cm);
+                    % Depósito
+                    \node[fill=CharcoalPrimary, minimum size=0.26cm, inner sep=0pt] (DR) at (0,0) {};
+                    % Clientes agrupados no sentido horário
+                    \node[circle, fill=GreenSecondary, draw=white, line width=0.6pt, inner sep=2.4pt] (R0) at (30:0.95cm) {};
+                    \node[circle, fill=GreenSecondary, inner sep=1.8pt] (R1) at (352:0.82cm) {};
+                    \node[circle, fill=GreenSecondary, inner sep=1.8pt] (R2) at (320:1.0cm) {};
+                    \draw[GreenSecondary, thick] (DR) -- (R0) -- (R1) -- (R2) -- (DR);
+                    % Demais clientes
+                    \foreach \ang/\rad in {78/1.05, 128/0.88, 178/0.98, 225/1.05, 275/0.85} {
+                        \node[circle, fill=CharcoalPrimary, inner sep=1.7pt] at (\ang:\rad cm) {};
+                    }
+                    \node[font=\scriptsize\bfseries, text=GreenSecondary] at (0, -1.72) {Horário};
+                \end{scope}
+            \end{tikzpicture}
+            \par\vspace{0.12cm}
+            {\scriptsize\textcolor{GrayMedium}{Mesmo cliente inicial (destaque), agrupamentos distintos por sentido}}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9C: PASSO 1.3 - CONSTRUÇÃO E INVIABILIDADE
+% ------------------------------------------------------------------------------
+\setref{Ref.: Autor Fictício C (2021) --- geracao\_diversificada.pdf}
+\begin{frame}{1. Geração Diversificada}
+    \framesubtitle{03 Metodologia \textperiodcentered\ Passo 1.3 --- Construção e Inviabilidade}
+    \begin{columns}[c, onlytextwidth]
+        \begin{column}{0.55\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.2cm}
+                \item \textbf{Preenchimento sequencial:} acumula clientes na rota atual respeitando a capacidade $Q$.
+                \item \textbf{Nova rota:} quando não cabe e ainda há frota disponível ($< K$), abre um novo veículo.
+                \item \textbf{Reaproveitamento:} com os $K$ veículos abertos, tenta encaixar excedentes na rota mais próxima com folga.
+                \item \textbf{Tolerância à inviabilidade:} em instâncias muito apertadas, cria veículos extras provisórios em vez de descartar a solução.
+                \item \textbf{Ponte para o Passo 2:} soluções provisórias entram em $P$ e seguem para a rotina de reparo.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.42\textwidth}
+            \centering
+            \begin{tikzpicture}[
+                flowbox/.style={
+                    rectangle, rounded corners=2pt, draw=BorderSubtle, fill=BgSubtle, thick,
+                    text width=4.5cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+                    inner sep=6pt, minimum height=0.72cm
+                },
+                alertbox/.style={
+                    rectangle, rounded corners=2pt, draw=BluePrimary, fill=BluePrimary!8, thick,
+                    text width=4.5cm, align=center, font=\scriptsize\bfseries, text=CharcoalPrimary,
+                    inner sep=6pt, minimum height=0.72cm
+                },
+                nolabel/.style={right=2pt, font=\tiny, text=GrayMedium}
+            ]
+                \node[flowbox] (b1) {Cabe na rota atual?};
+                \node[flowbox, below=0.52cm of b1] (b2) {Há veículo real disponível?};
+                \node[flowbox, below=0.52cm of b2] (b3) {Há folga em outra rota real?};
+                \node[alertbox, below=0.52cm of b3] (b4) {Abre veículo extra provisório};
+
+                \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (b1) -- node[nolabel] {Não} (b2);
+                \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (b2) -- node[nolabel] {Não} (b3);
+                \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (b3) -- node[nolabel, text=BluePrimary] {Não} (b4);
+            \end{tikzpicture}
+            \par\vspace{0.15cm}
+            {\scriptsize\textcolor{GrayMedium}{Fluxo de decisão para alocação de cada cliente}}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 9D: PASSO 1.4 - SÍNTESE E VALIDAÇÃO PRELIMINAR
+% ------------------------------------------------------------------------------
+\setref{Ref.: Validação Preliminar --- Sets A, B e F (CVRPLib)}
+\begin{frame}{Geração Diversificada (População Inicial $P$)}
+    \framesubtitle{03 Metodologia \textperiodcentered\ Passo 1.4 --- Síntese e Validação Preliminar}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.44\textwidth}
+            {\small\bfseries\textcolor{BluePrimary}{Funcionamento do Método}}\par
+            \vspace{0.12cm}
+            \begin{itemize}
+                \footnotesize
+                \setlength\itemsep{0.14cm}
+                \item \textbf{Ordenação polar:} clientes ordenados pelo ângulo polar ($0^\circ$ a $360^\circ$) em relação ao depósito, via coordenadas euclidianas.
+                \item \textbf{Pontos de partida e sentidos:} início em clientes igualmente espaçados (50\% de $n$, a calibrar), varrendo nos sentidos anti-horário e horário para ampliar $P$.
+                \item \textbf{Construção e inviabilidade provisória:} preenchimento sequencial respeitando $Q$; ao atingir $K$ veículos, busca-se folga nas rotas ou criam-se veículos extras provisórios para o reparo seguinte.
+                \item \textbf{Filtragem:} soluções duplicadas ou apenas invertidas (espelhadas) são descartadas para manter estruturas distintas em $P$.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.54\textwidth}
+            {\small\bfseries\textcolor{BluePrimary}{Validação Preliminar nas 53 Instâncias}}\par
+            \vspace{0.12cm}
+            \renewcommand{\arraystretch}{1.28}
+            \setlength{\tabcolsep}{4pt}
+            \scriptsize
+            \begin{tabular}{@{}lr@{}}
+                \toprule
+                \rowcolor{BgSubtle}
+                \textbf{Métrica} & \textbf{Resultado} \\
+                \midrule
+                Tempo total (geração + reparo) & \textcolor{BluePrimary}{\textbf{0,60 s}} \\
+                Aproveitamento da varredura & \textcolor{GreenSecondary}{\textbf{2.407 / 2.684}} únicas (89,7\%) \\
+                Duplicadas descartadas & 277 (10,3\%) \\
+                Rotas extras recuperadas & \textcolor{GreenSecondary}{\textbf{846 / 881 (96,0\%)}} \\
+                Viáveis únicas por instância & \textcolor{BluePrimary}{\textbf{Média: 44,7}} (mín: 19 $|$ máx: 134) \\
+                Instâncias com menos de 10 viáveis & \textcolor{GreenSecondary}{\textbf{0 de 53}} \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+    \end{columns}
+    \vspace{0.24cm}
+    \noindent\begin{tikzpicture}
+        \node[
+            fill=BgSubtle,
+            text width=\dimexpr\textwidth-0.55cm\relax,
+            inner xsep=0.25cm,
+            inner ysep=0.16cm,
+            font=\scriptsize,
+            text=CharcoalPrimary,
+            anchor=west
+        ] (bar) at (0,0) {Todas as 53 instâncias geraram soluções viáveis distintas suficientes para a formação do Conjunto de Referência (RefSet), com baixo custo computacional.};
+        \fill[GreenSecondary] (bar.north west) rectangle ([xshift=2.5pt]bar.south west);
+    \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 10: PASSO 2 - MÉTODO DE MELHORAMENTO (PARTE 1)
+% ------------------------------------------------------------------------------
+\setref{Ref.: Autor Fictício D (2023) --- metodo\_melhoramento.pdf}
+\begin{frame}{2. Método de Melhoramento}
+    \framesubtitle{03 Metodologia • Passo 2 (Etapa de Viabilização)}
+    \begin{block}{Etapa 2.1 --- Viabilização da Solução (Reparo)}
+        \begin{itemize}
+            \setlength\itemsep{0.18cm}
+            \item \textbf{Tentativa 1:} [Texto padrão descrevendo a primeira tentativa de realocação].
+            \item \textbf{Tentativa 2:} [Texto padrão descrevendo a abertura de espaço entre rotas].
+            \item \textbf{Tentativa 3:} [Texto padrão descrevendo a troca direta de clientes].
+            \item \textbf{Critério de descarte:} [Texto padrão sobre o que ocorre se permanecer inviável].
+        \end{itemize}
+    \end{block}
+    \vspace{0.18cm}
+    {\footnotesize\textcolor{GrayMedium}{\textbf{Nota:} [Espaço reservado para observação adicional sobre a etapa de reparo.]}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 11: PASSO 2 - MÉTODO DE MELHORAMENTO (PARTE 2)
+% ------------------------------------------------------------------------------
+\setref{Ref.: Autor Fictício D (2023) --- busca\_local\_operadores.pdf}
+\begin{frame}{2. Método de Melhoramento}
+    \framesubtitle{03 Metodologia • Passo 2 (Etapa de Busca Local)}
+    \begin{block}{Etapa 2.2 --- Busca Local (Intensificação)}
+        \begin{itemize}
+            \setlength\itemsep{0.2cm}
+            \item \textbf{Operador 1 (ex.: 2-OPT):} [Texto padrão descrevendo o movimento intra-rota].
+            \item \textbf{Operador 2 (ex.: Swap):} [Texto padrão descrevendo a troca entre clientes].
+            \item \textbf{Operador 3 (ex.: Relocate):} [Texto padrão descrevendo a realocação de clientes].
+            \item \textbf{Fluxo de aplicação:} [Texto padrão sobre a ordem e critério de aceitação].
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 12: PASSO 3 - CONJUNTO DE REFERÊNCIA
+% ------------------------------------------------------------------------------
+\setref{Ref.: Autor Fictício E (2019) --- conjunto\_referencia.pdf}
+\begin{frame}{3. Conjunto de Referência}
+    \framesubtitle{03 Metodologia • Passo 3}
+    \centering
+    {\normalsize\bfseries\textcolor{CharcoalPrimary}{$\textcolor{BluePrimary}{\text{RefSet}} = \textcolor{BluePrimary}{b_1} + \textcolor{GreenSecondary}{b_2}$}}\par
+    \vspace{0.3cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{\textcolor{BluePrimary}{Melhores Soluções ($b_1$ --- Qualidade)}}
+                \begin{itemize}
+                    \setlength\itemsep{0.18cm}
+                    \item \textbf{Critério:} [Texto padrão sobre seleção por função objetivo].
+                    \item \textbf{Tamanho:} [Definir tamanho $b_1$].
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{\textcolor{GreenSecondary}{Soluções Mais Diversas ($b_2$ --- Diversidade)}}
+                \begin{itemize}
+                    \setlength\itemsep{0.18cm}
+                    \item \textbf{Métrica:} [Texto padrão sobre a distância entre soluções].
+                    \item \textbf{Tamanho:} [Definir tamanho $b_2$].
+                \end{itemize}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 13: PASSO 4 - GERAÇÃO DE SUBCONJUNTOS
+% ------------------------------------------------------------------------------
+\setref{Ref.: Autor Fictício F (2020) --- geracao\_subconjuntos.pdf}
+\begin{frame}{4. Geração de Subconjuntos}
+    \framesubtitle{03 Metodologia • Passo 4}
+    \vspace{0.2cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.31\textwidth}
+            \begin{block}{Subconjuntos de Pares}
+                \vspace{0.1cm}
+                [Texto padrão descrevendo a formação de pares no RefSet.]
+                \vspace{0.1cm}
+            \end{block}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \begin{block}{Subconjuntos Maiores}
+                \vspace{0.1cm}
+                [Texto padrão descrevendo triplas ou grupos maiores, se aplicável.]
+                \vspace{0.1cm}
+            \end{block}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \begin{block}{Regra de Novidade}
+                \vspace{0.1cm}
+                [Texto padrão sobre como evitar recombinações repetidas.]
+                \vspace{0.1cm}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 14: PASSO 5 - COMBINAÇÃO E CRITÉRIO DE PARADA
+% ------------------------------------------------------------------------------
+\setref{Ref.: Autor Fictício G (2021) --- combinacao\_parada.pdf}
+\begin{frame}{5. Combinação e Critério de Parada}
+    \framesubtitle{03 Metodologia • Passo 5}
+    \vspace{0.15cm}
+    \centering
+    \renewcommand{\arraystretch}{1.35}
+    \small
+    \begin{tabular}{p{0.6cm} p{3.8cm} p{8.4cm}}
+        \toprule
+        \rowcolor{BgSubtle}
+        \textbf{\#} & \textbf{Componente} & \textbf{Descrição Padrão} \\
+        \midrule
+        \textcolor{BluePrimary}{\bfseries 01} & \textbf{Operador de Combinação} & [Texto padrão descrevendo a fusão de soluções.] \\
+        \textcolor{BluePrimary}{\bfseries 02} & \textbf{Pós-processamento} & [Texto padrão sobre a chamada ao método de melhoramento.] \\
+        \textcolor{BluePrimary}{\bfseries 03} & \textbf{Atualização do RefSet} & [Texto padrão sobre atualização estática ou dinâmica.] \\
+        \textcolor{BluePrimary}{\bfseries 04} & \textbf{Critério de Parada} & [Texto padrão sobre limite de iterações ou tempo.] \\
+        \bottomrule
+    \end{tabular}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 15: SEÇÃO ATUAL 04
+% ------------------------------------------------------------------------------
+\setref{Ref.: Seção 04 --- Experimentos e Resultados}
+\sectionsummary{4}
+
+% ------------------------------------------------------------------------------
+% SLIDE 16: AMBIENTE E INSTÂNCIAS
+% ------------------------------------------------------------------------------
+\setref{Ref.: CVRPLib --- Augerat et al.; Fisher (base\_instancias.pdf)}
+\begin{frame}{Ambiente e Instâncias}
+    \framesubtitle{04 Experimentos e Resultados}
+    \vspace{0.2cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.31\textwidth}
+            \begin{block}{Ambiente de Execução}
+                \vspace{0.1cm}
+                [Texto padrão: CPU, memória RAM, sistema operacional e linguagem.]
+                \vspace{0.1cm}
+            \end{block}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \begin{block}{Instâncias CVRPLib}
+                \vspace{0.1cm}
+                [Texto padrão: conjuntos selecionados e características gerais.]
+                \vspace{0.1cm}
+            \end{block}
+        \end{column}
+        \begin{column}{0.31\textwidth}
+            \begin{block}{Protocolo Experimental}
+                \vspace{0.1cm}
+                [Texto padrão: número de execuções independentes e sementes.]
+                \vspace{0.1cm}
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 17: CALIBRAÇÃO DE PARÂMETROS
+% ------------------------------------------------------------------------------
+\setref{Ref.: Autor Fictício H (2023) --- protocolo\_calibracao.pdf}
+\begin{frame}{Calibração de Parâmetros}
+    \framesubtitle{04 Experimentos • Etapa 1}
+    \begin{columns}[c, onlytextwidth]
+        \begin{column}{0.34\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.18cm}
+                \item \textbf{Subconjunto $T$:} [Listar instâncias].
+                \item \textbf{Parâmetros:} [Listar parâmetros].
+                \item \textbf{Grade:} [Descrever níveis testados].
+                \item \textbf{Orçamento:} [Tempo máximo total].
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.63\textwidth}
+            \centering
+            \renewcommand{\arraystretch}{1.3}
+            \setlength{\tabcolsep}{4.5pt}
+            \footnotesize
+            \begin{tabular}{lcccc}
+                \toprule
+                \rowcolor{BgSubtle}
+                \textbf{Instância} & \textbf{par1} & \textbf{par2} & \textbf{par3} & $\mathbf{f_{MH}}$ \\
+                \midrule
+                Instância 1 & $[\alpha_P, \alpha_M, \alpha_G]$ & $[\beta_P, \beta_M, \beta_G]$ & $[\gamma_P, \gamma_M, \gamma_G]$ & [Valor] \\
+                Instância 2 & $[\alpha_P, \alpha_M, \alpha_G]$ & $[\beta_P, \beta_M, \beta_G]$ & $[\gamma_P, \gamma_M, \gamma_G]$ & [Valor] \\
+                Instância 3 & $[\alpha_P, \alpha_M, \alpha_G]$ & $[\beta_P, \beta_M, \beta_G]$ & $[\gamma_P, \gamma_M, \gamma_G]$ & [Valor] \\
+                \bottomrule
+            \end{tabular}
+        \end{column}
+    \end{columns}
+    \vspace{0.35cm}
+    \centering
+    {\footnotesize\textbf{\textcolor{CharcoalPrimary}{Configuração escolhida:}} \textcolor{GrayMedium}{$[\text{par1} = \dots \mid \text{par2} = \dots \mid \text{par3} = \dots]$}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 18: RESULTADOS CONSOLIDADOS
+% ------------------------------------------------------------------------------
+\setref{Ref.: Resultados Experimentais --- tabela\_consolidada.csv}
+\begin{frame}{Resultados Consolidados}
+    \framesubtitle{04 Experimentos • Etapa 2}
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{5pt}
+    \footnotesize
+    \begin{tabular}{lccccccc}
+        \toprule
+        \rowcolor{BgSubtle}
+        \textbf{Instância} & $\mathbf{f_{\text{ótima}}}$ & $\mathbf{f_{MH}}$ \textbf{Min} & $\mathbf{f_{MH}}$ \textbf{Média} & \textbf{Tempo Min (s)} & \textbf{Tempo Média (s)} & $\mathbf{gap_{\min}}$ & $\mathbf{gap_{\text{média}}}$ \\
+        \midrule
+        Conjunto A [1] & [Ótimo] & [--] & [--] & [--] & [--] & [--] & [--] \\
+        Conjunto B [2] & [Ótimo] & [--] & [--] & [--] & [--] & [--] & [--] \\
+        Conjunto F [3] & [Ótimo] & [--] & [--] & [--] & [--] & [--] & [--] \\
+        \bottomrule
+    \end{tabular}
+    \vspace{0.3cm}
+    \[
+        gap = \frac{f_{MH} - f_{\text{ótima}}}{f_{\text{ótima}}}
+    \]
+    \vspace{0.05cm}
+    {\scriptsize\textcolor{GrayMedium}{Nota: [Texto padrão orientando sobre duplicação de slide caso haja muitas instâncias.]}}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 19: GRÁFICO 1 - EVOLUÇÃO DAS ITERAÇÕES
+% ------------------------------------------------------------------------------
+\setref{Ref.: Logs de Execução --- grafico\_convergencia.pdf}
+\begin{frame}{Evolução das Iterações}
+    \framesubtitle{04 Resultados • Gráfico 1}
+    {\footnotesize\textbf{Instância média selecionada:} \textcolor{GrayMedium}{[Inserir nome da instância]}}\par
+    \vspace{0.18cm}
+    \centering
+    \begin{tikzpicture}[scale=0.80]
+        % Eixos
+        \draw[thick, CharcoalPrimary] (0,0) -- (11.5,0);
+        \draw[thick, CharcoalPrimary] (0,0) -- (0,3.8);
+        % Grade leve
+        \foreach \y in {0.9, 1.8, 2.7, 3.6} {
+            \draw[BorderSubtle, thin] (0,\y) -- (11.5,\y);
+        }
+        % Linha do ótimo conhecido (verde secundário)
+        \draw[GreenSecondary, thick, dashed] (0, 0.72) -- (11.5, 0.72);
+        % Curva de convergência fictícia (curva principal em azul)
+        \draw[BluePrimary, very thick]
+            (0, 3.45) -- (1.2, 2.7) -- (2.4, 2.7) -- (3.5, 2.05) -- (5.0, 2.05) --
+            (6.2, 1.55) -- (7.6, 1.55) -- (8.8, 1.1) -- (10.2, 1.1) -- (11.2, 0.86);
+        \fill[BluePrimary] (0, 3.45) circle (2.2pt);
+        \fill[BluePrimary] (11.2, 0.86) circle (2.2pt);
+        % Rótulos
+        \node[left, align=right, font=\scriptsize, text=CharcoalPrimary] at (-0.2, 1.9) {Função\\Objetivo ($Y$)};
+        \node[below, font=\scriptsize, text=GrayMedium] at (0.4, -0.15) {Iteração 1};
+        \node[below, font=\scriptsize, text=CharcoalPrimary] at (5.75, -0.15) {\textbf{Iterações ($X$)} --- [Substituir pelo gráfico real]};
+        \node[below, font=\scriptsize, text=GrayMedium] at (10.9, -0.15) {Máx. Iterações};
+        % Legenda bem espaçada sem sobreposição
+        \draw[BluePrimary, very thick] (4.3, 4.15) -- (4.9, 4.15);
+        \node[right, font=\scriptsize, text=CharcoalPrimary] at (5.0, 4.15) {Melhor solução ($f_{MH}$)};
+        \draw[GreenSecondary, thick, dashed] (8.7, 4.15) -- (9.3, 4.15);
+        \node[right, font=\scriptsize, text=GreenSecondary] at (9.4, 4.15) {Ótimo conhecido};
+    \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 20: ANÁLISE DOS RESULTADOS
+% ------------------------------------------------------------------------------
+\setref{Ref.: Discussão Experimental --- analise\_estatistica.pdf}
+\begin{frame}{Análise dos Resultados}
+    \framesubtitle{04 Discussão Obrigatória}
+    \vspace{0.08cm}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            \begin{block}{[gap] Qualidade}
+                [Texto padrão analisando a proximidade ao ótimo conhecido.]
+            \end{block}
+            \vspace{0.2cm}
+            \begin{block}{[par] Parâmetros}
+                [Texto padrão analisando o impacto observado na calibração.]
+            \end{block}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \begin{block}{[$\sigma$] Robustez}
+                [Texto padrão analisando a estabilidade entre as execuções.]
+            \end{block}
+            \vspace{0.2cm}
+            \begin{block}{[$t(s)$] Desempenho}
+                [Texto padrão analisando a escalabilidade do tempo de execução.]
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 21: GRÁFICO 2 - GRÁFICO TTT-PLOT
+% ------------------------------------------------------------------------------
+\setref{Ref.: Aiex, Resende \& Ribeiro (2007) --- ttt\_plot\_ref.pdf}
+\begin{frame}{Gráfico TTT-plot}
+    \framesubtitle{04 Resultados • Gráfico 2}
+    {\footnotesize\textbf{Mesma instância média} \quad\textcolor{BorderSubtle}{|}\quad \textbf{Alvo (target):} \textcolor{GrayMedium}{[Inserir valor alvo]}}\par
+    \vspace{0.18cm}
+    \centering
+    \begin{tikzpicture}[scale=0.80]
+        % Eixos
+        \draw[thick, CharcoalPrimary] (0,0) -- (11.5,0);
+        \draw[thick, CharcoalPrimary] (0,0) -- (0,3.8);
+        % Grade leve
+        \foreach \y in {0.9, 1.8, 2.7, 3.6} {
+            \draw[BorderSubtle, thin] (0,\y) -- (11.5,\y);
+        }
+        % Curva TTT fictícia (curva principal em azul)
+        \draw[BluePrimary, very thick]
+            (0, 0.1) .. controls (2.5, 0.2) and (3.5, 2.65) .. (6.5, 3.35) .. controls (8.5, 3.62) and (10.0, 3.68) .. (11.2, 3.7);
+        % Rótulos
+        \node[left, align=right, font=\scriptsize, text=CharcoalPrimary] at (-0.2, 1.9) {Probabilidade\\Acumulada ($Y$)};
+        \node[below, font=\scriptsize, text=GrayMedium] at (0.2, -0.15) {$0\text{s}$};
+        \node[below, font=\scriptsize, text=CharcoalPrimary] at (5.75, -0.15) {\textbf{Tempo até atingir o alvo (s)} --- [Substituir pelo TTT-plot real]};
+        \node[below, font=\scriptsize, text=GrayMedium] at (11.2, -0.15) {$t_{\max}$};
+    \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 22: SEÇÃO ATUAL 05
+% ------------------------------------------------------------------------------
+\setref{Ref.: Seção 05 --- Conclusões}
+\sectionsummary{5}
+
+% ------------------------------------------------------------------------------
+% SLIDE 23: CONCLUSÕES
+% ------------------------------------------------------------------------------
+\setref{Ref.: Síntese Final --- conclusoes\_trabalho.pdf}
+\begin{frame}{Conclusões}
+    \framesubtitle{05 Fechamento}
+    \vspace{0.15cm}
+    \begin{itemize}
+        \setlength\itemsep{0.28cm}
+        \item \textbf{Síntese dos resultados:} [Texto padrão resumindo o desempenho geral obtido].
+        \item \textbf{Eficácia da adaptação:} [Texto padrão sobre o impacto dos componentes implementados].
+        \item \textbf{Limitações observadas:} [Texto padrão sobre gargalos de tempo ou qualidade].
+        \item \textbf{Trabalhos futuros:} [Texto padrão sugerindo novos operadores ou hibridizações].
+    \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 24: OBRIGADO
+% ------------------------------------------------------------------------------
+\setref{Ref.: Referências Principais --- bibliografia\_completa.bib}
+\begin{frame}
+    \vspace{0.9cm}
+    \centering
+    {\scriptsize\bfseries\textcolor{BluePrimary}{SCATTER SEARCH PARA CVRP}}\par
+    \vspace{0.3cm}
+    {\huge\bfseries\textcolor{CharcoalPrimary}{Obrigado!}}\par
+    \vspace{0.22cm}
+    {\normalsize\textcolor{GrayMedium}{Dúvidas e sugestões?}}\par
+    \vspace{0.55cm}
+    \textcolor{BorderSubtle}{\rule{7.5cm}{0.5pt}}\par
+    \vspace{0.38cm}
+    {\scriptsize\textcolor{GrayMedium}{\textbf{Referências principais:} [Referência 1] \quad\textcolor{BluePrimary}{$\bullet$}\quad [Referência 2] \quad\textcolor{BluePrimary}{$\bullet$}\quad [Referência 3]}}\par
+    \vspace{0.3cm}
+    {\footnotesize\textcolor{CharcoalPrimary}{[Seu Nome] \quad\textcolor{BorderSubtle}{|}\quad [Seu E-mail] \quad\textcolor{BorderSubtle}{|}\quad [Link do Código]}}
+\end{frame}
+
+\end{document}
