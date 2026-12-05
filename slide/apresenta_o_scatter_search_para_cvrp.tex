@@ -42,7 +42,7 @@
 % Tipografia mais leve, limpa e proporcional (família Nunito)
 \setbeamerfont{normal text}{size=\normalsize}
 \setbeamerfont{frametitle}{size=\large, series=\bfseries}
-\setbeamerfont{framesubtitle}{size=\scriptsize, series=\mdseries}
+\setbeamerfont{framesubtitle}{size=\footnotesize, series=\mdseries}
 \setbeamerfont{block title}{size=\small, series=\bfseries}
 \setbeamerfont{block body}{size=\small}
 \setbeamerfont{footnote}{size=\tiny}
@@ -57,13 +57,13 @@
 % CABEÇALHO DO SLIDE (FRAMETITLE)
 % ==============================================================================
 \setbeamertemplate{frametitle}{
-    \vspace{0.22cm}
-    \ifx\insertframesubtitle\@empty\else
-        {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\MakeUppercase{\insertframesubtitle}}\par
-        \vspace{0.03cm}
-    \fi
+    \vspace{0.20cm}
     {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\par
-    \vspace{0.1cm}
+    \ifx\insertframesubtitle\@empty\else
+        \vspace{0.03cm}
+        {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle}\par
+    \fi
+    \vspace{0.10cm}
     \noindent\textcolor{BluePrimary}{\rule{1.2cm}{1.2pt}}\textcolor{BorderSubtle}{\rule{\dimexpr\textwidth-1.2cm\relax}{0.4pt}}
     \vspace{0.08cm}
 }
@@ -91,7 +91,6 @@
 % Comando auxiliar para o slide de Seção Atual (Sumário com destaque)
 \newcommand{\sectionsummary}[1]{%
     \begin{frame}{Sumário}
-        \framesubtitle{Seção Atual}
         \vspace{0.2cm}
         \begin{itemize}
             \setlength\itemsep{0.35cm}
@@ -120,7 +119,7 @@
 \setref{}
 \begin{frame}
     \vspace{0.6cm}
-    {\scriptsize\textcolor{GrayMedium}{UFES \quad\textcolor{BluePrimary}{|}\quad \textcolor{BluePrimary}{|}\quad META-HEURÍSTICAS 2026/2}}\par
+    {\scriptsize\textcolor{GrayMedium}{UFES \quad\textcolor{BluePrimary}{|}\quad META-HEURÍSTICAS 2026/2}}\par
     \vspace{0.45cm}
     {\huge\bfseries\textcolor{CharcoalPrimary}{Scatter Search para CVRP}}\par
     \vspace{0.3cm}
@@ -137,28 +136,27 @@
 % SLIDE 2: ROTEIRO / SUMÁRIO DA APRESENTAÇÃO
 % ------------------------------------------------------------------------------
 \setref{}
-\begin{frame}{Sumário da Apresentação}
-    \framesubtitle{Roteiro}
+\begin{frame}{Roteiro da Apresentação}
     \vspace{0.35cm}
     \begin{columns}[T, onlytextwidth]
         \begin{column}{0.18\textwidth}
             \tikz[baseline=(c.base)]\node[circle, fill=CoralSoft, text=white, font=\footnotesize\bfseries, minimum size=0.6cm, inner sep=1pt](c){1};\par\vspace{0.18cm}
-            {\small\bfseries\textcolor{CharcoalPrimary}{O Problema}}\par\vspace{0.08cm}
+            {\small\bfseries\textcolor{CharcoalPrimary}{O Problema (CVRP)}}\par\vspace{0.08cm}
             {\scriptsize\textcolor{GrayMedium}{Revisão básica do CVRP.}}
         \end{column}
         \begin{column}{0.18\textwidth}
             \tikz[baseline=(c.base)]\node[circle, fill=CoralSoft, text=white, font=\footnotesize\bfseries, minimum size=0.6cm, inner sep=1pt](c){2};\par\vspace{0.18cm}
-            {\small\bfseries\textcolor{CharcoalPrimary}{Scatter Search}}\par\vspace{0.08cm}
+            {\small\bfseries\textcolor{CharcoalPrimary}{A Meta-heurística (Scatter Search)}}\par\vspace{0.08cm}
             {\scriptsize\textcolor{GrayMedium}{Visão geral dos 5 passos.}}
         \end{column}
         \begin{column}{0.18\textwidth}
             \tikz[baseline=(c.base)]\node[circle, fill=CoralSoft, text=white, font=\footnotesize\bfseries, minimum size=0.6cm, inner sep=1pt](c){3};\par\vspace{0.18cm}
-            {\small\bfseries\textcolor{CharcoalPrimary}{Metodologia}}\par\vspace{0.08cm}
+            {\small\bfseries\textcolor{CharcoalPrimary}{Metodologia e Adaptação}}\par\vspace{0.08cm}
             {\scriptsize\textcolor{GrayMedium}{Adaptação completa ao CVRP.}}
         \end{column}
         \begin{column}{0.18\textwidth}
             \tikz[baseline=(c.base)]\node[circle, fill=CoralSoft, text=white, font=\footnotesize\bfseries, minimum size=0.6cm, inner sep=1pt](c){4};\par\vspace{0.18cm}
-            {\small\bfseries\textcolor{CharcoalPrimary}{Resultados}}\par\vspace{0.08cm}
+            {\small\bfseries\textcolor{CharcoalPrimary}{Experimentos e Resultados}}\par\vspace{0.08cm}
             {\scriptsize\textcolor{GrayMedium}{Calibração, tabelas e gráficos.}}
         \end{column}
         \begin{column}{0.18\textwidth}
@@ -172,31 +170,54 @@
 % ------------------------------------------------------------------------------
 % SLIDE 3: SEÇÃO ATUAL 01
 % ------------------------------------------------------------------------------
-\setref{Ref.: Seção 01 --- O Problema (CVRP)}
+\setref{}
 \sectionsummary{1}
 
 % ------------------------------------------------------------------------------
 % SLIDE 4: O PROBLEMA: CVRP
 % ------------------------------------------------------------------------------
-\setref{Ref.: Autor Fictício A (2020) --- definicao\_cvrp.pdf}
-\begin{frame}{O Problema: CVRP}
-    \framesubtitle{01 O Problema}
+% ============================================================
+% SLIDE 1.1: ORIGEM E DEFINIÇÃO
+% ============================================================
+\setref{Ref.: CVRPLIB. Disponível em: https://galgos.inf.puc-rio.br/cvrplib/.}
+\begin{frame}{01 O Problema (CVRP)}
+    \framesubtitle{Origem e Definição}
     \begin{columns}[c, onlytextwidth]
         \begin{column}{0.53\textwidth}
             \begin{itemize}
-                \setlength\itemsep{0.2cm}
-                \item \textbf{Definição:} [Texto padrão descrevendo a definição principal do problema].
-                \item \textbf{Restrição de visita:} [Texto padrão sobre a regra de atendimento dos clientes].
-                \item \textbf{Capacidade ($Q$):} [Texto padrão sobre o limite de carga dos veículos].
-                \item \textbf{Objetivo:} [Texto padrão sobre a função objetivo a ser minimizada].
-                \item \textbf{Complexidade:} [Texto padrão justificando o uso de meta-heurísticas].
+                \setlength\itemsep{0.24cm}
+                \item O CVRP foi introduzido por Dantzig e Ramser (1959) no problema de distribuição de combustível a postos.
+                \item É modelado em um grafo completo $G=(V,A)$ composto por:
+                \begin{itemize}
+                    \setlength\itemsep{0.08cm}
+                    \vspace{0.06cm}
+                    \item Depósito central ($0$) e clientes $V$;
+                    \item Demanda conhecida $q_i$ para cada cliente;
+                    \item Frota de $K$ veículos com capacidade $Q$.
+                \end{itemize}
+                \item Cada cliente é atendido por exatamente um veículo, em rotas que iniciam e terminam no depósito.
+                \item A soma das demandas em cada rota não pode ultrapassar a capacidade $Q$.
             \end{itemize}
         \end{column}
         \begin{column}{0.44\textwidth}
             \centering
+            \begin{tikzpicture}
+                \node[
+                    fill=BluePrimary!8,
+                    draw=BluePrimary!45,
+                    rounded corners=4pt,
+                    inner xsep=8pt,
+                    inner ysep=6pt,
+                    text width=0.90\linewidth,
+                    align=center,
+                    font=\small\bfseries,
+                    text=BluePrimary
+                ] {Minimizar a distância total percorrida por todos os veículos};
+            \end{tikzpicture}
+            \par\vspace{0.3cm}
             \begin{tikzpicture}[scale=0.76]
                 % Depósito central
-                \node[fill=CharcoalPrimary, minimum size=0.4cm, inner sep=0pt] (D) at (0,0) {};
+                \node[fill=CharcoalPrimary, minimum size=0.2cm, inner sep=0pt] (D) at (0,0) {};
                 % Rota 1 (Azul principal)
                 \node[circle, fill=BluePrimary, inner sep=2.2pt] (A1) at (-1.6, 1.4) {};
                 \node[circle, fill=BluePrimary, inner sep=2.2pt] (A2) at (-2.5, 0.3) {};
@@ -219,76 +240,134 @@
     \end{columns}
 \end{frame}
 
-% ------------------------------------------------------------------------------
-% SLIDE 5: SEÇÃO ATUAL 02
-% ------------------------------------------------------------------------------
-\setref{Ref.: Seção 02 --- A Meta-heurística (Scatter Search)}
-\sectionsummary{2}
-
-% ------------------------------------------------------------------------------
-% SLIDE 6: VISÃO GERAL: SCATTER SEARCH
-% ------------------------------------------------------------------------------
-\setref{Ref.: Glover, Laguna \& Martí (2000) --- scatter\_search\_base.pdf}
-\begin{frame}{Visão Geral: Scatter Search}
-    \framesubtitle{02 A Meta-heurística}
-    \centering
-    \vspace{0.1cm}
-    \includegraphics[width=0.92\textwidth, height=0.72\textheight, keepaspectratio]{fotos/5metodosSS.png}
-\end{frame}
-
-% ------------------------------------------------------------------------------
-% SLIDE 7: SEÇÃO ATUAL 03
-% ------------------------------------------------------------------------------
-\setref{Ref.: Seção 03 --- Metodologia e Adaptação}
-\sectionsummary{3}
-
-% ------------------------------------------------------------------------------
-% SLIDE 8: REPRESENTAÇÃO E ALGORITMO GERAL
-% ------------------------------------------------------------------------------
-\setref{Ref.: Autor Fictício B (2022) --- arquitetura\_algoritmo.pdf}
-\begin{frame}{Representação e Algoritmo Geral}
-    \framesubtitle{03 Metodologia e Adaptação}
+% ============================================================
+% SLIDE 1.2: ENTRADA E CÁLCULO DE CUSTOS
+% ============================================================
+\setref{Ref.: CVRPLIB. Disponível em: https://galgos.inf.puc-rio.br/cvrplib/.}
+\begin{frame}{01 O Problema (CVRP)}
+    \framesubtitle{Entrada e Cálculo de Custos}
     \begin{columns}[T, onlytextwidth]
-        \begin{column}{0.48\textwidth}
-            \begin{block}{Representação da Solução}
-                \begin{itemize}
-                    \setlength\itemsep{0.16cm}
-                    \item \textbf{Estrutura:} [Texto padrão sobre a estrutura de dados].
-                    \item \textbf{Função objetivo:} [Texto padrão sobre o cálculo do custo].
-                    \item \textbf{Viabilidade:} [Texto padrão sobre a condição de viabilidade].
-                    \item \textbf{Visualização:} [Inserir exemplo ilustrativo de solução].
-                \end{itemize}
-            \end{block}
+        \begin{column}{0.46\textwidth}
+            \textbf{\textcolor{CharcoalPrimary}{Estrutura da instância (\texttt{A-n33-k5.vrp})}}
+            \vspace{0.18cm}
+            \begin{tikzpicture}
+                \node[
+                    fill=GrayMedium!8,
+                    draw=GrayMedium!35,
+                    rounded corners=4pt,
+                    inner xsep=9pt,
+                    inner ysep=7pt,
+                    text width=0.90\linewidth,
+                    align=left,
+                    font=\scriptsize\ttfamily,
+                    text=CharcoalPrimary
+                ] {
+                    NAME: A-n33-k5\\
+                    DIMENSION: 33\\
+                    EDGE\_WEIGHT\_TYPE: EUC\_2D\\
+                    CAPACITY: 100\\[4pt]
+                    NODE\_COORD\_SECTION\\
+                    1 \ 42 \ 68 \ \ \textcolor{GrayMedium}{\% depósito}\\
+                    2 \ 77 \ 97 \ \ \textcolor{GrayMedium}{\% cliente 1}\\
+                    ...\\[4pt]
+                    DEMAND\_SECTION\\
+                    1 \ 0\\
+                    2 \ 5\\
+                    ...
+                };
+            \end{tikzpicture}
+            \vspace{0.15cm}
+            \begin{itemize}
+                \setlength\itemsep{0.14cm}
+                \item O arquivo fornece apenas coordenadas $(x, y)$, demandas, depósito e capacidade.
+            \end{itemize}
         \end{column}
-        \begin{column}{0.48\textwidth}
-            \begin{block}{Arquitetura da Implementação}
-                \begin{itemize}
-                    \setlength\itemsep{0.16cm}
-                    \item \textbf{Pseudocódigo:} [Inserir visão resumida em blocos].
-                    \item \textbf{Intensificação:} [Texto padrão sobre busca local].
-                    \item \textbf{Diversificação:} [Texto padrão sobre diversidade].
-                    \item \textbf{Código-fonte:} [Inserir link do repositório].
-                \end{itemize}
-            \end{block}
+        \begin{column}{0.50\textwidth}
+            \textbf{\textcolor{BluePrimary}{Cálculo do custo dos arcos (\texttt{EUC\_2D})}}
+            \vspace{0.18cm}
+            \begin{tikzpicture}
+                \node[
+                    fill=BluePrimary!8,
+                    draw=BluePrimary!45,
+                    rounded corners=4pt,
+                    inner xsep=8pt,
+                    inner ysep=8pt,
+                    text width=0.92\linewidth,
+                    align=center,
+                    font=\small,
+                    text=BluePrimary
+                ] {$\displaystyle d_{ij} = \left\lfloor \sqrt{(x_i - x_j)^2 + (y_i - y_j)^2} + 0{,}5 \right\rfloor$};
+            \end{tikzpicture}
+            \vspace{0.22cm}
+            \begin{itemize}
+                \setlength\itemsep{0.20cm}
+                \item Nas instâncias utilizadas, o peso de cada arco depende apenas da distância euclidiana entre os vértices.
+                \item O arredondamento com $+ 0{,}5$ segue a convenção oficial \texttt{EUC\_2D} (TSPLIB e CVRPLIB), mantendo compatibilidade com os ótimos publicados.
+                \item Como as coordenadas são fixas, todas as distâncias são pré-calculadas na leitura para consulta em $O(1)$ durante a busca.
+            \end{itemize}
         \end{column}
     \end{columns}
 \end{frame}
 
 % ------------------------------------------------------------------------------
+% SLIDE 5: SEÇÃO ATUAL 02
+% ------------------------------------------------------------------------------
+\setref{}
+\sectionsummary{2}
+
+% ------------------------------------------------------------------------------
+% SLIDE 6: VISÃO GERAL: SCATTER SEARCH
+% ------------------------------------------------------------------------------
+\setref{Fluxograma: Produção dos próprios autores, adaptado de Laguna \& Martí (2003).}
+\begin{frame}{02 A Meta-heurística (Scatter Search)}
+    \framesubtitle{Visão Geral dos Cinco Métodos}
+    \begin{columns}[c, onlytextwidth]
+        \begin{column}{0.69\textwidth}
+            \centering
+            \includegraphics[width=\linewidth, height=0.74\textheight, keepaspectratio]{fotos/5metodosSS.png}
+        \end{column}
+        \begin{column}{0.28\textwidth}
+            {\footnotesize\textbf{\textcolor{BluePrimary}{Os cinco métodos}}}
+            \vspace{0.2cm}
+            {\footnotesize\color{CharcoalPrimary}
+            \begin{itemize}
+                \setlength\itemsep{0.22cm}
+                \item[\textcolor{BluePrimary}{\textbf{1}}] Gera população inicial diversa ($P$).
+                \item[\textcolor{BluePrimary}{\textbf{2}}] Refina soluções com busca local.
+                \item[\textcolor{BluePrimary}{\textbf{3}}] Atualiza o \textit{RefSet} com qualidade e diversidade.
+                \item[\textcolor{BluePrimary}{\textbf{4}}] Agrupa soluções em pares inéditos.
+                \item[\textcolor{BluePrimary}{\textbf{5}}] Combina pares para criar novas soluções.
+            \end{itemize}
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+% ------------------------------------------------------------------------------
+% SLIDE 7: SEÇÃO ATUAL 03
+% ------------------------------------------------------------------------------
+\setref{}
+\sectionsummary{3}
+
+% ------------------------------------------------------------------------------
 % SLIDE 9A: PASSO 1.1 - ORDENAÇÃO POLAR
 % ------------------------------------------------------------------------------
-\setref{Ref.: Autor Fictício C (2021) --- geracao\_diversificada.pdf}
-\begin{frame}{1. Geração Diversificada}
-    \framesubtitle{03 Metodologia \textperiodcentered\ Passo 1.1 --- Ordenação Polar}
+\setref{Ref.: Gillett \& Miller (1974), apud Maquera Sosa, Galvão \& Gandelman (2007).}
+\begin{frame}{03 Metodologia e Adaptação}
+    \framesubtitle{1. Geração Diversificada | Ordenação Polar}
     \begin{columns}[c, onlytextwidth]
         \begin{column}{0.52\textwidth}
             \begin{itemize}
-                \setlength\itemsep{0.2cm}
-                \item \textbf{Ângulo polar:} calculado via coordenadas cartesianas em relação ao depósito ($0^\circ$ a $360^\circ$).
-                \item \textbf{Ordenação:} clientes ordenados em sentido anti-horário (1º ao 4º quadrante).
-                \item \textbf{Diversificação determinística:} cada solução inicia a construção em um cliente diferente da sequência.
-                \item \textbf{Proporção de partidas:} controlada por parâmetro (atual: $50\%$, sujeito à calibração).
-                \item \textbf{Exemplo:} instância com 50 clientes $\rightarrow$ 25 pontos iniciais igualmente espaçados na ordem angular.
+                \setlength\itemsep{0.28cm}
+                \item Parte da heurística de varredura de Gillett e Miller (1974), adotada em Scatter Search por Maquera Sosa et al. (2007), com adaptações próprias.
+                \begin{itemize}
+                    \vspace{0.08cm}
+                    \item[\textcolor{GrayMedium}{\tiny$\bullet$}] {\footnotesize\textcolor{GrayMedium}{\textit{Clientes ordenados no sentido anti-horário pelo ângulo polar ($0^\circ$ a $360^\circ$) em relação ao depósito.}}}
+                \end{itemize}
+                \item O parâmetro de proporção \textbf{\textcolor{BluePrimary}{$\rho$}} define quantos clientes atuam como ponto inicial, com saltos regulares sobre a lista ordenada.
+                \begin{itemize}
+                    \vspace{0.08cm}
+                    \item[\textcolor{GrayMedium}{\tiny$\bullet$}] {\footnotesize\textcolor{GrayMedium}{\textit{Com 30 clientes e $\rho = 0{,}5$, selecionam-se 15 partidas com saltos de 2 em 2.}}}
+                \end{itemize}
             \end{itemize}
         \end{column}
         \begin{column}{0.45\textwidth}
@@ -323,18 +402,15 @@
 % ------------------------------------------------------------------------------
 % SLIDE 9B: PASSO 1.2 - VARREDURA BIDIRECIONAL
 % ------------------------------------------------------------------------------
-\setref{Ref.: Autor Fictício C (2021) --- geracao\_diversificada.pdf}
-\begin{frame}{1. Geração Diversificada}
-    \framesubtitle{03 Metodologia \textperiodcentered\ Passo 1.2 --- Varredura Bidirecional}
+\setref{Ref.: Adaptação própria a partir de Maquera Sosa, Galvão \& Gandelman (2007).}
+\begin{frame}{03 Metodologia e Adaptação}
+    \framesubtitle{1. Geração Diversificada | Varredura Bidirecional}
     \begin{columns}[c, onlytextwidth]
         \begin{column}{0.48\textwidth}
             \begin{itemize}
-                \setlength\itemsep{0.2cm}
-                \item \textbf{Motivação:} em instâncias menores, um único sentido pode gerar um conjunto inicial $P$ reduzido.
-                \item \textbf{Requisito do Scatter Search:} $P$ deve ser maior que o $\text{RefSet}$ para garantir opções de qualidade e diversidade.
-                \item \textbf{Dois sentidos:} cada ponto inicial é varrido no sentido \textbf{anti-horário} e depois no \textbf{horário} (baixo custo).
-                \item \textbf{Impacto:} inverter o sentido altera os agrupamentos nas fronteiras entre rotas.
-                \item \textbf{Filtragem:} soluções duplicadas ou apenas invertidas (espelhadas) são descartadas de $P$.
+                \setlength\itemsep{0.24cm}
+                \item Varrendo apenas no sentido anti-horário, instâncias menores geraram uma população $P$ reduzida para alimentar o $\text{RefSet}$.
+                \item Cada ponto inicial passou a ser varrido nos sentidos \textbf{anti-horário} e \textbf{horário}, ampliando $P$ com baixo custo e gerando novas fronteiras entre rotas.
             \end{itemize}
         \end{column}
         \begin{column}{0.50\textwidth}
@@ -395,18 +471,26 @@
 % ------------------------------------------------------------------------------
 % SLIDE 9C: PASSO 1.3 - CONSTRUÇÃO E INVIABILIDADE
 % ------------------------------------------------------------------------------
-\setref{Ref.: Autor Fictício C (2021) --- geracao\_diversificada.pdf}
-\begin{frame}{1. Geração Diversificada}
-    \framesubtitle{03 Metodologia \textperiodcentered\ Passo 1.3 --- Construção e Inviabilidade}
+\setref{Ref.: Adaptação própria a partir de Maquera Sosa, Galvão \& Gandelman (2007).}
+\begin{frame}{03 Metodologia e Adaptação}
+    \framesubtitle{1. Geração Diversificada | Construção e Inviabilidade}
     \begin{columns}[c, onlytextwidth]
         \begin{column}{0.55\textwidth}
             \begin{itemize}
-                \setlength\itemsep{0.2cm}
-                \item \textbf{Preenchimento sequencial:} acumula clientes na rota atual respeitando a capacidade $Q$.
-                \item \textbf{Nova rota:} quando não cabe e ainda há frota disponível ($< K$), abre um novo veículo.
-                \item \textbf{Reaproveitamento:} com os $K$ veículos abertos, tenta encaixar excedentes na rota mais próxima com folga.
-                \item \textbf{Tolerância à inviabilidade:} em instâncias muito apertadas, cria veículos extras provisórios em vez de descartar a solução.
-                \item \textbf{Ponte para o Passo 2:} soluções provisórias entram em $P$ e seguem para a rotina de reparo.
+                \setlength\itemsep{0.24cm}
+                \item A varredura puramente angular gera diversidade com rapidez, mas produz muitas soluções inviáveis ao esgotar os $K$ veículos.
+                \begin{itemize}
+                    \vspace{0.06cm}
+                    \item[\textcolor{GrayMedium}{\tiny$\bullet$}] {\footnotesize\textcolor{GrayMedium}{\textit{Descartar essas soluções na construção reduziria drasticamente o tamanho e a variedade de $P$.}}}
+                \end{itemize}
+                \item Para preservar essas estruturas sem sobrecarregar a etapa construtiva, adotam-se dois recursos de baixo custo:
+                \begin{itemize}
+                    \setlength\itemsep{0.06cm}
+                    \vspace{0.06cm}
+                    \item[\textcolor{GrayMedium}{\tiny$\bullet$}] {\footnotesize\textcolor{GrayMedium}{\textit{Reaproveitar folgas de capacidade em rotas reais já fechadas;}}}
+                    \item[\textcolor{GrayMedium}{\tiny$\bullet$}] {\footnotesize\textcolor{GrayMedium}{\textit{Aceitar veículos extras provisórios e encaminhar a solução para um reparo.}}}
+                \end{itemize}
+                \item O descarte definitivo ocorre apenas para as soluções que continuarem inviáveis após a tentativa de reparo.
             \end{itemize}
         \end{column}
         \begin{column}{0.42\textwidth}
@@ -440,66 +524,45 @@
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 9D: PASSO 1.4 - SÍNTESE E VALIDAÇÃO PRELIMINAR
+% SLIDE 9D: PASSO 1.4 - VALIDAÇÃO PRELIMINAR (UNI VS. BIDIRECIONAL)
 % ------------------------------------------------------------------------------
-\setref{Ref.: Validação Preliminar --- Sets A, B e F (CVRPLib)}
-\begin{frame}{Geração Diversificada (População Inicial $P$)}
-    \framesubtitle{03 Metodologia \textperiodcentered\ Passo 1.4 --- Síntese e Validação Preliminar}
-    \begin{columns}[T, onlytextwidth]
-        \begin{column}{0.44\textwidth}
-            {\small\bfseries\textcolor{BluePrimary}{Funcionamento do Método}}\par
-            \vspace{0.12cm}
-            \begin{itemize}
-                \footnotesize
-                \setlength\itemsep{0.14cm}
-                \item \textbf{Ordenação polar:} clientes ordenados pelo ângulo polar ($0^\circ$ a $360^\circ$) em relação ao depósito, via coordenadas euclidianas.
-                \item \textbf{Pontos de partida e sentidos:} início em clientes igualmente espaçados (50\% de $n$, a calibrar), varrendo nos sentidos anti-horário e horário para ampliar $P$.
-                \item \textbf{Construção e inviabilidade provisória:} preenchimento sequencial respeitando $Q$; ao atingir $K$ veículos, busca-se folga nas rotas ou criam-se veículos extras provisórios para o reparo seguinte.
-                \item \textbf{Filtragem:} soluções duplicadas ou apenas invertidas (espelhadas) são descartadas para manter estruturas distintas em $P$.
-            \end{itemize}
-        \end{column}
-        \begin{column}{0.54\textwidth}
-            {\small\bfseries\textcolor{BluePrimary}{Validação Preliminar nas 53 Instâncias}}\par
-            \vspace{0.12cm}
-            \renewcommand{\arraystretch}{1.28}
-            \setlength{\tabcolsep}{4pt}
-            \scriptsize
-            \begin{tabular}{@{}lr@{}}
-                \toprule
-                \rowcolor{BgSubtle}
-                \textbf{Métrica} & \textbf{Resultado} \\
-                \midrule
-                Tempo total (geração + reparo) & \textcolor{BluePrimary}{\textbf{0,60 s}} \\
-                Aproveitamento da varredura & \textcolor{GreenSecondary}{\textbf{2.407 / 2.684}} únicas (89,7\%) \\
-                Duplicadas descartadas & 277 (10,3\%) \\
-                Rotas extras recuperadas & \textcolor{GreenSecondary}{\textbf{846 / 881 (96,0\%)}} \\
-                Viáveis únicas por instância & \textcolor{BluePrimary}{\textbf{Média: 44,7}} (mín: 19 $|$ máx: 134) \\
-                Instâncias com menos de 10 viáveis & \textcolor{GreenSecondary}{\textbf{0 de 53}} \\
-                \bottomrule
-            \end{tabular}
-        \end{column}
-    \end{columns}
-    \vspace{0.24cm}
-    \noindent\begin{tikzpicture}
-        \node[
-            fill=BgSubtle,
-            text width=\dimexpr\textwidth-0.55cm\relax,
-            inner xsep=0.25cm,
-            inner ysep=0.16cm,
-            font=\scriptsize,
-            text=CharcoalPrimary,
-            anchor=west
-        ] (bar) at (0,0) {Todas as 53 instâncias geraram soluções viáveis distintas suficientes para a formação do Conjunto de Referência (RefSet), com baixo custo computacional.};
-        \fill[GreenSecondary] (bar.north west) rectangle ([xshift=2.5pt]bar.south west);
-    \end{tikzpicture}
+\setref{Ref.: Adaptação própria a partir de Maquera Sosa, Galvão \& Gandelman (2007).}
+\begin{frame}{03 Metodologia e Adaptação}
+    \framesubtitle{1. Geração Diversificada | Validação Preliminar ($\rho = 0{,}5$)}
+    \vspace{0.15cm}
+    {\centering
+    \renewcommand{\arraystretch}{1.35}
+    \setlength{\tabcolsep}{14pt}
+    \small
+    \begin{tabular}{lcc}
+        \toprule
+        \rowcolor{BgSubtle}
+        \textbf{Métrica nas 53 instâncias} & \textbf{Apenas anti-horário} & \textcolor{BluePrimary}{\textbf{Bidirecional}} \\
+        \midrule
+        Tempo total & 0,13 s & \textbf{0,21 s} \\
+        Soluções únicas & 1.240 (92,4\%) & \textbf{2.407 (89,7\%)} \\
+        Duplicadas & 102 (7,6\%) & 277 (10,3\%) \\
+        \midrule
+        Viáveis & 785 (63,3\%) & 1.526 (63,4\%) \\
+        Inviáveis & 455 (36,7\%) & 881 (36,6\%) \\
+        \bottomrule
+    \end{tabular}\par}
+
+    \vspace{0.45cm}
+    \begin{itemize}
+        \small
+        \setlength\itemsep{0.20cm}
+        \item Na varredura apenas anti-horária, o mínimo chega a 9 soluções únicas em uma instância; no modo bidirecional esse mínimo sobe para 19, permitindo padronizar o tamanho do $\text{RefSet}$ em todo o conjunto.
+        \item Todo o processo é determinístico, reproduzindo exatamente a mesma população inicial $P$ a cada execução.
+    \end{itemize}
 \end{frame}
 
 % ------------------------------------------------------------------------------
 % SLIDE 10: PASSO 2 - MÉTODO DE MELHORAMENTO (PARTE 1)
 % ------------------------------------------------------------------------------
 \setref{Ref.: Autor Fictício D (2023) --- metodo\_melhoramento.pdf}
-\begin{frame}{2. Método de Melhoramento}
-    \framesubtitle{03 Metodologia • Passo 2 (Etapa de Viabilização)}
+\begin{frame}{03 Metodologia e Adaptação}
+    \framesubtitle{2. Método de Melhoramento | Viabilização (Reparo)}
     \begin{block}{Etapa 2.1 --- Viabilização da Solução (Reparo)}
         \begin{itemize}
             \setlength\itemsep{0.18cm}
@@ -517,8 +580,8 @@
 % SLIDE 11: PASSO 2 - MÉTODO DE MELHORAMENTO (PARTE 2)
 % ------------------------------------------------------------------------------
 \setref{Ref.: Autor Fictício D (2023) --- busca\_local\_operadores.pdf}
-\begin{frame}{2. Método de Melhoramento}
-    \framesubtitle{03 Metodologia • Passo 2 (Etapa de Busca Local)}
+\begin{frame}{03 Metodologia e Adaptação}
+    \framesubtitle{2. Método de Melhoramento | Busca Local}
     \begin{block}{Etapa 2.2 --- Busca Local (Intensificação)}
         \begin{itemize}
             \setlength\itemsep{0.2cm}
@@ -534,8 +597,8 @@
 % SLIDE 12: PASSO 3 - CONJUNTO DE REFERÊNCIA
 % ------------------------------------------------------------------------------
 \setref{Ref.: Autor Fictício E (2019) --- conjunto\_referencia.pdf}
-\begin{frame}{3. Conjunto de Referência}
-    \framesubtitle{03 Metodologia • Passo 3}
+\begin{frame}{03 Metodologia e Adaptação}
+    \framesubtitle{3. Conjunto de Referência}
     \centering
     {\normalsize\bfseries\textcolor{CharcoalPrimary}{$\textcolor{BluePrimary}{\text{RefSet}} = \textcolor{BluePrimary}{b_1} + \textcolor{GreenSecondary}{b_2}$}}\par
     \vspace{0.3cm}
@@ -565,8 +628,8 @@
 % SLIDE 13: PASSO 4 - GERAÇÃO DE SUBCONJUNTOS
 % ------------------------------------------------------------------------------
 \setref{Ref.: Autor Fictício F (2020) --- geracao\_subconjuntos.pdf}
-\begin{frame}{4. Geração de Subconjuntos}
-    \framesubtitle{03 Metodologia • Passo 4}
+\begin{frame}{03 Metodologia e Adaptação}
+    \framesubtitle{4. Geração de Subconjuntos}
     \vspace{0.2cm}
     \begin{columns}[T, onlytextwidth]
         \begin{column}{0.31\textwidth}
@@ -597,8 +660,8 @@
 % SLIDE 14: PASSO 5 - COMBINAÇÃO E CRITÉRIO DE PARADA
 % ------------------------------------------------------------------------------
 \setref{Ref.: Autor Fictício G (2021) --- combinacao\_parada.pdf}
-\begin{frame}{5. Combinação e Critério de Parada}
-    \framesubtitle{03 Metodologia • Passo 5}
+\begin{frame}{03 Metodologia e Adaptação}
+    \framesubtitle{5. Combinação e Critério de Parada}
     \vspace{0.15cm}
     \centering
     \renewcommand{\arraystretch}{1.35}
@@ -619,15 +682,15 @@
 % ------------------------------------------------------------------------------
 % SLIDE 15: SEÇÃO ATUAL 04
 % ------------------------------------------------------------------------------
-\setref{Ref.: Seção 04 --- Experimentos e Resultados}
+\setref{}
 \sectionsummary{4}
 
 % ------------------------------------------------------------------------------
 % SLIDE 16: AMBIENTE E INSTÂNCIAS
 % ------------------------------------------------------------------------------
 \setref{Ref.: CVRPLib --- Augerat et al.; Fisher (base\_instancias.pdf)}
-\begin{frame}{Ambiente e Instâncias}
-    \framesubtitle{04 Experimentos e Resultados}
+\begin{frame}{04 Experimentos e Resultados}
+    \framesubtitle{Ambiente e Instâncias}
     \vspace{0.2cm}
     \begin{columns}[T, onlytextwidth]
         \begin{column}{0.31\textwidth}
@@ -658,8 +721,8 @@
 % SLIDE 17: CALIBRAÇÃO DE PARÂMETROS
 % ------------------------------------------------------------------------------
 \setref{Ref.: Autor Fictício H (2023) --- protocolo\_calibracao.pdf}
-\begin{frame}{Calibração de Parâmetros}
-    \framesubtitle{04 Experimentos • Etapa 1}
+\begin{frame}{04 Experimentos e Resultados}
+    \framesubtitle{Calibração de Parâmetros}
     \begin{columns}[c, onlytextwidth]
         \begin{column}{0.34\textwidth}
             \begin{itemize}
@@ -696,8 +759,8 @@
 % SLIDE 18: RESULTADOS CONSOLIDADOS
 % ------------------------------------------------------------------------------
 \setref{Ref.: Resultados Experimentais --- tabela\_consolidada.csv}
-\begin{frame}{Resultados Consolidados}
-    \framesubtitle{04 Experimentos • Etapa 2}
+\begin{frame}{04 Experimentos e Resultados}
+    \framesubtitle{Resultados Consolidados}
     \centering
     \renewcommand{\arraystretch}{1.3}
     \setlength{\tabcolsep}{5pt}
@@ -724,8 +787,8 @@
 % SLIDE 19: GRÁFICO 1 - EVOLUÇÃO DAS ITERAÇÕES
 % ------------------------------------------------------------------------------
 \setref{Ref.: Logs de Execução --- grafico\_convergencia.pdf}
-\begin{frame}{Evolução das Iterações}
-    \framesubtitle{04 Resultados • Gráfico 1}
+\begin{frame}{04 Experimentos e Resultados}
+    \framesubtitle{Evolução das Iterações}
     {\footnotesize\textbf{Instância média selecionada:} \textcolor{GrayMedium}{[Inserir nome da instância]}}\par
     \vspace{0.18cm}
     \centering
@@ -762,8 +825,8 @@
 % SLIDE 20: ANÁLISE DOS RESULTADOS
 % ------------------------------------------------------------------------------
 \setref{Ref.: Discussão Experimental --- analise\_estatistica.pdf}
-\begin{frame}{Análise dos Resultados}
-    \framesubtitle{04 Discussão Obrigatória}
+\begin{frame}{04 Experimentos e Resultados}
+    \framesubtitle{Análise dos Resultados}
     \vspace{0.08cm}
     \begin{columns}[T, onlytextwidth]
         \begin{column}{0.48\textwidth}
@@ -791,8 +854,8 @@
 % SLIDE 21: GRÁFICO 2 - GRÁFICO TTT-PLOT
 % ------------------------------------------------------------------------------
 \setref{Ref.: Aiex, Resende \& Ribeiro (2007) --- ttt\_plot\_ref.pdf}
-\begin{frame}{Gráfico TTT-plot}
-    \framesubtitle{04 Resultados • Gráfico 2}
+\begin{frame}{04 Experimentos e Resultados}
+    \framesubtitle{Gráfico TTT-plot}
     {\footnotesize\textbf{Mesma instância média} \quad\textcolor{BorderSubtle}{|}\quad \textbf{Alvo (target):} \textcolor{GrayMedium}{[Inserir valor alvo]}}\par
     \vspace{0.18cm}
     \centering
@@ -818,15 +881,15 @@
 % ------------------------------------------------------------------------------
 % SLIDE 22: SEÇÃO ATUAL 05
 % ------------------------------------------------------------------------------
-\setref{Ref.: Seção 05 --- Conclusões}
+\setref{}
 \sectionsummary{5}
 
 % ------------------------------------------------------------------------------
 % SLIDE 23: CONCLUSÕES
 % ------------------------------------------------------------------------------
 \setref{Ref.: Síntese Final --- conclusoes\_trabalho.pdf}
-\begin{frame}{Conclusões}
-    \framesubtitle{05 Fechamento}
+\begin{frame}{05 Conclusões}
+    \framesubtitle{Síntese e Próximos Passos}
     \vspace{0.15cm}
     \begin{itemize}
         \setlength\itemsep{0.28cm}

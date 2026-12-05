@@ -139,8 +139,6 @@ class Solution:
         return len(arcs_a.symmetric_difference(arcs_b))
 
 
-# NÃO VALIDEI ESSES VALORES AINDA, TALVEZ SEJA MELHOR PROCURAR OS RESULTADOS EXATOS
-# NO SITE QUE CAPTUREI AS INSTANCIAS DE ENTRADA
 # Valores ótimos conhecidos (BKS) oficiais da CVRPLIB para os conjuntos A, B e F
 CVRPLIB_BKS: dict[str, int] = {
     # Set A
