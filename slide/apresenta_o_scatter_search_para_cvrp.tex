@@ -71,7 +71,7 @@
 % ==============================================================================
 % RODAPÉ COMPACTO COM REFERÊNCIA + NUMERAÇÃO DE PÁGINA
 % ==============================================================================
-\newcommand{\currentref}{Ref.: Autor Fictício et al. (2024) --- arquivo\_referencia.pdf}
+\newcommand{\currentref}{Ref.: Autor Fictício et al. (2024)  - arquivo\_referencia.pdf}
 \newcommand{\setref}[1]{\renewcommand{\currentref}{#1}}
 
 \setbeamertemplate{footline}{
@@ -91,19 +91,23 @@
 % Comando auxiliar para o slide de Seção Atual (Sumário com destaque)
 \newcommand{\sectionsummary}[1]{%
     \begin{frame}{Sumário}
-        \vspace{0.2cm}
+        \vspace{0.15cm}
         \begin{itemize}
-            \setlength\itemsep{0.35cm}
-            \item[\ifnum#1=1\textcolor{BluePrimary}{\bfseries 01}\else\textcolor{GrayMedium!55}{01}\fi]
-                  \ifnum#1=1{\normalsize\bfseries\textcolor{BluePrimary}{O Problema (CVRP)}}\else{\normalsize\textcolor{GrayMedium!65}{O Problema (CVRP)}}\fi
-            \item[\ifnum#1=2\textcolor{BluePrimary}{\bfseries 02}\else\textcolor{GrayMedium!55}{02}\fi]
-                  \ifnum#1=2{\normalsize\bfseries\textcolor{BluePrimary}{A Meta-heurística (Scatter Search)}}\else{\normalsize\textcolor{GrayMedium!65}{A Meta-heurística (Scatter Search)}}\fi
-            \item[\ifnum#1=3\textcolor{BluePrimary}{\bfseries 03}\else\textcolor{GrayMedium!55}{03}\fi]
-                  \ifnum#1=3{\normalsize\bfseries\textcolor{BluePrimary}{Metodologia e Adaptação}}\else{\normalsize\textcolor{GrayMedium!65}{Metodologia e Adaptação}}\fi
-            \item[\ifnum#1=4\textcolor{BluePrimary}{\bfseries 04}\else\textcolor{GrayMedium!55}{04}\fi]
-                  \ifnum#1=4{\normalsize\bfseries\textcolor{BluePrimary}{Experimentos e Resultados}}\else{\normalsize\textcolor{GrayMedium!65}{Experimentos e Resultados}}\fi
-            \item[\ifnum#1=5\textcolor{BluePrimary}{\bfseries 05}\else\textcolor{GrayMedium!55}{05}\fi]
-                  \ifnum#1=5{\normalsize\bfseries\textcolor{BluePrimary}{Conclusões}}\else{\normalsize\textcolor{GrayMedium!65}{Conclusões}}\fi
+            \setlength\itemsep{0.20cm}
+            \item[] \ifnum#1=1{\normalsize\bfseries\textcolor{BluePrimary}{01  - O Problema (CVRP)}}\else{\normalsize\textcolor{GrayMedium!65}{01  - O Problema (CVRP)}}\fi
+            \item[] \ifnum#1=2{\normalsize\bfseries\textcolor{BluePrimary}{02  - A Meta-heurística (Scatter Search)}}\else{\normalsize\textcolor{GrayMedium!65}{02  - A Meta-heurística (Scatter Search)}}\fi
+            \item[] \ifnum#1=3{\normalsize\bfseries\textcolor{BluePrimary}{03  - Metodologia e Adaptação}}\else{\normalsize\textcolor{GrayMedium!65}{03  - Metodologia e Adaptação}}\fi
+                \vspace{0.08cm}
+                \begin{itemize}
+                    \setlength\itemsep{0.07cm}
+                    \item[] \ifnum#1=3{\footnotesize\textcolor{BluePrimary!85}{3.1  -}\ \textcolor{CharcoalPrimary}{Geração Diversificada}}\else{\footnotesize\textcolor{GrayMedium!55}{3.1  - Geração Diversificada}}\fi
+                    \item[] \ifnum#1=3{\footnotesize\textcolor{BluePrimary!85}{3.2  -}\ \textcolor{CharcoalPrimary}{Método de Melhoramento}}\else{\footnotesize\textcolor{GrayMedium!55}{3.2  - Método de Melhoramento}}\fi
+                    \item[] \ifnum#1=3{\footnotesize\textcolor{BluePrimary!85}{3.3  -}\ \textcolor{CharcoalPrimary}{Conjunto de Referência}}\else{\footnotesize\textcolor{GrayMedium!55}{3.3  - Conjunto de Referência}}\fi
+                    \item[] \ifnum#1=3{\footnotesize\textcolor{BluePrimary!85}{3.4  -}\ \textcolor{CharcoalPrimary}{Geração de Subconjuntos}}\else{\footnotesize\textcolor{GrayMedium!55}{3.4  - Geração de Subconjuntos}}\fi
+                    \item[] \ifnum#1=3{\footnotesize\textcolor{BluePrimary!85}{3.5  -}\ \textcolor{CharcoalPrimary}{Combinação}}\else{\footnotesize\textcolor{GrayMedium!55}{3.5  - Combinação}}\fi
+                \end{itemize}
+            \item[] \ifnum#1=4{\normalsize\bfseries\textcolor{BluePrimary}{04  - Experimentos e Resultados}}\else{\normalsize\textcolor{GrayMedium!65}{04  - Experimentos e Resultados}}\fi
+            \item[] \ifnum#1=5{\normalsize\bfseries\textcolor{BluePrimary}{05  - Conclusões}}\else{\normalsize\textcolor{GrayMedium!65}{05  - Conclusões}}\fi
         \end{itemize}
     \end{frame}
 }
@@ -113,9 +117,9 @@
 % ==============================================================================
 \begin{document}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 1: CAPA
-% ------------------------------------------------------------------------------
+ 
 \setref{}
 \begin{frame}
     \vspace{0.6cm}
@@ -132,9 +136,9 @@
     {\small\textcolor{GrayMedium}{Professora:} \textcolor{CharcoalPrimary}{Maria Claudia Silva Boeres} \quad\textcolor{BorderSubtle}{|}\quad \textcolor{CharcoalPrimary}{Atividade 3 (T2)}}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 2: ROTEIRO / SUMÁRIO DA APRESENTAÇÃO
-% ------------------------------------------------------------------------------
+ 
 \setref{}
 \begin{frame}{Roteiro da Apresentação}
     \vspace{0.35cm}
@@ -167,20 +171,20 @@
     \end{columns}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 3: SEÇÃO ATUAL 01
-% ------------------------------------------------------------------------------
+ 
 \setref{}
 \sectionsummary{1}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 4: O PROBLEMA: CVRP
-% ------------------------------------------------------------------------------
+ 
 % ============================================================
 % SLIDE 1.1: ORIGEM E DEFINIÇÃO
 % ============================================================
 \setref{Ref.: CVRPLIB. Disponível em: https://galgos.inf.puc-rio.br/cvrplib/.}
-\begin{frame}{01 O Problema (CVRP)}
+\begin{frame}{01  - O Problema (CVRP)}
     \framesubtitle{Origem e Definição}
     \begin{columns}[c, onlytextwidth]
         \begin{column}{0.53\textwidth}
@@ -244,7 +248,7 @@
 % SLIDE 1.2: ENTRADA E CÁLCULO DE CUSTOS
 % ============================================================
 \setref{Ref.: CVRPLIB. Disponível em: https://galgos.inf.puc-rio.br/cvrplib/.}
-\begin{frame}{01 O Problema (CVRP)}
+\begin{frame}{01  - O Problema (CVRP)}
     \framesubtitle{Entrada e Cálculo de Custos}
     \begin{columns}[T, onlytextwidth]
         \begin{column}{0.46\textwidth}
@@ -309,17 +313,17 @@
     \end{columns}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 5: SEÇÃO ATUAL 02
-% ------------------------------------------------------------------------------
+ 
 \setref{}
 \sectionsummary{2}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 6: VISÃO GERAL: SCATTER SEARCH
-% ------------------------------------------------------------------------------
+ 
 \setref{Fluxograma: Produção dos próprios autores, adaptado de Laguna \& Martí (2003).}
-\begin{frame}{02 A Meta-heurística (Scatter Search)}
+\begin{frame}{02  - A Meta-heurística (Scatter Search)}
     \framesubtitle{Visão Geral dos Cinco Métodos}
     \begin{columns}[c, onlytextwidth]
         \begin{column}{0.69\textwidth}
@@ -342,18 +346,86 @@
         \end{column}
     \end{columns}
 \end{frame}
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 7: SEÇÃO ATUAL 03
-% ------------------------------------------------------------------------------
+ 
 \setref{}
 \sectionsummary{3}
 
 % ------------------------------------------------------------------------------
-% SLIDE 9A: PASSO 1.1 - ORDENAÇÃO POLAR
+% SLIDE 9: PASSO 1 - VISÃO GERAL DA GERAÇÃO DIVERSIFICADA
 % ------------------------------------------------------------------------------
 \setref{Ref.: Gillett \& Miller (1974), apud Maquera Sosa, Galvão \& Gandelman (2007).}
-\begin{frame}{03 Metodologia e Adaptação}
-    \framesubtitle{1. Geração Diversificada | Ordenação Polar}
+\begin{frame}{3.1 --- Geração Diversificada}
+    \framesubtitle{Visão Geral}
+    \vspace{0.20cm}
+    \centering
+    \begin{tikzpicture}[
+        io/.style={
+            rectangle, rounded corners=4pt, draw=BorderSubtle, fill=BgSubtle, thick,
+            text width=1.45cm, minimum height=1.10cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=4pt
+        },
+        stepbox/.style={
+            rectangle, rounded corners=4pt, draw=BluePrimary!70, fill=BluePrimary!7, thick,
+            text width=2.35cm, minimum height=1.25cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=5pt
+        },
+        check/.style={
+            rectangle, rounded corners=9pt, draw=CharcoalPrimary!65, fill=white, thick,
+            text width=1.25cm, minimum height=0.62cm, align=center, font=\scriptsize\bfseries, text=CharcoalPrimary,
+            inner sep=4pt
+        },
+        discard/.style={
+            rectangle, rounded corners=4pt, draw=GrayMedium, fill=GrayMedium!10, thick,
+            text width=2.55cm, minimum height=0.72cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=4pt
+        },
+        outbox/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary, fill=GreenSecondary!12, thick,
+            text width=1.55cm, minimum height=1.10cm, align=center, font=\scriptsize\bfseries, text=GreenSecondary,
+            inner sep=4pt
+        }
+    ]
+        \node[io] (in) {Instância\\CVRP};
+
+        \node[stepbox, right=0.40cm of in] (s1) {
+            \textcolor{BluePrimary}{\textbf{Ordenação Polar}}\\[2pt]
+        };
+
+        \node[stepbox, right=0.40cm of s1] (s2) {
+            \textcolor{BluePrimary}{\textbf{Varredura e Rotas}}\\[2pt]
+        };
+
+        \node[check, right=0.40cm of s2] (dec) {Inédita?};
+
+        \node[outbox, right=0.60cm of dec] (out) {População\\inicial $P$};
+
+        \node[discard, below=0.65cm of dec] (drop) {
+            \textbf{Descartada}\\
+        };
+
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (in) -- (s1);
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (s1) -- (s2);
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (s2) -- (dec);
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (dec) -- node[above=1pt, font=\tiny\bfseries, text=GreenSecondary] {Sim} (out);
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (dec) -- node[right=2pt, font=\tiny\bfseries, text=GrayMedium] {Não} (drop);
+    \end{tikzpicture}
+
+    \vspace{0.40cm}
+    \begin{itemize}
+        \small
+        \setlength\itemsep{0.18cm}
+        \item A partir das coordenadas da instância, o método constrói de forma determinística um conjunto amplo de soluções iniciais ($P$).
+        \item A filtragem de duplicadas e rotas espelhadas ocorre em tempo $O(1)$ com \texttt{frozenset} de arestas não direcionadas, mantendo apenas estruturas distintas em $P$.
+    \end{itemize}
+\end{frame}
+
+% SLIDE 9A: PASSO 1.1 - ORDENAÇÃO POLAR
+ 
+\setref{Ref.: Gillett \& Miller (1974), apud Maquera Sosa, Galvão \& Gandelman (2007).}
+\begin{frame}{3.1  - Geração Diversificada}
+    \framesubtitle{Ordenação Polar}
     \begin{columns}[c, onlytextwidth]
         \begin{column}{0.52\textwidth}
             \begin{itemize}
@@ -399,12 +471,12 @@
     \end{columns}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 9B: PASSO 1.2 - VARREDURA BIDIRECIONAL
-% ------------------------------------------------------------------------------
+ 
 \setref{Ref.: Adaptação própria a partir de Maquera Sosa, Galvão \& Gandelman (2007).}
-\begin{frame}{03 Metodologia e Adaptação}
-    \framesubtitle{1. Geração Diversificada | Varredura Bidirecional}
+\begin{frame}{3.1  - Geração Diversificada}
+    \framesubtitle{Varredura Bidirecional}
     \begin{columns}[c, onlytextwidth]
         \begin{column}{0.48\textwidth}
             \begin{itemize}
@@ -468,12 +540,12 @@
     \end{columns}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 9C: PASSO 1.3 - CONSTRUÇÃO E INVIABILIDADE
-% ------------------------------------------------------------------------------
+ 
 \setref{Ref.: Adaptação própria a partir de Maquera Sosa, Galvão \& Gandelman (2007).}
-\begin{frame}{03 Metodologia e Adaptação}
-    \framesubtitle{1. Geração Diversificada | Construção e Inviabilidade}
+\begin{frame}{3.1  - Geração Diversificada}
+    \framesubtitle{Construção e Inviabilidade}
     \begin{columns}[c, onlytextwidth]
         \begin{column}{0.55\textwidth}
             \begin{itemize}
@@ -523,12 +595,12 @@
     \end{columns}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 9D: PASSO 1.4 - VALIDAÇÃO PRELIMINAR (UNI VS. BIDIRECIONAL)
-% ------------------------------------------------------------------------------
+ 
 \setref{Ref.: Adaptação própria a partir de Maquera Sosa, Galvão \& Gandelman (2007).}
-\begin{frame}{03 Metodologia e Adaptação}
-    \framesubtitle{1. Geração Diversificada | Validação Preliminar ($\rho = 0{,}5$)}
+\begin{frame}{3.1  - Geração Diversificada}
+    \framesubtitle{Validação Preliminar ($\rho = 0{,}5$)}
     \vspace{0.15cm}
     {\centering
     \renewcommand{\arraystretch}{1.35}
@@ -552,116 +624,918 @@
     \begin{itemize}
         \small
         \setlength\itemsep{0.20cm}
-        \item Na varredura apenas anti-horária, o mínimo chega a 9 soluções únicas em uma instância; no modo bidirecional esse mínimo sobe para 19, permitindo padronizar o tamanho do $\text{RefSet}$ em todo o conjunto.
+        \item Em instâncias pequenas, apenas o sentido anti-horário gera poucas soluções para preencher o $\text{RefSet}$ (um dos casos com 9 soluções no anti-horário, contra 19 no modo bidirecional).
         \item Todo o processo é determinístico, reproduzindo exatamente a mesma população inicial $P$ a cada execução.
     \end{itemize}
 \end{frame}
 
 % ------------------------------------------------------------------------------
-% SLIDE 10: PASSO 2 - MÉTODO DE MELHORAMENTO (PARTE 1)
+% SLIDE 10A: PASSO 2 - VISÃO GERAL DO MÉTODO DE MELHORAMENTO
 % ------------------------------------------------------------------------------
-\setref{Ref.: Autor Fictício D (2023) --- metodo\_melhoramento.pdf}
-\begin{frame}{03 Metodologia e Adaptação}
-    \framesubtitle{2. Método de Melhoramento | Viabilização (Reparo)}
-    \begin{block}{Etapa 2.1 --- Viabilização da Solução (Reparo)}
-        \begin{itemize}
-            \setlength\itemsep{0.18cm}
-            \item \textbf{Tentativa 1:} [Texto padrão descrevendo a primeira tentativa de realocação].
-            \item \textbf{Tentativa 2:} [Texto padrão descrevendo a abertura de espaço entre rotas].
-            \item \textbf{Tentativa 3:} [Texto padrão descrevendo a troca direta de clientes].
-            \item \textbf{Critério de descarte:} [Texto padrão sobre o que ocorre se permanecer inviável].
-        \end{itemize}
-    \end{block}
-    \vspace{0.18cm}
-    {\footnotesize\textcolor{GrayMedium}{\textbf{Nota:} [Espaço reservado para observação adicional sobre a etapa de reparo.]}}
-\end{frame}
-
-% ------------------------------------------------------------------------------
-% SLIDE 11: PASSO 2 - MÉTODO DE MELHORAMENTO (PARTE 2)
-% ------------------------------------------------------------------------------
-\setref{Ref.: Autor Fictício D (2023) --- busca\_local\_operadores.pdf}
-\begin{frame}{03 Metodologia e Adaptação}
-    \framesubtitle{2. Método de Melhoramento | Busca Local}
-    \begin{block}{Etapa 2.2 --- Busca Local (Intensificação)}
-        \begin{itemize}
-            \setlength\itemsep{0.2cm}
-            \item \textbf{Operador 1 (ex.: 2-OPT):} [Texto padrão descrevendo o movimento intra-rota].
-            \item \textbf{Operador 2 (ex.: Swap):} [Texto padrão descrevendo a troca entre clientes].
-            \item \textbf{Operador 3 (ex.: Relocate):} [Texto padrão descrevendo a realocação de clientes].
-            \item \textbf{Fluxo de aplicação:} [Texto padrão sobre a ordem e critério de aceitação].
-        \end{itemize}
-    \end{block}
-\end{frame}
-
-% ------------------------------------------------------------------------------
-% SLIDE 12: PASSO 3 - CONJUNTO DE REFERÊNCIA
-% ------------------------------------------------------------------------------
-\setref{Ref.: Autor Fictício E (2019) --- conjunto\_referencia.pdf}
-\begin{frame}{03 Metodologia e Adaptação}
-    \framesubtitle{3. Conjunto de Referência}
+\setref{}
+\begin{frame}{3.2 --- Método de Melhoramento}
+    \framesubtitle{Visão Geral}
+    \vspace{0.20cm}
     \centering
-    {\normalsize\bfseries\textcolor{CharcoalPrimary}{$\textcolor{BluePrimary}{\text{RefSet}} = \textcolor{BluePrimary}{b_1} + \textcolor{GreenSecondary}{b_2}$}}\par
-    \vspace{0.3cm}
-    \begin{columns}[T, onlytextwidth]
-        \begin{column}{0.48\textwidth}
-            \begin{block}{\textcolor{BluePrimary}{Melhores Soluções ($b_1$ --- Qualidade)}}
-                \begin{itemize}
-                    \setlength\itemsep{0.18cm}
-                    \item \textbf{Critério:} [Texto padrão sobre seleção por função objetivo].
-                    \item \textbf{Tamanho:} [Definir tamanho $b_1$].
-                \end{itemize}
-            \end{block}
+    \begin{tikzpicture}[
+        io/.style={
+            rectangle, rounded corners=4pt, draw=BorderSubtle, fill=BgSubtle, thick,
+            text width=1.55cm, minimum height=1.10cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=4pt
+        },
+        phase1/.style={
+            rectangle, rounded corners=4pt, draw=BluePrimary!70, fill=BluePrimary!7, thick,
+            text width=2.45cm, minimum height=1.25cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=5pt
+        },
+        phase2/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary!80, fill=GreenSecondary!8, thick,
+            text width=2.45cm, minimum height=1.25cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=5pt
+        },
+        check/.style={
+            rectangle, rounded corners=9pt, draw=CharcoalPrimary!65, fill=white, thick,
+            text width=1.15cm, minimum height=0.62cm, align=center, font=\scriptsize\bfseries, text=CharcoalPrimary,
+            inner sep=4pt
+        },
+        discard/.style={
+            rectangle, rounded corners=4pt, draw=GrayMedium, fill=GrayMedium!10, thick,
+            text width=2.40cm, minimum height=0.72cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=4pt
+        },
+        outbox/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary, fill=GreenSecondary!12, thick,
+            text width=1.55cm, minimum height=1.10cm, align=center, font=\scriptsize\bfseries, text=GreenSecondary,
+            inner sep=4pt
+        }
+    ]
+        \node[io] (in) {Solução\\candidata};
+
+        \node[phase1, right=0.45cm of in] (f1) {
+            \textcolor{BluePrimary}{\textbf{Reparo}}\\[2pt]
+            {\tiny Se rotas $> K$, tenta eliminar veículos extras}
+        };
+
+        \node[check, right=0.45cm of f1] (dec) {Viável?};
+
+        \node[phase2, right=0.65cm of dec] (f2) {
+            \textcolor{GreenSecondary}{\textbf{VND}}\\[2pt]
+            {\tiny Busca local (2-opt, Relocate e Swap)}
+        };
+
+        \node[outbox, right=0.45cm of f2] (out) {Solução\\aprimorada};
+
+        \node[discard, below=0.65cm of dec] (drop) {
+            \textbf{Descartada}\\
+        };
+
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (in) -- (f1);
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (f1) -- (dec);
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (dec) -- node[above=1pt, font=\tiny\bfseries, text=GreenSecondary] {Sim} (f2);
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (f2) -- (out);
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (dec) -- node[right=2pt, font=\tiny\bfseries, text=GrayMedium] {Não} (drop);
+    \end{tikzpicture}
+
+    \vspace{0.40cm}
+    \begin{itemize}
+        \small
+        \setlength\itemsep{0.18cm}
+        \item O método é acionado tanto sobre a população inicial $P$ quanto sobre as novas soluções geradas na etapa de combinação.
+        \item Soluções já viáveis seguem direto para a busca local, enquanto aquelas que continuam inviáveis após o reparo são descartadas sem consumir o VND.
+    \end{itemize}
+\end{frame}
+
+ 
+% SLIDE 10: PASSO 2.1 - VIABILIZAÇÃO (REPARO)
+ 
+\setref{Ref.: Autoria própria.}
+\begin{frame}{3.2  - Método de Melhoramento}
+    \framesubtitle{Reparo}
+    \begin{columns}[c, onlytextwidth]
+        \begin{column}{0.45\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.22cm}
+                \item Soluções com mais de $K$ rotas passam por um reparo que tenta esvaziar o veículo mais leve, começando pelo cliente mais pesado ($c$).
+            \end{itemize}
+            \vspace{0.22cm}
+            \begin{tikzpicture}
+                \node[
+                    fill=GreenSecondary!8,
+                    draw=GreenSecondary!45,
+                    rounded corners=4pt,
+                    inner xsep=8pt,
+                    inner ysep=6pt,
+                    text width=0.92\linewidth,
+                    align=center,
+                    font=\scriptsize,
+                    text=CharcoalPrimary
+                ] {Nas 53 instâncias, o reparo recuperou \textcolor{GreenSecondary}{\textbf{846 de 881 rotas extras (96,0\%)}}.};
+            \end{tikzpicture}
         \end{column}
-        \begin{column}{0.48\textwidth}
-            \begin{block}{\textcolor{GreenSecondary}{Soluções Mais Diversas ($b_2$ --- Diversidade)}}
-                \begin{itemize}
-                    \setlength\itemsep{0.18cm}
-                    \item \textbf{Métrica:} [Texto padrão sobre a distância entre soluções].
-                    \item \textbf{Tamanho:} [Definir tamanho $b_2$].
-                \end{itemize}
-            \end{block}
+        \begin{column}{0.52\textwidth}
+            \centering
+            \begin{tikzpicture}[
+                lvlbox/.style={
+                    rectangle, rounded corners=3pt, draw=BorderSubtle, fill=BgSubtle, thick,
+                    text width=5.2cm, align=left, font=\scriptsize, text=CharcoalPrimary,
+                    inner xsep=7pt, inner ysep=5pt
+                },
+                failbox/.style={
+                    rectangle, rounded corners=3pt, draw=GrayMedium, fill=GrayMedium!10, thick,
+                    text width=5.2cm, align=center, font=\scriptsize\bfseries, text=CharcoalPrimary,
+                    inner xsep=7pt, inner ysep=5pt
+                },
+                edgelbl/.style={right=2pt, font=\tiny, text=GrayMedium}
+            ]
+                \node[lvlbox] (l1) {
+                    \textcolor{BluePrimary}{\textbf{Inserção direta}}\\
+                    Insere $c$ na melhor posição de uma rota real com espaço.
+                };
+                \node[lvlbox, below=0.42cm of l1] (l2) {
+                    \textcolor{BluePrimary}{\textbf{Abre espaço}}\\
+                    Move cliente $a$ de $R_1 \rightarrow R_2$ e encaixa $c$ em $R_1$.
+                };
+                \node[lvlbox, below=0.42cm of l2] (l3) {
+                    \textcolor{GreenSecondary}{\textbf{Alívio na rota extra}}\\
+                    Troca $c$ por um cliente $a$ mais leve ($q_a < q_c$) de $R_1$, reduzindo a carga restante.
+                };
+                \node[failbox, below=0.42cm of l3] (l4) {
+                    Descarta solução
+                };
+
+                \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (l1) -- node[edgelbl] {Não coube} (l2);
+                \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (l2) -- node[edgelbl] {Não abriu} (l3);
+                \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (l3) -- node[edgelbl] {Sem troca} (l4);
+
+                % Seta de retorno do Nível 3 para o Nível 1
+                \draw[-{Stealth[length=2mm]}, GreenSecondary, thick, rounded corners=4pt]
+                    (l3.east) -- ++(0.45,0) |- (l1.east)
+                    node[pos=0.25, right, font=\tiny\bfseries, text=GreenSecondary, align=left] {Repete\\com $a$};
+            \end{tikzpicture}
         \end{column}
     \end{columns}
 \end{frame}
 
+ 
+% SLIDE 11A: PASSO 2.2 - BUSCA LOCAL (2-OPT)
+ 
+\setref{Ref.: Lin (1965); Maquera Sosa, Galvão \& Gandelman (2007).}
+\begin{frame}{3.2  - Método de Melhoramento}
+    \framesubtitle{Movimento de Busca Local (2-opt)}
+    \begin{itemize}
+        \small
+        \item Atua dentro de uma mesma rota invertendo uma fatia contínua \texttt{[i..j]} do vetor para desfazer cruzamentos de arestas, sem alterar a carga do veículo.
+    \end{itemize}
+
+    \vspace{0.18cm}
+    \centering
+    {\scriptsize\textcolor{GrayMedium}{Representação no grafo}}\par
+    \vspace{0.10cm}
+    \begin{tikzpicture}[
+        scale=0.92,
+        dep/.style={rectangle, fill=CharcoalPrimary, text=white, minimum size=0.40cm, inner sep=0pt, font=\scriptsize\bfseries},
+        cnode/.style={circle, draw=BluePrimary, fill=white, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=BluePrimary},
+        hnode/.style={circle, draw=BluePrimary, fill=BluePrimary, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=white}
+    ]
+        % === ANTES ===
+        \begin{scope}[shift={(0,0)}]
+            \coordinate (D)  at (0.0,  0.00);
+            \coordinate (N2) at (1.1,  0.90);
+            \coordinate (N8) at (2.7,  0.90);
+            \coordinate (N5) at (2.7, -0.80);
+            \coordinate (N3) at (1.1, -0.80);
+
+            \draw[BluePrimary!65, thick] (D) -- (N2);
+            \draw[GrayMedium, dashed, thick] (N2) -- (N5);
+            \draw[BluePrimary!65, thick] (N5) -- (N8);
+            \draw[GrayMedium, dashed, thick] (N8) -- (N3);
+            \draw[BluePrimary!65, thick] (N3) -- (D);
+
+            \node[dep]   at (D)  {0};
+            \node[cnode] at (N2) {2};
+            \node[hnode] at (N8) {8};
+            \node[hnode] at (N5) {5};
+            \node[cnode] at (N3) {3};
+            \node[font=\scriptsize\bfseries, text=GrayMedium] at (1.35, -1.25) {Antes (com cruzamento)};
+        \end{scope}
+
+        % Seta de transição
+        \draw[-{Stealth[length=2.2mm]}, BluePrimary, thick] (3.45, 0.05) -- (4.85, 0.05)
+            node[midway, above, font=\scriptsize\ttfamily, text=BluePrimary] {2-opt};
+
+        % === DEPOIS ===
+        \begin{scope}[shift={(5.6,0)}]
+            \coordinate (D)  at (0.0,  0.00);
+            \coordinate (N2) at (1.1,  0.90);
+            \coordinate (N8) at (2.7,  0.90);
+            \coordinate (N5) at (2.7, -0.80);
+            \coordinate (N3) at (1.1, -0.80);
+
+            \draw[BluePrimary!65, thick] (D) -- (N2);
+            \draw[BluePrimary, line width=1.5pt] (N2) -- (N8);
+            \draw[BluePrimary!65, thick] (N8) -- (N5);
+            \draw[BluePrimary, line width=1.5pt] (N5) -- (N3);
+            \draw[BluePrimary!65, thick] (N3) -- (D);
+
+            \node[dep]   at (D)  {0};
+            \node[cnode] at (N2) {2};
+            \node[hnode] at (N8) {8};
+            \node[hnode] at (N5) {5};
+            \node[cnode] at (N3) {3};
+            \node[font=\scriptsize\bfseries, text=BluePrimary] at (1.35, -1.25) {Depois (sem cruzamento)};
+        \end{scope}
+    \end{tikzpicture}
+
+    \vspace{0.18cm}
+    {\color{BorderSubtle}\hrule}
+    \vspace{0.16cm}
+
+    {\scriptsize\textcolor{GrayMedium}{Efeito no vetor da rota}}\par
+    \vspace{0.10cm}
+    \begin{tikzpicture}[
+        scale=0.95,
+        vcell/.style={rectangle, draw=BorderSubtle, fill=white, minimum width=0.52cm, minimum height=0.46cm, inner sep=1pt, font=\scriptsize\ttfamily, text=CharcoalPrimary},
+        vdep/.style={rectangle, draw=BorderSubtle, dashed, fill=BgSubtle, minimum width=0.46cm, minimum height=0.46cm, inner sep=1pt, font=\tiny\ttfamily, text=GrayMedium},
+        vblue/.style={vcell, draw=BluePrimary, fill=BluePrimary!14, text=BluePrimary, font=\scriptsize\ttfamily\bfseries},
+        rlbl/.style={font=\scriptsize\bfseries, text=BluePrimary, anchor=east}
+    ]
+        \node[rlbl] at (-0.30, 0) {$R_1$};
+        \node[vdep]  at (0.00, 0) {0};
+        \node[vcell] at (0.52, 0) {2};
+        \node[vblue] at (1.06, 0) {5};
+        \node[vblue] at (1.60, 0) {8};
+        \node[vcell] at (2.14, 0) {3};
+        \node[vdep]  at (2.66, 0) {0};
+
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (3.15, 0) -- (4.65, 0)
+            node[midway, above, font=\tiny\ttfamily, text=BluePrimary] {reversed([5, 8])};
+
+        \node[rlbl] at (5.15, 0) {$R_1$};
+        \node[vdep]  at (5.45, 0) {0};
+        \node[vcell] at (5.97, 0) {2};
+        \node[vblue] at (6.51, 0) {8};
+        \node[vblue] at (7.05, 0) {5};
+        \node[vcell] at (7.59, 0) {3};
+        \node[vdep]  at (8.11, 0) {0};
+    \end{tikzpicture}
+\end{frame}
+
+ 
+% SLIDE 11B: PASSO 2.2 - BUSCA LOCAL (RELOCATE 1-0)
+ 
+\setref{Ref.: Ball et al. (1995); Maquera Sosa, Galvão \& Gandelman (2007).}
+\begin{frame}{3.2  - Método de Melhoramento}
+    \framesubtitle{Movimento de Busca Local (Relocate 1-0)}
+    \begin{itemize}
+        \small
+        \item Remove um cliente de $R_1$ e insere na melhor posição de outra rota $R_2$ com folga de capacidade ($Q$), podendo eliminar rotas vazias.
+    \end{itemize}
+
+    \vspace{0.14cm}
+    \centering
+    {\scriptsize\textcolor{GrayMedium}{Representação no grafo}}\par
+    \vspace{0.08cm}
+    \begin{tikzpicture}[
+        scale=0.86,
+        dep/.style={rectangle, fill=CharcoalPrimary, text=white, minimum size=0.40cm, inner sep=0pt, font=\scriptsize\bfseries},
+        bnode/.style={circle, draw=BluePrimary, fill=white, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=BluePrimary},
+        gnode/.style={circle, draw=GreenSecondary, fill=white, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=GreenSecondary},
+        hgreen/.style={circle, draw=GreenSecondary, fill=GreenSecondary, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=white}
+    ]
+        % === ANTES ===
+        \begin{scope}[shift={(0,0)}]
+            \coordinate (D)  at ( 0.00,  0.00);
+            \coordinate (N2) at (-1.15,  0.90);
+            \coordinate (N8) at (-1.15, -0.85);
+            \coordinate (N4) at ( 1.00,  0.90);
+            \coordinate (N7) at ( 1.00, -0.85);
+            \coordinate (N5) at ( 1.85,  0.02);
+
+            % R1 (Azul) esticando até o 5
+            \draw[BluePrimary!70, thick] (D) -- (N2);
+            \draw[BluePrimary, dashed, thick] (N2) -- (N5) -- (N8);
+            \draw[BluePrimary!70, thick] (N8) -- (D);
+            % R2 (Verde)
+            \draw[GreenSecondary!70, thick] (D) -- (N4);
+            \draw[GreenSecondary, dashed, thick] (N4) -- (N7);
+            \draw[GreenSecondary!70, thick] (N7) -- (D);
+
+            \node[dep]    at (D)  {0};
+            \node[bnode]  at (N2) {2};
+            \node[bnode]  at (N8) {8};
+            \node[gnode]  at (N4) {4};
+            \node[gnode]  at (N7) {7};
+            \node[hgreen] at (N5) {5};
+            \node[font=\tiny\bfseries, text=BluePrimary]    at (-1.65, 0.02) {$R_1$};
+            \node[font=\tiny\bfseries, text=GreenSecondary] at ( 1.65, 0.90) {$R_2$};
+            \node[font=\scriptsize\bfseries, text=GrayMedium] at (0.20, -1.30) {Antes};
+        \end{scope}
+
+        % Seta de transição
+        \draw[-{Stealth[length=2.2mm]}, GreenSecondary, thick] (2.45, 0.02) -- (3.85, 0.02)
+            node[midway, above, font=\scriptsize\ttfamily, text=GreenSecondary] {Relocate};
+
+        % === DEPOIS ===
+        \begin{scope}[shift={(5.85,0)}]
+            \coordinate (D)  at ( 0.00,  0.00);
+            \coordinate (N2) at (-1.15,  0.90);
+            \coordinate (N8) at (-1.15, -0.85);
+            \coordinate (N4) at ( 1.00,  0.90);
+            \coordinate (N7) at ( 1.00, -0.85);
+            \coordinate (N5) at ( 1.85,  0.02);
+
+            % R1 (Azul) encurtada
+            \draw[BluePrimary!70, thick] (D) -- (N2);
+            \draw[BluePrimary, line width=1.5pt] (N2) -- (N8);
+            \draw[BluePrimary!70, thick] (N8) -- (D);
+            % R2 (Verde) absorvendo 5
+            \draw[GreenSecondary!70, thick] (D) -- (N4);
+            \draw[GreenSecondary, line width=1.5pt] (N4) -- (N5) -- (N7);
+            \draw[GreenSecondary!70, thick] (N7) -- (D);
+
+            \node[dep]    at (D)  {0};
+            \node[bnode]  at (N2) {2};
+            \node[bnode]  at (N8) {8};
+            \node[gnode]  at (N4) {4};
+            \node[gnode]  at (N7) {7};
+            \node[hgreen] at (N5) {5};
+            \node[font=\tiny\bfseries, text=BluePrimary]    at (-1.65, 0.02) {$R_1$};
+            \node[font=\tiny\bfseries, text=GreenSecondary] at ( 1.65, 0.90) {$R_2$};
+            \node[font=\scriptsize\bfseries, text=GreenSecondary] at (0.20, -1.30) {Depois};
+        \end{scope}
+    \end{tikzpicture}
+
+    \vspace{0.14cm}
+    {\color{BorderSubtle}\hrule}
+    \vspace{0.14cm}
+
+    {\scriptsize\textcolor{GrayMedium}{Efeito nos vetores das rotas}}\par
+    \vspace{0.08cm}
+    \begin{tikzpicture}[
+        scale=0.94,
+        vcell/.style={rectangle, draw=BorderSubtle, fill=white, minimum width=0.50cm, minimum height=0.42cm, inner sep=1pt, font=\scriptsize\ttfamily, text=CharcoalPrimary},
+        vdep/.style={rectangle, draw=BorderSubtle, dashed, fill=BgSubtle, minimum width=0.44cm, minimum height=0.42cm, inner sep=1pt, font=\tiny\ttfamily, text=GrayMedium},
+        vgreen/.style={vcell, draw=GreenSecondary, fill=GreenSecondary!14, text=GreenSecondary, font=\scriptsize\ttfamily\bfseries},
+        rlbl/.style={font=\scriptsize\bfseries, anchor=east}
+    ]
+        % Antes R1
+        \node[rlbl, text=BluePrimary] at (-0.30,  0.28) {$R_1$};
+        \node[vdep]   at (0.00,  0.28) {0};
+        \node[vcell]  at (0.50,  0.28) {2};
+        \node[vgreen] at (1.02,  0.28) {5};
+        \node[vcell]  at (1.54,  0.28) {8};
+        \node[vdep]   at (2.04,  0.28) {0};
+        % Antes R2
+        \node[rlbl, text=GreenSecondary] at (-0.30, -0.28) {$R_2$};
+        \node[vdep]  at (0.00, -0.28) {0};
+        \node[vcell] at (0.50, -0.28) {4};
+        \node[vcell] at (1.02, -0.28) {7};
+        \node[vdep]  at (1.52, -0.28) {0};
+
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (2.65, 0) -- (4.20, 0)
+            node[midway, above, font=\tiny\ttfamily, text=GreenSecondary] {pop / insert};
+
+        % Depois R1
+        \node[rlbl, text=BluePrimary] at (4.70,  0.28) {$R_1$};
+        \node[vdep]  at (5.00,  0.28) {0};
+        \node[vcell] at (5.50,  0.28) {2};
+        \node[vcell] at (6.02,  0.28) {8};
+        \node[vdep]  at (6.52,  0.28) {0};
+        % Depois R2
+        \node[rlbl, text=GreenSecondary] at (4.70, -0.28) {$R_2$};
+        \node[vdep]   at (5.00, -0.28) {0};
+        \node[vcell]  at (5.50, -0.28) {4};
+        \node[vgreen] at (6.02, -0.28) {5};
+        \node[vcell]  at (6.54, -0.28) {7};
+        \node[vdep]   at (7.04, -0.28) {0};
+    \end{tikzpicture}
+\end{frame}
+
+ 
+% SLIDE 11C: PASSO 2.2 - BUSCA LOCAL (SWAP 1-1)
+ 
+\setref{Ref.: Ball et al. (1995); Maquera Sosa, Galvão \& Gandelman (2007).}
+\begin{frame}{3.2  - Método de Melhoramento}
+    \framesubtitle{Movimento de Busca Local (Swap 1-1)}
+    \begin{itemize}
+        \small
+        \item Troca um cliente de $R_1$ por outro de $R_2$ diretamente nas suas posições, validando o limite de capacidade $Q$ nos dois veículos.
+    \end{itemize}
+
+    \vspace{0.14cm}
+    \centering
+    {\scriptsize\textcolor{GrayMedium}{Representação no grafo}}\par
+    \vspace{0.08cm}
+    \begin{tikzpicture}[
+        scale=0.86,
+        dep/.style={rectangle, fill=CharcoalPrimary, text=white, minimum size=0.40cm, inner sep=0pt, font=\scriptsize\bfseries},
+        bnode/.style={circle, draw=BluePrimary, fill=white, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=BluePrimary},
+        gnode/.style={circle, draw=GreenSecondary, fill=white, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=GreenSecondary},
+        hblue/.style={circle, draw=BluePrimary, fill=BluePrimary, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=white},
+        hgreen/.style={circle, draw=GreenSecondary, fill=GreenSecondary, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=white}
+    ]
+        % === ANTES ===
+        \begin{scope}[shift={(0,0)}]
+            \coordinate (D)  at ( 0.00,  0.00);
+            \coordinate (N2) at (-0.95,  0.95);
+            \coordinate (N8) at (-0.95, -0.90);
+            \coordinate (N7) at (-1.80,  0.02);
+            \coordinate (N4) at ( 0.95,  0.95);
+            \coordinate (N9) at ( 0.95, -0.90);
+            \coordinate (N5) at ( 1.80,  0.02);
+
+            % R1 (Azul) cruzando para a direita até o 5
+            \draw[BluePrimary!70, thick] (D) -- (N2);
+            \draw[BluePrimary, dashed, thick] (N2) -- (N5) -- (N8);
+            \draw[BluePrimary!70, thick] (N8) -- (D);
+            % R2 (Verde) cruzando para a esquerda até o 7
+            \draw[GreenSecondary!70, thick] (D) -- (N4);
+            \draw[GreenSecondary, dashed, thick] (N4) -- (N7) -- (N9);
+            \draw[GreenSecondary!70, thick] (N9) -- (D);
+
+            \node[dep]    at (D)  {0};
+            \node[bnode]  at (N2) {2};
+            \node[bnode]  at (N8) {8};
+            \node[gnode]  at (N4) {4};
+            \node[gnode]  at (N9) {9};
+            \node[hblue]  at (N5) {5};
+            \node[hgreen] at (N7) {7};
+            \node[font=\tiny\bfseries, text=BluePrimary]    at (-1.65, 0.95) {$R_1$};
+            \node[font=\tiny\bfseries, text=GreenSecondary] at ( 1.65, 0.95) {$R_2$};
+            \node[font=\scriptsize\bfseries, text=GrayMedium] at (0.00, -1.32) {Antes};
+        \end{scope}
+
+        % Seta de transição
+        \draw[-{Stealth[length=2.2mm]}, CharcoalPrimary, thick] (2.40, 0.02) -- (3.80, 0.02)
+            node[midway, above, font=\scriptsize\ttfamily, text=CharcoalPrimary] {Swap};
+
+        % === DEPOIS ===
+        \begin{scope}[shift={(6.20,0)}]
+            \coordinate (D)  at ( 0.00,  0.00);
+            \coordinate (N2) at (-0.95,  0.95);
+            \coordinate (N8) at (-0.95, -0.90);
+            \coordinate (N7) at (-1.80,  0.02);
+            \coordinate (N4) at ( 0.95,  0.95);
+            \coordinate (N9) at ( 0.95, -0.90);
+            \coordinate (N5) at ( 1.80,  0.02);
+
+            % R1 (Azul) limpa à esquerda
+            \draw[BluePrimary!70, thick] (D) -- (N2);
+            \draw[BluePrimary, line width=1.5pt] (N2) -- (N7) -- (N8);
+            \draw[BluePrimary!70, thick] (N8) -- (D);
+            % R2 (Verde) limpa à direita
+            \draw[GreenSecondary!70, thick] (D) -- (N4);
+            \draw[GreenSecondary, line width=1.5pt] (N4) -- (N5) -- (N9);
+            \draw[GreenSecondary!70, thick] (N9) -- (D);
+
+            \node[dep]    at (D)  {0};
+            \node[bnode]  at (N2) {2};
+            \node[bnode]  at (N8) {8};
+            \node[gnode]  at (N4) {4};
+            \node[gnode]  at (N9) {9};
+            \node[hblue]  at (N5) {5};
+            \node[hgreen] at (N7) {7};
+            \node[font=\tiny\bfseries, text=BluePrimary]    at (-1.65, 0.95) {$R_1$};
+            \node[font=\tiny\bfseries, text=GreenSecondary] at ( 1.65, 0.95) {$R_2$};
+            \node[font=\scriptsize\bfseries, text=CharcoalPrimary] at (0.00, -1.32) {Depois};
+        \end{scope}
+    \end{tikzpicture}
+
+    \vspace{0.14cm}
+    {\color{BorderSubtle}\hrule}
+    \vspace{0.14cm}
+
+    {\scriptsize\textcolor{GrayMedium}{Efeito nos vetores das rotas}}\par
+    \vspace{0.08cm}
+    \begin{tikzpicture}[
+        scale=0.94,
+        vcell/.style={rectangle, draw=BorderSubtle, fill=white, minimum width=0.50cm, minimum height=0.42cm, inner sep=1pt, font=\scriptsize\ttfamily, text=CharcoalPrimary},
+        vdep/.style={rectangle, draw=BorderSubtle, dashed, fill=BgSubtle, minimum width=0.44cm, minimum height=0.42cm, inner sep=1pt, font=\tiny\ttfamily, text=GrayMedium},
+        vblue/.style={vcell, draw=BluePrimary, fill=BluePrimary!14, text=BluePrimary, font=\scriptsize\ttfamily\bfseries},
+        vgreen/.style={vcell, draw=GreenSecondary, fill=GreenSecondary!14, text=GreenSecondary, font=\scriptsize\ttfamily\bfseries},
+        rlbl/.style={font=\scriptsize\bfseries, anchor=east}
+    ]
+        % Antes R1
+        \node[rlbl, text=BluePrimary] at (-0.30,  0.28) {$R_1$};
+        \node[vdep]  at (0.00,  0.28) {0};
+        \node[vcell] at (0.50,  0.28) {2};
+        \node[vblue] at (1.02,  0.28) {5};
+        \node[vcell] at (1.54,  0.28) {8};
+        \node[vdep]  at (2.04,  0.28) {0};
+        % Antes R2
+        \node[rlbl, text=GreenSecondary] at (-0.30, -0.28) {$R_2$};
+        \node[vdep]   at (0.00, -0.28) {0};
+        \node[vcell]  at (0.50, -0.28) {4};
+        \node[vgreen] at (1.02, -0.28) {7};
+        \node[vcell]  at (1.54, -0.28) {9};
+        \node[vdep]   at (2.04, -0.28) {0};
+
+        \draw[-{Stealth[length=2mm]}, CharcoalPrimary, thick] (2.65, 0) -- (4.20, 0)
+            node[midway, above, font=\tiny, text=CharcoalPrimary] {troca direta};
+
+        % Depois R1
+        \node[rlbl, text=BluePrimary] at (4.70,  0.28) {$R_1$};
+        \node[vdep]   at (5.00,  0.28) {0};
+        \node[vcell]  at (5.50,  0.28) {2};
+        \node[vgreen] at (6.02,  0.28) {7};
+        \node[vcell]  at (6.54,  0.28) {8};
+        \node[vdep]   at (7.04,  0.28) {0};
+        % Depois R2
+        \node[rlbl, text=GreenSecondary] at (4.70, -0.28) {$R_2$};
+        \node[vdep]  at (5.00, -0.28) {0};
+        \node[vcell] at (5.50, -0.28) {4};
+        \node[vblue] at (6.02, -0.28) {5};
+        \node[vcell] at (6.54, -0.28) {9};
+        \node[vdep]  at (7.04, -0.28) {0};
+    \end{tikzpicture}
+\end{frame}
+
+ 
+% SLIDE 11D: PASSO 2.2 - BUSCA LOCAL (VND)
+ 
+\setref{Ref.: Hansen \& Mladenović (2001).}
+\begin{frame}{3.2  - Método de Melhoramento}
+    \framesubtitle{Fluxo VND (Variable Neighborhood Descent)}
+    \vspace{0.10cm}
+    \centering
+    \begin{tikzpicture}[
+        vndbox/.style={
+            rectangle, rounded corners=4pt, draw=BluePrimary!65, fill=BluePrimary!7, thick,
+            text width=2.0cm, minimum height=1.05cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=4pt
+        },
+        endbox/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary, fill=GreenSecondary!10, thick,
+            text width=1.9cm, minimum height=1.05cm, align=center, font=\scriptsize\bfseries, text=GreenSecondary,
+            inner sep=4pt
+        },
+        fwlbl/.style={above=1pt, font=\tiny, text=GrayMedium, align=center}
+    ]
+        \node[vndbox] (n1) at (0, 0) {
+            \textcolor{BluePrimary}{\textbf{2-opt}}\\
+            {\tiny Intra-rota}
+        };
+        \node[vndbox] (n2) at (3.55, 0) {
+            \textcolor{BluePrimary}{\textbf{Relocate}}\\
+            {\tiny Entre rotas (1-0)}
+        };
+        \node[vndbox] (n3) at (7.10, 0) {
+            \textcolor{BluePrimary}{\textbf{Swap}}\\
+            {\tiny Entre rotas (1-1)}
+        };
+        \node[endbox] (end) at (10.60, 0) {
+            Ótimo local
+        };
+
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (n1) -- node[fwlbl] {Sem\\melhora} (n2);
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (n2) -- node[fwlbl] {Sem\\melhora} (n3);
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (n3) -- node[fwlbl] {Sem\\melhora} (end);
+
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick, rounded corners=5pt]
+            (n2.south) -- ++(0, -0.48) -| ([xshift=0.25cm]n1.south)
+            node[pos=0.25, above, font=\tiny\bfseries, text=BluePrimary] {Melhorou ($k = 0$)};
+
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick, rounded corners=5pt]
+            (n3.south) -- ++(0, -0.98) -| ([xshift=-0.25cm]n1.south)
+            node[pos=0.25, below, font=\tiny\bfseries, text=BluePrimary] {Melhorou (reinicia no 2-opt)};
+    \end{tikzpicture}
+
+    \vspace{0.25cm}
+    \begin{itemize}
+        \footnotesize
+        \setlength\itemsep{0.14cm}
+        \item As vizinhanças rodam em ordem crescente de custo, voltando ao \texttt{2-opt} sempre que \texttt{Relocate} ou \texttt{Swap} melhora a solução.
+        \item O ciclo encerra ao atingir um ótimo local conjunto nas três vizinhanças.
+    \end{itemize}
+
+    \vspace{0.16cm}
+    \noindent\begin{tikzpicture}
+        \node[
+            fill=BgSubtle,
+            text width=\dimexpr\textwidth-0.55cm\relax,
+            inner xsep=0.25cm,
+            inner ysep=0.14cm,
+            font=\scriptsize,
+            text=CharcoalPrimary,
+            anchor=west
+        ] (bar) at (0,0) {Nos três operadores, cada movimento avalia em tempo $O(1)$ apenas a variação ($\Delta$) dos arcos modificados, sem recalcular a rota inteira, e aplica imediatamente a primeira melhoria encontrada (\textit{First-Improvement}, $\Delta < 0$).};
+        \fill[BluePrimary] (bar.north west) rectangle ([xshift=2.5pt]bar.south west);
+    \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 12A: PASSO 3 - VISÃO GERAL DO CONJUNTO DE REFERÊNCIA
+% ------------------------------------------------------------------------------
+\setref{Ref.: Laguna \& Martí (2003).}
+\begin{frame}{3.3 - Conjunto de Referência}
+    \framesubtitle{Visão Geral}
+    \vspace{0.16cm}
+    \centering
+    \begin{tikzpicture}[
+        io/.style={
+            rectangle, rounded corners=4pt, draw=BorderSubtle, fill=BgSubtle, thick,
+            text width=1.35cm, minimum height=1.12cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        stepbox/.style={
+            rectangle, rounded corners=4pt, draw=BluePrimary!70, fill=BluePrimary!7, thick,
+            text width=1.95cm, minimum height=1.18cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        rsbox/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary, fill=GreenSecondary!10, thick,
+            text width=1.70cm, minimum height=1.18cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        loopbox/.style={
+            rectangle, rounded corners=4pt, draw=GrayMedium, dashed, fill=BgSubtle, thick,
+            text width=2.05cm, minimum height=1.18cm, align=center, font=\scriptsize, text=GrayMedium,
+            inner sep=3.5pt
+        },
+        updbox/.style={
+            rectangle, rounded corners=4pt, draw=CharcoalPrimary!65, fill=white, thick,
+            text width=2.00cm, minimum height=1.18cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        rebbox/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary!75, fill=GreenSecondary!7, thick,
+            text width=3.20cm, minimum height=0.78cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        }
+    ]
+        \node[io] (in) {População\\melhorada $P$};
+
+        \node[stepbox, right=0.28cm of in] (build) {
+            \textcolor{BluePrimary}{\textbf{Construção}}\\[2pt]
+            {\tiny Filtra cópias e escolhe $b_1 + b_2$}
+        };
+
+        \node[rsbox, right=0.28cm of build] (rs) {
+            \textcolor{GreenSecondary}{\textbf{RefSet}}\\[2pt]
+            {\tiny $b$ soluções ordenadas}
+        };
+
+        \node[loopbox, right=0.32cm of rs] (loop) {
+            \textcolor{CharcoalPrimary}{\textbf{Métodos 4, 5 e 2}}\\[2pt]
+            {\tiny Combinação e VND geram filhos}
+        };
+
+        \node[updbox, right=0.32cm of loop] (upd) {
+            \textcolor{CharcoalPrimary}{\textbf{Atualização Estática}}\\[2pt]
+            {\tiny Avalia lote de filhos ao fim do ciclo}
+        };
+
+        \node[rebbox, below=0.62cm of loop] (reb) {
+            \textcolor{GreenSecondary}{\textbf{Reconstrução (\textit{Rebuild})}}\\[1pt]
+            {\tiny Mantém $b_1$ e renova $b_2$}
+        };
+
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (in) -- (build);
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (build) -- (rs);
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (rs) -- (loop);
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (loop) -- (upd);
+
+        % Retorno superior: novas soluções aceitas
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick, rounded corners=4pt]
+            (upd.north) -- ++(0, 0.38) coordinate (topr)
+            -- (topr -| rs.north) node[midway, above=2pt, font=\tiny\bfseries, text=BluePrimary] {Novas soluções aceitas}
+            -- (rs.north);
+
+        % Retorno inferior: estagnou -> Rebuild -> RefSet
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick, rounded corners=4pt]
+            (upd.south) |- (reb.east)
+            node[pos=0.25, right=3pt, font=\tiny\bfseries, text=GrayMedium] {Estagnou};
+
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick, rounded corners=4pt]
+            (reb.west) -| (rs.south)
+            node[pos=0.75, left=3pt, font=\tiny\bfseries, text=GreenSecondary] {Renovado};
+    \end{tikzpicture}
+
+    \vspace{0.30cm}
+    \begin{itemize}
+        \small
+        \setlength\itemsep{0.16cm}
+        \item O método atua em dois momentos: primeiro filtra a população $P$, removendo soluções que convergiram para o mesmo ótimo local no VND, e depois gerencia a renovação do conjunto ao final de cada rodada.
+        \item Mantém o controle de soluções inéditas para evitar pares repetidos nas próximas etapas e guarda um \textit{pool} reserva de candidatas para alimentar a reconstrução em caso de estagnação.
+    \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 12B: PASSO 3 - CONSTRUÇÃO E PROPORÇÕES DO REFSET
+% ------------------------------------------------------------------------------
+\setref{Ref.: Laguna \& Martí (2003); Maquera Sosa, Galvão \& Gandelman (2007).}
+\begin{frame}{3.3 - Conjunto de Referência}
+    \framesubtitle{Construção do RefSet}
+    \begin{columns}[c, onlytextwidth]
+        \begin{column}{0.50\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.28cm}
+                \item Sem soluções repetidas em $P$, as $b_1$ de menor custo formam a parcela de qualidade.
+                \item As $b_2$ vagas restantes seguem o critério \textbf{Max-Min}, escolhendo quem possui mais arestas diferentes em relação ao grupo atual.
+                \item Com o tamanho $b$ fixo, a razão $b_1 / b$ controla o equilíbrio entre qualidade e diversidade como um único parâmetro na calibração.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.47\textwidth}
+            \centering
+            {\footnotesize\bfseries\textcolor{CharcoalPrimary}{Variação da razão $b_1 / b$ no RefSet}}\par
+            \vspace{0.14cm}
+            \begin{tikzpicture}[
+                qbar/.style={rectangle, draw=BluePrimary, fill=BluePrimary!18, thick, minimum height=0.58cm, inner sep=0pt, font=\scriptsize\bfseries, text=BluePrimary, anchor=west},
+                dbar/.style={rectangle, draw=GreenSecondary, fill=GreenSecondary!18, thick, minimum height=0.58cm, inner sep=0pt, font=\scriptsize\bfseries, text=GreenSecondary, anchor=west},
+                sublbl/.style={font=\tiny, text=GrayMedium, anchor=west}
+            ]
+                % Legenda compacta
+                \fill[BluePrimary!25, draw=BluePrimary] (0.55, 2.82) rectangle (0.85, 3.04);
+                \node[font=\tiny\bfseries, text=BluePrimary, anchor=west] at (0.92, 2.93) {Qualidade ($b_1$)};
+                \fill[GreenSecondary!25, draw=GreenSecondary] (2.65, 2.82) rectangle (2.95, 3.04);
+                \node[font=\tiny\bfseries, text=GreenSecondary, anchor=west] at (3.02, 2.93) {Diversidade ($b_2$)};
+
+                % === Vetor 1: 35% / 65% (largura total = 4.8cm) ===
+                \node[qbar, minimum width=1.68cm] at (0, 2.10) {35\%};
+                \node[dbar, minimum width=3.12cm] at (1.68, 2.10) {65\%};
+                \node[sublbl] at (0, 1.62) {Maior peso em diversidade (exploração mais ampla)};
+
+                % === Vetor 2: 50% / 50% ===
+                \node[qbar, minimum width=2.40cm] at (0, 0.92) {50\%};
+                \node[dbar, minimum width=2.40cm] at (2.40, 0.92) {50\%};
+                \node[sublbl] at (0, 0.44) {Equilíbrio entre qualidade e diversidade};
+
+                % === Vetor 3: 65% / 35% ===
+                \node[qbar, minimum width=3.12cm] at (0, -0.26) {65\%};
+                \node[dbar, minimum width=1.68cm] at (3.12, -0.26) {35\%};
+                \node[sublbl] at (0, -0.74) {Maior peso em qualidade (intensificação mais rápida)};
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+
+% ------------------------------------------------------------------------------
+% SLIDE 12C: PASSO 3 - ATUALIZAÇÃO ESTÁTICA E RECONSTRUÇÃO
+% ------------------------------------------------------------------------------
+\setref{Ref.: Laguna \& Martí (2003); Maquera Sosa, Galvão \& Gandelman (2007).}
+\begin{frame}{3.3 - Conjunto de Referência}
+    \framesubtitle{Atualização Estática e Reconstrução (\textit{Rebuild})}
+    \begin{columns}[T, onlytextwidth]
+        \begin{column}{0.48\textwidth}
+            {\small\bfseries\textcolor{BluePrimary}{Atualização Estática}}\par
+            \vspace{0.22cm}
+            \centering
+            \begin{tikzpicture}[
+                cell/.style={rectangle, draw=BorderSubtle, fill=white, minimum width=0.76cm, minimum height=0.48cm, inner sep=1pt, font=\scriptsize, text=CharcoalPrimary},
+                bestc/.style={cell, draw=BluePrimary, fill=BluePrimary!14, text=BluePrimary, font=\scriptsize\bfseries},
+                worstc/.style={cell, draw=GrayMedium, fill=GrayMedium!15, text=CharcoalPrimary, font=\scriptsize\bfseries},
+                candc/.style={cell, draw=GreenSecondary, fill=GreenSecondary!15, text=GreenSecondary, font=\scriptsize\bfseries}
+            ]
+                \node[bestc]  (r1) at (0.00, 1.15) {$x^1$};
+                \node[cell]   (r2) at (0.82, 1.15) {$x^2$};
+                \node[cell]   (r3) at (1.64, 1.15) {$\dots$};
+                \node[worstc] (rb) at (2.46, 1.15) {$x^b$};
+                \node[font=\tiny, text=BluePrimary, above=2pt of r1] {melhor};
+                \node[font=\tiny, text=GrayMedium, above=2pt of rb] {pior};
+
+                \node[candc, minimum width=1.40cm] (c) at (2.46, 0.00) {Filho $x'$};
+
+                \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (c.north) -- (rb.south)
+                    node[midway, left=5pt, align=right, font=\tiny\bfseries, text=GreenSecondary] {$f(x') < f(x^b)$\\{\normalfont\textcolor{GrayMedium}{e inédita}}};
+            \end{tikzpicture}
+            \par\vspace{0.22cm}
+            \begin{itemize}
+                \footnotesize
+                \setlength\itemsep{0.18cm}
+                \item Ao final de cada ciclo de combinações, todas as soluções filhas são ordenadas pelo menor custo e avaliadas em conjunto.
+                \item Uma candidata substitui a pior solução do $\text{RefSet}$ ($x^b$) se for inédita e tiver custo menor, reordenando o vetor em seguida.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            {\small\bfseries\textcolor{GreenSecondary}{Reconstrução (\textit{Rebuild})}}\par
+            \vspace{0.22cm}
+            \centering
+            \begin{tikzpicture}[
+                qseg/.style={rectangle, draw=BluePrimary, fill=BluePrimary!18, thick, minimum width=1.95cm, minimum height=0.48cm, inner sep=2pt, font=\scriptsize\bfseries, text=BluePrimary, anchor=west},
+                oldseg/.style={rectangle, draw=GrayMedium, dashed, fill=GrayMedium!12, thick, minimum width=1.95cm, minimum height=0.48cm, inner sep=2pt, font=\scriptsize\bfseries, text=GrayMedium, anchor=west},
+                newseg/.style={rectangle, draw=GreenSecondary, fill=GreenSecondary!18, thick, minimum width=1.95cm, minimum height=0.48cm, inner sep=2pt, font=\scriptsize\bfseries, text=GreenSecondary, anchor=west}
+            ]
+                % Antes
+                \node[qseg]   (a1) at (0.00, 1.15) {$b_1$};
+                \node[oldseg] (a2) at (1.95, 1.15) {$b_2$};
+                \node[font=\tiny, text=BluePrimary, above=2pt of a1] {qualidade};
+                \node[font=\tiny, text=GrayMedium, above=2pt of a2] {diversidade};
+
+                % Depois
+                \node[qseg]   (b1) at (0.00, 0.00) {$b_1$};
+                \node[newseg] (b2) at (1.95, 0.00) {Novo $b_2$};
+
+                % Setas verticais alinhadas
+                \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (a1.south) -- (b1.north)
+                    node[midway, right=3pt, font=\tiny\bfseries, text=BluePrimary] {Mantido};
+                \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (a2.south) -- (b2.north)
+                    node[midway, right=3pt, font=\tiny\bfseries, text=GreenSecondary] {Renovado};
+            \end{tikzpicture}
+            \par\vspace{0.22cm}
+            \begin{itemize}
+                \footnotesize
+                \setlength\itemsep{0.18cm}
+                \item É acionada quando um ciclo inteiro termina sem nenhuma nova solução aceita no $\text{RefSet}$ (estagnação).
+                \item Preserva as $b_1$ soluções de qualidade e preenche as $b_2$ vagas com soluções nunca vistas, vindas da reserva de $P$ ou de novas reconstruções sobre a elite.
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+ 
 % ------------------------------------------------------------------------------
 % SLIDE 13: PASSO 4 - GERAÇÃO DE SUBCONJUNTOS
 % ------------------------------------------------------------------------------
-\setref{Ref.: Autor Fictício F (2020) --- geracao\_subconjuntos.pdf}
-\begin{frame}{03 Metodologia e Adaptação}
-    \framesubtitle{4. Geração de Subconjuntos}
-    \vspace{0.2cm}
-    \begin{columns}[T, onlytextwidth]
-        \begin{column}{0.31\textwidth}
-            \begin{block}{Subconjuntos de Pares}
-                \vspace{0.1cm}
-                [Texto padrão descrevendo a formação de pares no RefSet.]
-                \vspace{0.1cm}
-            \end{block}
-        \end{column}
-        \begin{column}{0.31\textwidth}
-            \begin{block}{Subconjuntos Maiores}
-                \vspace{0.1cm}
-                [Texto padrão descrevendo triplas ou grupos maiores, se aplicável.]
-                \vspace{0.1cm}
-            \end{block}
-        \end{column}
-        \begin{column}{0.31\textwidth}
-            \begin{block}{Regra de Novidade}
-                \vspace{0.1cm}
-                [Texto padrão sobre como evitar recombinações repetidas.]
-                \vspace{0.1cm}
-            \end{block}
-        \end{column}
-    \end{columns}
-\end{frame}
+\setref{Ref.: Laguna \& Martí (2003).}
+\begin{frame}{3.4 - Geração de Subconjuntos}
+    \framesubtitle{Formação de Pares}
+    \vspace{0.18cm}
+    \centering
+    \begin{tikzpicture}[
+        qbox/.style={
+            rectangle, rounded corners=3pt, draw=BluePrimary, fill=BluePrimary!12, thick,
+            text width=1.75cm, minimum height=0.98cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3pt
+        },
+        dbox/.style={
+            rectangle, rounded corners=3pt, draw=GreenSecondary, fill=GreenSecondary!12, thick,
+            text width=1.75cm, minimum height=0.98cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3pt
+        },
+        grp/.style={
+            rectangle, rounded corners=3pt, thick,
+            text width=2.85cm, minimum height=0.68cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3pt
+        },
+        check/.style={
+            rectangle, rounded corners=9pt, draw=CharcoalPrimary!65, fill=white, thick,
+            text width=1.45cm, minimum height=0.64cm, align=center, font=\scriptsize\bfseries, text=CharcoalPrimary,
+            inner sep=4pt
+        },
+        discard/.style={
+            rectangle, rounded corners=4pt, draw=GrayMedium, fill=GrayMedium!10, thick,
+            text width=2.15cm, minimum height=0.64cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3pt
+        },
+        outbox/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary, fill=GreenSecondary!12, thick,
+            text width=1.80cm, minimum height=1.08cm, align=center, font=\scriptsize\bfseries, text=GreenSecondary,
+            inner sep=4pt
+        }
+    ]
+        % RefSet ordenado (partição posicional)
+        \node[font=\scriptsize\bfseries, text=CharcoalPrimary] at (0, 1.32) {RefSet ordenado};
+        \node[qbox] (rq) at (0,  0.52) {\textcolor{BluePrimary}{\textbf{Qualidade}}\\{\tiny $b_1$ melhores}};
+        \node[dbox] (rd) at (0, -0.52) {\textcolor{GreenSecondary}{\textbf{Diversidade}}\\{\tiny $b_2$ restantes}};
 
-% ------------------------------------------------------------------------------
+        % Três grupos priorizados
+        \node[grp, draw=BluePrimary!75, fill=BluePrimary!7] (qq) at (3.20,  0.88) {
+            \textcolor{BluePrimary}{\textbf{1. QQ}} {\tiny (Intensificação)}\\{\tiny Qualidade $\times$ Qualidade}
+        };
+        \node[grp, draw=CharcoalPrimary!60, fill=BgSubtle] (qd) at (3.20,  0.00) {
+            \textcolor{CharcoalPrimary}{\textbf{2. QD}} {\tiny (Equilíbrio)}\\{\tiny Qualidade $\times$ Diversidade}
+        };
+        \node[grp, draw=GreenSecondary!80, fill=GreenSecondary!8] (dd) at (3.20, -0.88) {
+            \textcolor{GreenSecondary}{\textbf{3. DD}} {\tiny (Exploração)}\\{\tiny Diversidade $\times$ Diversidade}
+        };
+
+        % Filtro de novidade e saída
+        \node[check]   (chk)  at (6.40,  0.00) {Par inédito?};
+        \node[discard] (drop) at (6.40, -1.16) {\textbf{Descartado}\\{\tiny Já combinado antes}};
+        \node[outbox]  (out)  at (8.95,  0.00) {Lista de pares\\{\tiny\normalfont\textcolor{CharcoalPrimary}{segue ao Passo 5}}};
+
+        % Conexões RefSet -> Grupos
+        \draw[GrayMedium, thick] (0.98, 0.00) -- (1.35, 0.00);
+        \draw[GrayMedium, thick] (1.35, 0.88) -- (1.35, -0.88);
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick]     (1.35,  0.88) -- (qq.west);
+        \draw[-{Stealth[length=2mm]}, CharcoalPrimary, thick] (1.35,  0.00) -- (qd.west);
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick]  (1.35, -0.88) -- (dd.west);
+
+        % Conexões Grupos -> Filtro
+        \draw[GrayMedium, thick] (qq.east) -- (5.05,  0.88);
+        \draw[GrayMedium, thick] (qd.east) -- (5.05,  0.00);
+        \draw[GrayMedium, thick] (dd.east) -- (5.05, -0.88);
+        \draw[GrayMedium, thick] (5.05, 0.88) -- (5.05, -0.88);
+        \draw[-{Stealth[length=2mm]}, CharcoalPrimary, thick] (5.05, 0.00) -- (chk.west);
+
+        % Decisão
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (chk.east) -- node[above=1pt, font=\tiny\bfseries, text=GreenSecondary] {Sim} (out.west);
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick]     (chk.south) -- node[right=2pt, font=\tiny\bfseries, text=GrayMedium] {Não} (drop.north);
+    \end{tikzpicture}
+
+    \vspace{0.34cm}
+    \begin{itemize}
+        \small
+        \setlength\itemsep{0.16cm}
+        \item Utiliza apenas subconjuntos de pares (Tipo 1), sem triplas ou grupos maiores, priorizando a ordem \textbf{QQ}, \textbf{QD} e \textbf{DD}.
+    \end{itemize}
+\end{frame}
+ 
 % SLIDE 14: PASSO 5 - COMBINAÇÃO E CRITÉRIO DE PARADA
-% ------------------------------------------------------------------------------
-\setref{Ref.: Autor Fictício G (2021) --- combinacao\_parada.pdf}
-\begin{frame}{03 Metodologia e Adaptação}
-    \framesubtitle{5. Combinação e Critério de Parada}
+ 
+\setref{Ref.: Autor Fictício G (2021)  - combinacao\_parada.pdf}
+\begin{frame}{3.5  - Combinação e Critério de Parada}
+    \framesubtitle{Combinação de Soluções e Encerramento}
     \vspace{0.15cm}
     \centering
     \renewcommand{\arraystretch}{1.35}
@@ -679,17 +1553,17 @@
     \end{tabular}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 15: SEÇÃO ATUAL 04
-% ------------------------------------------------------------------------------
+ 
 \setref{}
 \sectionsummary{4}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 16: AMBIENTE E INSTÂNCIAS
-% ------------------------------------------------------------------------------
-\setref{Ref.: CVRPLib --- Augerat et al.; Fisher (base\_instancias.pdf)}
-\begin{frame}{04 Experimentos e Resultados}
+ 
+\setref{Ref.: CVRPLib  - Augerat et al.; Fisher (base\_instancias.pdf)}
+\begin{frame}{04  - Experimentos e Resultados}
     \framesubtitle{Ambiente e Instâncias}
     \vspace{0.2cm}
     \begin{columns}[T, onlytextwidth]
@@ -717,11 +1591,11 @@
     \end{columns}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 17: CALIBRAÇÃO DE PARÂMETROS
-% ------------------------------------------------------------------------------
-\setref{Ref.: Autor Fictício H (2023) --- protocolo\_calibracao.pdf}
-\begin{frame}{04 Experimentos e Resultados}
+ 
+\setref{Ref.: Autor Fictício H (2023)  - protocolo\_calibracao.pdf}
+\begin{frame}{04  - Experimentos e Resultados}
     \framesubtitle{Calibração de Parâmetros}
     \begin{columns}[c, onlytextwidth]
         \begin{column}{0.34\textwidth}
@@ -755,11 +1629,11 @@
     {\footnotesize\textbf{\textcolor{CharcoalPrimary}{Configuração escolhida:}} \textcolor{GrayMedium}{$[\text{par1} = \dots \mid \text{par2} = \dots \mid \text{par3} = \dots]$}}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 18: RESULTADOS CONSOLIDADOS
-% ------------------------------------------------------------------------------
-\setref{Ref.: Resultados Experimentais --- tabela\_consolidada.csv}
-\begin{frame}{04 Experimentos e Resultados}
+ 
+\setref{Ref.: Resultados Experimentais  - tabela\_consolidada.csv}
+\begin{frame}{04  - Experimentos e Resultados}
     \framesubtitle{Resultados Consolidados}
     \centering
     \renewcommand{\arraystretch}{1.3}
@@ -783,11 +1657,11 @@
     {\scriptsize\textcolor{GrayMedium}{Nota: [Texto padrão orientando sobre duplicação de slide caso haja muitas instâncias.]}}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 19: GRÁFICO 1 - EVOLUÇÃO DAS ITERAÇÕES
-% ------------------------------------------------------------------------------
-\setref{Ref.: Logs de Execução --- grafico\_convergencia.pdf}
-\begin{frame}{04 Experimentos e Resultados}
+ 
+\setref{Ref.: Logs de Execução  - grafico\_convergencia.pdf}
+\begin{frame}{04  - Experimentos e Resultados}
     \framesubtitle{Evolução das Iterações}
     {\footnotesize\textbf{Instância média selecionada:} \textcolor{GrayMedium}{[Inserir nome da instância]}}\par
     \vspace{0.18cm}
@@ -811,7 +1685,7 @@
         % Rótulos
         \node[left, align=right, font=\scriptsize, text=CharcoalPrimary] at (-0.2, 1.9) {Função\\Objetivo ($Y$)};
         \node[below, font=\scriptsize, text=GrayMedium] at (0.4, -0.15) {Iteração 1};
-        \node[below, font=\scriptsize, text=CharcoalPrimary] at (5.75, -0.15) {\textbf{Iterações ($X$)} --- [Substituir pelo gráfico real]};
+        \node[below, font=\scriptsize, text=CharcoalPrimary] at (5.75, -0.15) {\textbf{Iterações ($X$)}  - [Substituir pelo gráfico real]};
         \node[below, font=\scriptsize, text=GrayMedium] at (10.9, -0.15) {Máx. Iterações};
         % Legenda bem espaçada sem sobreposição
         \draw[BluePrimary, very thick] (4.3, 4.15) -- (4.9, 4.15);
@@ -821,11 +1695,11 @@
     \end{tikzpicture}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 20: ANÁLISE DOS RESULTADOS
-% ------------------------------------------------------------------------------
-\setref{Ref.: Discussão Experimental --- analise\_estatistica.pdf}
-\begin{frame}{04 Experimentos e Resultados}
+ 
+\setref{Ref.: Discussão Experimental  - analise\_estatistica.pdf}
+\begin{frame}{04  - Experimentos e Resultados}
     \framesubtitle{Análise dos Resultados}
     \vspace{0.08cm}
     \begin{columns}[T, onlytextwidth]
@@ -850,11 +1724,11 @@
     \end{columns}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 21: GRÁFICO 2 - GRÁFICO TTT-PLOT
-% ------------------------------------------------------------------------------
-\setref{Ref.: Aiex, Resende \& Ribeiro (2007) --- ttt\_plot\_ref.pdf}
-\begin{frame}{04 Experimentos e Resultados}
+ 
+\setref{Ref.: Aiex, Resende \& Ribeiro (2007)  - ttt\_plot\_ref.pdf}
+\begin{frame}{04  - Experimentos e Resultados}
     \framesubtitle{Gráfico TTT-plot}
     {\footnotesize\textbf{Mesma instância média} \quad\textcolor{BorderSubtle}{|}\quad \textbf{Alvo (target):} \textcolor{GrayMedium}{[Inserir valor alvo]}}\par
     \vspace{0.18cm}
@@ -873,22 +1747,22 @@
         % Rótulos
         \node[left, align=right, font=\scriptsize, text=CharcoalPrimary] at (-0.2, 1.9) {Probabilidade\\Acumulada ($Y$)};
         \node[below, font=\scriptsize, text=GrayMedium] at (0.2, -0.15) {$0\text{s}$};
-        \node[below, font=\scriptsize, text=CharcoalPrimary] at (5.75, -0.15) {\textbf{Tempo até atingir o alvo (s)} --- [Substituir pelo TTT-plot real]};
+        \node[below, font=\scriptsize, text=CharcoalPrimary] at (5.75, -0.15) {\textbf{Tempo até atingir o alvo (s)}  - [Substituir pelo TTT-plot real]};
         \node[below, font=\scriptsize, text=GrayMedium] at (11.2, -0.15) {$t_{\max}$};
     \end{tikzpicture}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 22: SEÇÃO ATUAL 05
-% ------------------------------------------------------------------------------
+ 
 \setref{}
 \sectionsummary{5}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 23: CONCLUSÕES
-% ------------------------------------------------------------------------------
-\setref{Ref.: Síntese Final --- conclusoes\_trabalho.pdf}
-\begin{frame}{05 Conclusões}
+ 
+\setref{Ref.: Síntese Final  - conclusoes\_trabalho.pdf}
+\begin{frame}{05  - Conclusões}
     \framesubtitle{Síntese e Próximos Passos}
     \vspace{0.15cm}
     \begin{itemize}
@@ -900,10 +1774,10 @@
     \end{itemize}
 \end{frame}
 
-% ------------------------------------------------------------------------------
+ 
 % SLIDE 24: OBRIGADO
-% ------------------------------------------------------------------------------
-\setref{Ref.: Referências Principais --- bibliografia\_completa.bib}
+ 
+\setref{Ref.: Referências Principais  - bibliografia\_completa.bib}
 \begin{frame}
     \vspace{0.9cm}
     \centering
