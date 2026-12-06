@@ -105,6 +105,7 @@
                     \item[] \ifnum#1=3{\footnotesize\textcolor{BluePrimary!85}{3.3  -}\ \textcolor{CharcoalPrimary}{Conjunto de Referência}}\else{\footnotesize\textcolor{GrayMedium!55}{3.3  - Conjunto de Referência}}\fi
                     \item[] \ifnum#1=3{\footnotesize\textcolor{BluePrimary!85}{3.4  -}\ \textcolor{CharcoalPrimary}{Geração de Subconjuntos}}\else{\footnotesize\textcolor{GrayMedium!55}{3.4  - Geração de Subconjuntos}}\fi
                     \item[] \ifnum#1=3{\footnotesize\textcolor{BluePrimary!85}{3.5  -}\ \textcolor{CharcoalPrimary}{Combinação}}\else{\footnotesize\textcolor{GrayMedium!55}{3.5  - Combinação}}\fi
+                    \item[] \ifnum#1=3{\footnotesize\textcolor{BluePrimary!85}{3.6  -}\ \textcolor{CharcoalPrimary}{Iteração}}\else{\footnotesize\textcolor{GrayMedium!55}{3.6  - Iteração}}\fi
                 \end{itemize}
             \item[] \ifnum#1=4{\normalsize\bfseries\textcolor{BluePrimary}{04  - Experimentos e Resultados}}\else{\normalsize\textcolor{GrayMedium!65}{04  - Experimentos e Resultados}}\fi
             \item[] \ifnum#1=5{\normalsize\bfseries\textcolor{BluePrimary}{05  - Conclusões}}\else{\normalsize\textcolor{GrayMedium!65}{05  - Conclusões}}\fi
@@ -1286,7 +1287,7 @@
         };
 
         \node[rebbox, below=0.62cm of loop] (reb) {
-            \textcolor{GreenSecondary}{\textbf{Reconstrução (\textit{Rebuild})}}\\[1pt]
+            \textcolor{GreenSecondary}{\textbf{Reconstrução}}\\[1pt]
             {\tiny Mantém $b_1$ e renova $b_2$}
         };
 
@@ -1301,7 +1302,7 @@
             -- (topr -| rs.north) node[midway, above=2pt, font=\tiny\bfseries, text=BluePrimary] {Novas soluções aceitas}
             -- (rs.north);
 
-        % Retorno inferior: estagnou -> Rebuild -> RefSet
+        % Retorno inferior: estagnou -> Reconstrução -> RefSet
         \draw[-{Stealth[length=2mm]}, GrayMedium, thick, rounded corners=4pt]
             (upd.south) |- (reb.east)
             node[pos=0.25, right=3pt, font=\tiny\bfseries, text=GrayMedium] {Estagnou};
@@ -1375,7 +1376,7 @@
 % ------------------------------------------------------------------------------
 \setref{Ref.: Laguna \& Martí (2003); Maquera Sosa, Galvão \& Gandelman (2007).}
 \begin{frame}{3.3 - Conjunto de Referência}
-    \framesubtitle{Atualização Estática e Reconstrução (\textit{Rebuild})}
+    \framesubtitle{Atualização Estática e Reconstrução}
     \begin{columns}[T, onlytextwidth]
         \begin{column}{0.48\textwidth}
             {\small\bfseries\textcolor{BluePrimary}{Atualização Estática}}\par
@@ -1408,7 +1409,7 @@
             \end{itemize}
         \end{column}
         \begin{column}{0.48\textwidth}
-            {\small\bfseries\textcolor{GreenSecondary}{Reconstrução (\textit{Rebuild})}}\par
+            {\small\bfseries\textcolor{GreenSecondary}{Reconstrução}}\par
             \vspace{0.22cm}
             \centering
             \begin{tikzpicture}[
@@ -1531,37 +1532,641 @@
     \end{itemize}
 \end{frame}
  
-% SLIDE 14: PASSO 5 - COMBINAÇÃO E CRITÉRIO DE PARADA
- 
-\setref{Ref.: Autor Fictício G (2021)  - combinacao\_parada.pdf}
-\begin{frame}{3.5  - Combinação e Critério de Parada}
-    \framesubtitle{Combinação de Soluções e Encerramento}
-    \vspace{0.15cm}
+% ------------------------------------------------------------------------------
+% SLIDE 14A: PASSO 5 - VISÃO GERAL DA COMBINAÇÃO
+% ------------------------------------------------------------------------------
+\setref{Ref.: Laguna \& Martí (2003); Potvin \& Bengio (1996); Ropke \& Pisinger (2006).}
+\begin{frame}{3.5 - Combinação}
+    \framesubtitle{Visão Geral da Combinação}
+    \vspace{0.18cm}
     \centering
-    \renewcommand{\arraystretch}{1.35}
-    \small
-    \begin{tabular}{p{0.6cm} p{3.8cm} p{8.4cm}}
-        \toprule
-        \rowcolor{BgSubtle}
-        \textbf{\#} & \textbf{Componente} & \textbf{Descrição Padrão} \\
-        \midrule
-        \textcolor{BluePrimary}{\bfseries 01} & \textbf{Operador de Combinação} & [Texto padrão descrevendo a fusão de soluções.] \\
-        \textcolor{BluePrimary}{\bfseries 02} & \textbf{Pós-processamento} & [Texto padrão sobre a chamada ao método de melhoramento.] \\
-        \textcolor{BluePrimary}{\bfseries 03} & \textbf{Atualização do RefSet} & [Texto padrão sobre atualização estática ou dinâmica.] \\
-        \textcolor{BluePrimary}{\bfseries 04} & \textbf{Critério de Parada} & [Texto padrão sobre limite de iterações ou tempo.] \\
-        \bottomrule
-    \end{tabular}
+    \begin{tikzpicture}[
+        io/.style={
+            rectangle, rounded corners=4pt, draw=BorderSubtle, fill=BgSubtle, thick,
+            text width=1.35cm, minimum height=1.10cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        step1/.style={
+            rectangle, rounded corners=4pt, draw=BluePrimary!70, fill=BluePrimary!7, thick,
+            text width=2.05cm, minimum height=1.18cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        step2/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary!80, fill=GreenSecondary!8, thick,
+            text width=2.05cm, minimum height=1.18cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        check/.style={
+            rectangle, rounded corners=9pt, draw=CharcoalPrimary!65, fill=white, thick,
+            text width=1.35cm, minimum height=0.64cm, align=center, font=\scriptsize\bfseries, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        discard/.style={
+            rectangle, rounded corners=4pt, draw=GrayMedium, fill=GrayMedium!10, thick,
+            text width=2.35cm, minimum height=0.68cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        outbox/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary, fill=GreenSecondary!12, thick,
+            text width=1.65cm, minimum height=1.10cm, align=center, font=\scriptsize\bfseries, text=GreenSecondary,
+            inner sep=3.5pt
+        }
+    ]
+        \node[io] (in) {Par de pais\\$(A, B)$};
+
+        \node[step1, right=0.30cm of in] (s1) {
+            \textcolor{BluePrimary}{\textbf{Herança}}\\[2pt]
+            {\tiny Alterna rotas de $A$ e $B$ (até $K$)}
+        };
+
+        \node[step2, right=0.30cm of s1] (s2) {
+            \textcolor{GreenSecondary}{\textbf{Regret-2}}\\[2pt]
+            {\tiny Reinsere órfãos e empacota sobras}
+        };
+
+        \node[check, right=0.32cm of s2] (chk) {Inédito?};
+
+        \node[outbox, right=0.52cm of chk] (out) {Passo 2\\{\tiny\normalfont\textcolor{CharcoalPrimary}{Reparo e VND}}};
+
+        \node[discard, below=0.62cm of chk] (drop) {
+            \textbf{Descartado}\\
+            {\tiny Igual aos pais ou ao 1º filho}
+        };
+
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (in) -- (s1);
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (s1) -- (s2);
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (s2) -- (chk);
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (chk) -- node[above=1pt, font=\tiny\bfseries, text=GreenSecondary] {Sim} (out);
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (chk) -- node[right=2pt, font=\tiny\bfseries, text=GrayMedium] {Não} (drop);
+    \end{tikzpicture}
+
+    \vspace{0.34cm}
+    \begin{itemize}
+        \small
+        \setlength\itemsep{0.16cm}
+        \item Cada par gera até dois filhos complementares de forma simétrica, iniciando a herança uma vez pelo pai $A$ e outra pelo pai $B$.
+    \end{itemize}
 \end{frame}
 
- 
+
+% ------------------------------------------------------------------------------
+% SLIDE 14B: PASSO 5 - HERANÇA ALTERNADA DE ROTAS
+% ------------------------------------------------------------------------------
+\setref{Ref.: Adaptado de Potvin \& Bengio (1996).}
+\begin{frame}{3.5 - Combinação}
+    \framesubtitle{Herança Alternada de Rotas}
+    \begin{columns}[c, onlytextwidth]
+        \begin{column}{0.46\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.28cm}
+                \item Herda blocos de rotas inteiras alternando entre os dois pais até completar $K$ veículos.
+                \item A cada turno, escolhe a rota com menor sobreposição de clientes e menor custo médio por cliente.
+                \item Clientes já cobertos são removidos da rota herdada, e quem ficar de fora segue como órfão para o Regret-2.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.51\textwidth}
+            \centering
+            \begin{tikzpicture}[
+                pbox/.style={rectangle, rounded corners=3pt, thick, text width=2.25cm, align=left, font=\scriptsize\ttfamily, inner sep=4.5pt},
+                cbox/.style={rectangle, rounded corners=3pt, draw=CharcoalPrimary!65, fill=BgSubtle, thick, text width=4.85cm, align=left, font=\scriptsize\ttfamily, inner sep=5pt},
+                obox/.style={rectangle, rounded corners=3pt, draw=GrayMedium, dashed, fill=white, thick, text width=4.85cm, align=center, font=\scriptsize, text=CharcoalPrimary, inner sep=4.5pt}
+            ]
+                % Pai A e Pai B
+                \node[pbox, draw=BluePrimary, fill=BluePrimary!8] (pa) at (-1.32, 1.55) {
+                    \normalfont\bfseries\textcolor{BluePrimary}{Pai A}\\[2pt]
+                    \textcolor{BluePrimary}{\textbf{R1:}} [1, 2, 3]\\
+                    \textcolor{GrayMedium}{R2: [4, 5, 6]}
+                };
+                \node[pbox, draw=GreenSecondary, fill=GreenSecondary!8] (pb) at (1.32, 1.55) {
+                    \normalfont\bfseries\textcolor{GreenSecondary}{Pai B}\\[2pt]
+                    \textcolor{GreenSecondary}{\textbf{R1:}} [3, 4, 5]\\
+                    \textcolor{GrayMedium}{R2: [1, 2, 6]}
+                };
+
+                % Filho parcial
+                \node[cbox] (ch) at (0, -0.22) {
+                    \normalfont\bfseries\textcolor{CharcoalPrimary}{Rotas herdadas (sem repetições)}\\[3pt]
+                    \textcolor{BluePrimary}{\textbf{Turno 1 (Pai A):}} [1, 2, 3]\\
+                    \textcolor{GreenSecondary}{\textbf{Turno 2 (Pai B):}} [4, 5] {\normalfont\tiny\textcolor{GrayMedium}{(3 já coberto)}}
+                };
+
+                % Órfãos
+                \node[obox] (or) at (0, -1.58) {
+                    \textbf{Órfãos para o Regret-2:} \texttt{[6]}
+                };
+
+                \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (pa.south) -- ([xshift=-1.32cm]ch.north)
+                    node[midway, left=2pt, font=\tiny\bfseries, text=BluePrimary] {1º};
+                \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (pb.south) -- ([xshift=1.32cm]ch.north)
+                    node[midway, right=2pt, font=\tiny\bfseries, text=GreenSecondary] {2º};
+                \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (ch.south) -- (or.north);
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 14C: PASSO 5 - REINSERÇÃO REGRET-2 E EXCEDENTES
+% ------------------------------------------------------------------------------
+\setref{Ref.: Potvin \& Rousseau (1993); Ropke \& Pisinger (2006).}
+\begin{frame}{3.5 - Combinação}
+    \framesubtitle{Reinserção via Regret-2 e Excedentes}
+    \begin{columns}[c, onlytextwidth]
+        \begin{column}{0.41\textwidth}
+            \begin{itemize}
+                \setlength\itemsep{0.26cm}
+                \item Para cada órfão, calcula-se o aumento de distância ao encaixá-lo nas rotas com folga de capacidade.
+                \item Entra primeiro quem teria o maior prejuízo caso perdesse sua melhor rota (2ª menos 1ª opção).
+                \item Se um cliente só couber em uma rota, entra imediatamente; quem não couber nos $K$ veículos segue em rotas extras provisórias para o reparo.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.56\textwidth}
+            \centering
+            {\scriptsize\textcolor{GrayMedium}{Aumento de distância (desvio) para encaixar os órfãos A e B}}\par
+            \vspace{0.10cm}
+            \begin{tikzpicture}[
+                scale=0.96,
+                dep/.style={rectangle, fill=CharcoalPrimary, text=white, minimum size=0.38cm, inner sep=0pt, font=\scriptsize\bfseries},
+                bnode/.style={circle, draw=BluePrimary, fill=white, thick, minimum size=0.22cm, inner sep=0pt},
+                gnode/.style={circle, draw=GreenSecondary, fill=white, thick, minimum size=0.22cm, inner sep=0pt},
+                orfa/.style={circle, draw=CharcoalPrimary, fill=BgSubtle, thick, minimum size=0.46cm, inner sep=0pt, font=\scriptsize\bfseries, text=CharcoalPrimary},
+                orfb/.style={circle, draw=GreenSecondary, fill=GreenSecondary, thick, minimum size=0.46cm, inner sep=0pt, font=\scriptsize\bfseries, text=white}
+            ]
+                % Coordenadas principais
+                \coordinate (D)  at ( 0.00, -1.05);
+                \coordinate (L1) at (-1.55, -0.50);
+                \coordinate (L2) at (-1.20,  0.55);
+                \coordinate (M1) at ( 1.30,  0.55);
+                \coordinate (M2) at ( 1.65, -0.50);
+
+                % Rota R1 (Azul) e Rota R2 (Verde)
+                \draw[BluePrimary!75, thick]    (D) -- (L1) -- (L2) -- (D);
+                \draw[GreenSecondary!75, thick] (D) -- (M2) -- (M1) -- (D);
+
+                \node[dep]   at (D)  {0};
+                \node[bnode] at (L1) {};
+                \node[bnode] at (L2) {};
+                \node[gnode] at (M1) {};
+                \node[gnode] at (M2) {};
+
+                \node[font=\scriptsize\bfseries, text=BluePrimary]    at (-1.85, -0.82) {$R_1$};
+                \node[font=\scriptsize\bfseries, text=GreenSecondary] at ( 1.95, -0.82) {$R_2$};
+
+                % Órfãos A e B
+                \node[orfa] (A) at (-0.08,  0.12) {A};
+                \node[orfb] (B) at (-2.55,  0.55) {B};
+
+                % Opções do Órfão A (perto das duas rotas)
+                \draw[BluePrimary, dashed, thick]    (A) -- (L2) node[midway, above=1pt, font=\tiny\bfseries, text=BluePrimary] {+10};
+                \draw[GreenSecondary, dashed, thick] (A) -- (M1) node[midway, above=1pt, font=\tiny\bfseries, text=GreenSecondary] {+12};
+
+                % Opções do Órfão B (perto de R1, muito longe de R2)
+                \draw[BluePrimary, dashed, thick] (B) -- (L2) node[midway, below=2pt, font=\tiny\bfseries, text=BluePrimary] {+15};
+                \draw[GrayMedium, dashed, thick]  (B) to[bend left=34] node[midway, above=1pt, font=\tiny\bfseries, text=GrayMedium] {+45 (2ª opção)} (M1);
+            \end{tikzpicture}
+
+            \vspace{0.14cm}
+            \begin{tikzpicture}[
+                resbox/.style={rectangle, rounded corners=3pt, thick, text width=2.85cm, align=center, font=\scriptsize, inner sep=4.5pt}
+            ]
+                \node[resbox, draw=BorderSubtle, fill=BgSubtle, text=CharcoalPrimary] (ra) at (-1.62, 0) {
+                    \textbf{Órfão A}\\[2pt]
+                    $12 - 10 = \mathbf{2}$\\
+                    {\tiny\textcolor{GrayMedium}{Pode esperar}}
+                };
+                \node[resbox, draw=GreenSecondary, fill=GreenSecondary!10, text=CharcoalPrimary] (rb) at (1.62, 0) {
+                    \textcolor{GreenSecondary}{\textbf{Órfão B}}\\[2pt]
+                    $45 - 15 = \textcolor{GreenSecondary}{\mathbf{30}}$\\
+                    {\tiny\bfseries\textcolor{GreenSecondary}{Entra 1º em $R_1$}}
+                };
+            \end{tikzpicture}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 15: PASSO 6 - CICLO ITERATIVO E CRITÉRIO DE PARADA (FLUXO COMPLETO)
+% ------------------------------------------------------------------------------
+\setref{Ref.: Laguna \& Martí (2003); Maquera Sosa, Galvão \& Gandelman (2007).}
+\begin{frame}{3.6 - Ciclo Iterativo e Critério de Parada}
+    \framesubtitle{Fluxo Completo do Algoritmo}
+    \vspace{0.10cm}
+    \centering
+    \begin{tikzpicture}[
+        scale=0.92, transform shape,
+        iobox/.style={
+            rectangle, rounded corners=4pt, draw=BorderSubtle, fill=BgSubtle, thick,
+            text width=1.88cm, minimum height=0.86cm, align=center, font=\scriptsize\bfseries, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        initbox/.style={
+            rectangle, rounded corners=4pt, draw=BluePrimary!55, fill=white, thick,
+            text width=1.88cm, minimum height=0.86cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        dec/.style={
+            rectangle, rounded corners=9pt, draw=CharcoalPrimary!70, fill=white, thick,
+            text width=1.95cm, minimum height=0.86cm, align=center, font=\scriptsize\bfseries, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        stepbox/.style={
+            rectangle, rounded corners=4pt, draw=BluePrimary!70, fill=BluePrimary!7, thick,
+            text width=1.88cm, minimum height=0.88cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        rebbox/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary!80, fill=GreenSecondary!8, thick,
+            text width=1.95cm, minimum height=0.86cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        cntyes/.style={
+            rectangle, rounded corners=3pt, draw=GreenSecondary, fill=GreenSecondary!12, thick,
+            text width=2.05cm, minimum height=0.52cm, align=center, font=\scriptsize\ttfamily\bfseries, text=GreenSecondary,
+            inner sep=3pt
+        },
+        cntno/.style={
+            rectangle, rounded corners=3pt, draw=GrayMedium, fill=BgSubtle, thick,
+            text width=2.05cm, minimum height=0.52cm, align=center, font=\scriptsize\ttfamily\bfseries, text=CharcoalPrimary,
+            inner sep=3pt
+        },
+        endbox/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary, fill=GreenSecondary!16, thick,
+            text width=1.95cm, minimum height=0.58cm, align=center, font=\scriptsize\bfseries, text=GreenSecondary,
+            inner sep=3pt
+        }
+    ]
+        % === LINHA 1: FASE INICIAL ===
+        \node[iobox] (inst) at (0.00, 2.85) {Instância\\CVRP};
+
+        \draw[GrayMedium!65, dashed, thick, rounded corners=6pt, fill=BgSubtle!55]
+            (1.90, 2.28) rectangle (10.16, 3.42);
+        \node[fill=white, inner xsep=5pt, font=\tiny\bfseries, text=GrayMedium]
+            at (6.03, 3.42) {Fase Inicial};
+
+        \node[initbox] (idiv) at (3.10, 2.85) {
+            \textcolor{CharcoalPrimary}{\textbf{Geração\\Diversificada}}
+        };
+        \node[initbox] (iimp) at (6.00, 2.85) {
+            \textcolor{CharcoalPrimary}{\textbf{Melhoramento}}
+        };
+        \node[initbox] (irs) at (8.95, 2.85) {
+            \textcolor{CharcoalPrimary}{\textbf{Constrói RefSet}}
+        };
+
+        % === LINHA 2: PORTÃO DE PARES + 1 ITERAÇÃO ===
+        \node[dec] (chkp) at (0.00, 1.05) {Pares inéditos?};
+
+        \draw[BluePrimary!55, dashed, thick, rounded corners=6pt, fill=BluePrimary!3]
+            (1.90, 0.46) rectangle (10.16, 1.64);
+        \node[fill=white, inner xsep=5pt, font=\tiny\bfseries, text=BluePrimary]
+            at (6.03, 1.64) {iteração += 1};
+
+        \node[stepbox] (s5) at (3.10, 1.05) {
+            \textcolor{BluePrimary}{\textbf{Combinação}}
+        };
+        \node[stepbox] (s2) at (6.00, 1.05) {
+            \textcolor{BluePrimary}{\textbf{Melhoramento}}
+        };
+        \node[stepbox] (s3) at (8.95, 1.05) {
+            \textcolor{BluePrimary}{\textbf{Atualiza RefSet}}
+        };
+
+        % === LINHA 3: ESTAGNAÇÃO, CRITÉRIO DE PARADA E RECONSTRUÇÃO ===
+        \node[dec] (chkg) at (8.95, -0.85) {Melhora global?};
+
+        \node[cntyes] (byes) at (5.85, -0.43) {sem\_melhora = 0};
+        \node[cntno]  (bno)  at (5.85, -1.27) {sem\_melhora += 1};
+
+        \node[dec] (chks) at (3.05, -0.85) {
+            Atingiu limite?\\{\tiny\normalfont\textcolor{GrayMedium}{iteração ou sem\_melhora}}
+        };
+
+        \node[rebbox] (reb) at (0.00, -0.85) {
+            \textcolor{GreenSecondary}{\textbf{Reconstrução}}
+        };
+
+        % === LINHA 4: ENCERRAMENTO ===
+        \node[endbox] (stop) at (3.05, -2.05) {Encerra busca};
+
+        % === CONEXÕES: FASE INICIAL ===
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (inst.east) -- (idiv.west);
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (idiv.east) -- (iimp.west);
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick] (iimp.east) -- (irs.west);
+
+        % Transição limpa da Fase Inicial para o Ciclo Iterativo
+        \draw[-{Stealth[length=2mm]}, CharcoalPrimary, thick, rounded corners=4pt]
+            (irs.south) -- (8.95, 2.00) -- (0.00, 2.00) -- (chkp.north);
+
+        % === CONEXÕES: ITERAÇÃO ===
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (chkp.east) -- node[above=1pt, font=\tiny\bfseries, text=BluePrimary] {Sim} (s5.west);
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (s5.east) -- (s2.west);
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (s2.east) -- (s3.west);
+
+        % Fim da iteração -> Checa melhor global
+        \draw[-{Stealth[length=2mm]}, CharcoalPrimary, thick] (s3.south) -- (chkg.north);
+
+        % Melhorou global? -> Zera ou soma sem_melhora
+        \draw[CharcoalPrimary, thick] (chkg.west) -- (7.55, -0.85);
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick, rounded corners=3pt]
+            (7.55, -0.85) -- (7.55, -0.43) -- (byes.east)
+            node[pos=0.45, above=1pt, font=\tiny\bfseries, text=GreenSecondary] {Sim};
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick, rounded corners=3pt]
+            (7.55, -0.85) -- (7.55, -1.27) -- (bno.east)
+            node[pos=0.45, below=1pt, font=\tiny\bfseries, text=GrayMedium] {Não};
+
+        % Merge -> Critério de parada
+        \draw[GrayMedium, thick] (byes.west) -- (4.44, -0.43) -- (4.44, -1.27) -- (bno.west);
+        \draw[-{Stealth[length=2mm]}, CharcoalPrimary, thick] (4.44, -0.85) -- (chks.east);
+
+        % Parada: Sim -> Encerra | Não -> Volta para checar pares
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick]
+            (chks.south) -- node[midway, right=2pt, font=\tiny\bfseries, text=GreenSecondary] {Sim} (stop.north);
+
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick, rounded corners=4pt]
+            (chks.north) -- (3.05, 0.08) -- (0.38, 0.08)
+            node[midway, above=1pt, font=\tiny\bfseries, text=BluePrimary] {Não}
+            -- ([xshift=0.38cm]chkp.south);
+
+        % Sem pares inéditos -> Reconstrução -> Retorna aos pares (ou encerra se convergiu)
+        \draw[-{Stealth[length=2mm]}, GrayMedium, thick]
+            ([xshift=-0.38cm]chkp.south) -- node[midway, left=2pt, font=\tiny\bfseries, text=GrayMedium] {Não} ([xshift=-0.38cm]reb.north);
+
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick, rounded corners=4pt]
+            (reb.west) -- (-1.65, -0.85) -- (-1.65, 1.05)
+            node[pos=0.50, left=2pt, align=right, font=\tiny\bfseries, text=GreenSecondary] {Novos\\pares}
+            -- (chkp.west);
+
+        \draw[-{Stealth[length=2mm]}, GrayMedium, dashed, thick, rounded corners=4pt]
+            (reb.south) -- (0.00, -2.05) -- (stop.west)
+            node[midway, above=1pt, font=\tiny, text=GrayMedium] {Sem inéditas};
+    \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 28A: PASSO 6 - RECONSTRUÇÃO DO REFSET (VISÃO GERAL)
+% (Colocar logo APÓS o slide "Fluxo Completo do Algoritmo")
+% ------------------------------------------------------------------------------
+\setref{Ref.: Laguna \& Martí (2003); Shaw (1998); Ropke \& Pisinger (2006).}
+\begin{frame}{3.6 - Ciclo Iterativo e Critério de Parada}
+    \framesubtitle{Reconstrução do RefSet}
+    \vspace{0.12cm}
+    \centering
+    \begin{tikzpicture}[
+        scale=0.90, transform shape,
+        io/.style={
+            rectangle, rounded corners=4pt, draw=BluePrimary, fill=BluePrimary!10, thick,
+            text width=1.70cm, minimum height=1.18cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=4pt
+        },
+        destbox/.style={
+            rectangle, rounded corners=3pt, draw=BluePrimary!70, fill=BluePrimary!6, thick,
+            text width=2.65cm, minimum height=0.68cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=3.5pt
+        },
+        recbox/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary!80, fill=GreenSecondary!8, thick,
+            text width=2.45cm, minimum height=1.18cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=4pt
+        },
+        outbox/.style={
+            rectangle, rounded corners=4pt, draw=GreenSecondary, fill=GreenSecondary!14, thick,
+            text width=2.55cm, minimum height=1.18cm, align=center, font=\scriptsize, text=CharcoalPrimary,
+            inner sep=4pt
+        }
+    ]
+        \node[io] (el) at (0.00, 0.00) {
+            \textcolor{BluePrimary}{\textbf{Elite ($b_1$)}}\\[2pt]
+            {\tiny Gera $2b$ candidatas}
+        };
+
+        \node[font=\tiny\bfseries, text=GrayMedium] at (3.20, 1.12) {Destruição alternada (taxa de destruição)};
+        \node[destbox] (df) at (3.20,  0.50) {
+            \textcolor{BluePrimary}{\textbf{Por frequência}}\\[1pt]
+            {\tiny Índices pares}
+        };
+        \node[destbox] (dr) at (3.20, -0.50) {
+            \textcolor{BluePrimary}{\textbf{Radial (espacial)}}\\[1pt]
+            {\tiny Índices ímpares}
+        };
+
+        \node[recbox] (rec) at (6.70, 0.00) {
+            \textcolor{GreenSecondary}{\textbf{Regret-2 penalizado}}\\[2pt]
+            {\tiny Evita arestas repetidas}
+        };
+
+        \node[outbox] (out) at (10.10, 0.00) {
+            \textcolor{GreenSecondary}{\textbf{Reparo, VND e Novo $b_2$}}\\[2pt]
+            {\tiny $b_2$ inéditas via Max-Min}
+        };
+
+        \draw[GrayMedium, thick] (el.east) -- (1.35, 0.00);
+        \draw[GrayMedium, thick] (1.35, 0.50) -- (1.35, -0.50);
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (1.35,  0.50) -- (df.west);
+        \draw[-{Stealth[length=2mm]}, BluePrimary, thick] (1.35, -0.50) -- (dr.west);
+
+        \draw[GrayMedium, thick] (df.east) -- (4.98,  0.50);
+        \draw[GrayMedium, thick] (dr.east) -- (4.98, -0.50);
+        \draw[GrayMedium, thick] (4.98, 0.50) -- (4.98, -0.50);
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (4.98, 0.00) -- (rec.west);
+
+        \draw[-{Stealth[length=2mm]}, GreenSecondary, thick] (rec.east) -- (out.west);
+    \end{tikzpicture}
+
+    \vspace{0.26cm}
+    {\scriptsize\textcolor{GrayMedium}{Montagem do lote em rodízio sobre cópias da elite (sem alterar $b_1$)}}\par
+    \vspace{0.10cm}
+    \begin{tikzpicture}[
+        cpar/.style={
+            rectangle, rounded corners=3pt, draw=BluePrimary!65, fill=BluePrimary!6, thick,
+            text width=2.25cm, minimum height=0.78cm, align=center, font=\tiny, text=CharcoalPrimary,
+            inner sep=3pt
+        },
+        cimp/.style={
+            rectangle, rounded corners=3pt, draw=GreenSecondary!75, fill=GreenSecondary!7, thick,
+            text width=2.25cm, minimum height=0.78cm, align=center, font=\tiny, text=CharcoalPrimary,
+            inner sep=3pt
+        }
+    ]
+        \node[cpar] (c0) at (0.00, 0) {
+            \textcolor{BluePrimary}{\textbf{Cand. 0 (par)}}\\[2pt]
+            Cópia $E_1 \rightarrow$ Frequência
+        };
+        \node[cimp, right=0.22cm of c0] (c1) {
+            \textcolor{GreenSecondary}{\textbf{Cand. 1 (ímpar)}}\\[2pt]
+            Cópia $E_2 \rightarrow$ Radial
+        };
+        \node[cpar, right=0.22cm of c1] (c2) {
+            \textcolor{BluePrimary}{\textbf{Cand. 2 (par)}}\\[2pt]
+            Cópia $E_3 \rightarrow$ Frequência
+        };
+        \node[right=0.18cm of c2, font=\small\bfseries, text=GrayMedium] (dots) {$\cdots$};
+        \node[cimp, right=0.18cm of dots, text width=2.15cm] (cn) {
+            \textcolor{GreenSecondary}{\textbf{Cand. $2b{-}1$ (ímpar)}}\\[2pt]
+            Até completar $2b$
+        };
+    \end{tikzpicture}
+
+    \vspace{0.26cm}
+    \noindent\begin{tikzpicture}
+        \node[
+            fill=BgSubtle,
+            text width=\dimexpr\textwidth-0.55cm\relax,
+            inner xsep=0.25cm,
+            inner ysep=0.14cm,
+            font=\scriptsize,
+            text=CharcoalPrimary,
+            anchor=west
+        ] (bar) at (0,0) {Único ponto com sorteio em todo o algoritmo: gera um lote de $2b$ candidatas a partir da elite quando acabam os pares inéditos, renovando $b_2$ sem repetir a varredura polar determinística.};
+        \fill[BluePrimary] (bar.north west) rectangle ([xshift=2.5pt]bar.south west);
+    \end{tikzpicture}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% SLIDE 28B: PASSO 6 - ESTRATÉGIAS DE DESTRUIÇÃO (VISUAL)
+% ------------------------------------------------------------------------------
+\setref{Ref.: Laguna \& Martí (2003); Shaw (1998).}
+\begin{frame}{3.6 - Ciclo Iterativo e Critério de Parada}
+    \framesubtitle{Estratégias de Destruição (Exemplo com 50\% de Remoção)}
+    \vspace{0.08cm}
+    \centering
+    \begin{columns}[T, onlytextwidth]
+        % === ESQUERDA: POR FREQUÊNCIA ===
+        \begin{column}{0.48\textwidth}
+            \centering
+            {\small\bfseries\textcolor{BluePrimary}{Por Frequência de Arestas}}\par
+            \vspace{0.18cm}
+            \begin{tikzpicture}[
+                scale=0.98,
+                dep/.style={rectangle, fill=CharcoalPrimary, text=white, minimum size=0.40cm, inner sep=0pt, font=\scriptsize\bfseries},
+                bkeep/.style={circle, draw=BluePrimary, fill=white, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=BluePrimary},
+                gkeep/.style={circle, draw=GreenSecondary, fill=white, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=GreenSecondary},
+                rem/.style={circle, draw=CharcoalPrimary, dashed, fill=GrayMedium!18, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=GrayMedium}
+            ]
+                \coordinate (D)  at ( 0.00, -0.35);
+                \coordinate (N1) at (-0.45,  0.95);
+                \coordinate (N2) at (-1.65,  0.35);
+                \coordinate (N3) at (-1.15, -0.95);
+                \coordinate (N4) at ( 0.55,  0.95);
+                \coordinate (N5) at ( 1.65,  0.35);
+                \coordinate (N6) at ( 1.15, -0.95);
+
+                % Destaque nas arestas muito repetidas no histórico
+                \draw[BluePrimary!25, line width=5.5pt, line cap=round] (N2) -- (N3);
+                \draw[GreenSecondary!25, line width=5.5pt, line cap=round] (N5) -- (N6);
+
+                % Rotas R1 e R2
+                \draw[BluePrimary!70, thick] (D) -- (N1);
+                \draw[GrayMedium, dashed, thick] (N1) -- (N2);
+                \draw[BluePrimary, line width=1.6pt] (N2) -- (N3);
+                \draw[GrayMedium, dashed, thick] (N3) -- (D);
+
+                \draw[GreenSecondary!70, thick] (D) -- (N4) -- (N5);
+                \draw[GreenSecondary, line width=1.6pt] (N5) -- (N6);
+                \draw[GrayMedium, dashed, thick] (N6) -- (D);
+
+                % Nós
+                \node[dep]   at (D)  {0};
+                \node[bkeep] at (N1) {1};
+                \node[rem]   at (N2) {2};
+                \node[rem]   at (N3) {3};
+                \node[gkeep] at (N4) {4};
+                \node[gkeep] at (N5) {5};
+                \node[rem]   at (N6) {6};
+
+                % Rótulos discretos
+                \node[font=\tiny\bfseries, text=BluePrimary]    at (-1.88, -0.42) {alta freq.};
+                \node[font=\tiny\bfseries, text=GreenSecondary] at ( 1.88, -0.42) {alta freq.};
+                \node[font=\tiny\bfseries, text=BluePrimary]    at (-1.05,  1.10) {$R_1$};
+                \node[font=\tiny\bfseries, text=GreenSecondary] at ( 1.15,  1.10) {$R_2$};
+            \end{tikzpicture}
+            \par\vspace{0.18cm}
+            {\scriptsize\textcolor{CharcoalPrimary}{Remove clientes ligados às arestas mais repetidas no histórico do $\text{RefSet}$.}}
+        \end{column}
+
+        % === DIREITA: RADIAL (ESPACIAL) ===
+        \begin{column}{0.48\textwidth}
+            \centering
+            {\small\bfseries\textcolor{GreenSecondary}{Radial (Espacial)}}\par
+            \vspace{0.18cm}
+            \begin{tikzpicture}[
+                scale=0.98,
+                dep/.style={rectangle, fill=CharcoalPrimary, text=white, minimum size=0.40cm, inner sep=0pt, font=\scriptsize\bfseries},
+                bkeep/.style={circle, draw=BluePrimary, fill=white, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=BluePrimary},
+                gkeep/.style={circle, draw=GreenSecondary, fill=white, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=GreenSecondary},
+                rem/.style={circle, draw=CharcoalPrimary, dashed, fill=GrayMedium!18, thick, minimum size=0.44cm, inner sep=0pt, font=\scriptsize\bfseries, text=GrayMedium},
+                seed/.style={circle, draw=GreenSecondary, dashed, fill=GreenSecondary!25, thick, minimum size=0.46cm, inner sep=0pt, font=\scriptsize\bfseries, text=GreenSecondary}
+            ]
+                \coordinate (D)  at ( 0.00, -0.35);
+                \coordinate (N1) at (-0.45,  0.95);
+                \coordinate (N2) at (-1.65,  0.35);
+                \coordinate (N3) at (-1.15, -0.95);
+                \coordinate (N4) at ( 0.55,  0.95);
+                \coordinate (N5) at ( 1.65,  0.35);
+                \coordinate (N6) at ( 1.15, -0.95);
+
+                % Área do recorte radial ao redor da semente (N4)
+                \fill[GreenSecondary!8] (N4) circle (1.30cm);
+                \draw[GreenSecondary, dashed, thick] (N4) circle (1.30cm);
+
+                % Rotas R1 e R2
+                \draw[GrayMedium, dashed, thick] (D) -- (N1) -- (N2);
+                \draw[BluePrimary!70, thick] (N2) -- (N3) -- (D);
+
+                \draw[GrayMedium, dashed, thick] (D) -- (N4) -- (N5) -- (N6);
+                \draw[GreenSecondary!70, thick] (N6) -- (D);
+
+                % Nós
+                \node[dep]   at (D)  {0};
+                \node[rem]   at (N1) {1};
+                \node[bkeep] at (N2) {2};
+                \node[bkeep] at (N3) {3};
+                \node[seed]  at (N4) {4};
+                \node[rem]   at (N5) {5};
+                \node[gkeep] at (N6) {6};
+
+                % Rótulos discretos
+                \node[font=\tiny\bfseries, text=GreenSecondary] at ( 0.55,  1.45) {semente};
+                \node[font=\tiny\bfseries, text=BluePrimary]    at (-1.65, -0.55) {$R_1$};
+                \node[font=\tiny\bfseries, text=GreenSecondary] at ( 1.65, -0.85) {$R_2$};
+            \end{tikzpicture}
+            \par\vspace{0.18cm}
+            {\scriptsize\textcolor{CharcoalPrimary}{Sorteia um cliente semente e remove seus vizinhos mais próximos no mapa.}}
+        \end{column}
+    \end{columns}
+
+    \vspace{0.26cm}
+    \begin{tikzpicture}
+        % Legenda minimalista centralizada
+        \node[circle, draw=BluePrimary, fill=white, thick, minimum size=0.28cm, inner sep=0pt] (l1) at (0.0, 0) {};
+        \node[right=3pt of l1, font=\tiny, text=CharcoalPrimary] {Cliente mantido};
+
+        \node[circle, draw=CharcoalPrimary, dashed, fill=GrayMedium!18, thick, minimum size=0.28cm, inner sep=0pt] (l2) at (2.8, 0) {};
+        \node[right=3pt of l2, font=\tiny, text=CharcoalPrimary] {Cliente removido};
+
+        \node[circle, draw=GreenSecondary, dashed, fill=GreenSecondary!25, thick, minimum size=0.28cm, inner sep=0pt] (l3) at (5.7, 0) {};
+        \node[right=3pt of l3, font=\tiny, text=CharcoalPrimary] {Semente sorteada};
+    \end{tikzpicture}
+
+    \vspace{0.16cm}
+    \noindent\begin{tikzpicture}
+        \node[
+            fill=BgSubtle,
+            text width=\dimexpr\textwidth-0.55cm\relax,
+            inner xsep=0.25cm,
+            inner ysep=0.13cm,
+            font=\scriptsize,
+            text=CharcoalPrimary,
+            anchor=west
+        ] (bar) at (0,0) {Os clientes removidos voltam via \textbf{Regret-2 penalizado}, que encarece arestas muito frequentes para evitar remontar as mesmas rotas da elite.};
+        \fill[GreenSecondary] (bar.north west) rectangle ([xshift=2.5pt]bar.south west);
+    \end{tikzpicture}
+\end{frame}
+
 % SLIDE 15: SEÇÃO ATUAL 04
- 
 \setref{}
 \sectionsummary{4}
 
- 
 % SLIDE 16: AMBIENTE E INSTÂNCIAS
- 
 \setref{Ref.: CVRPLib  - Augerat et al.; Fisher (base\_instancias.pdf)}
 \begin{frame}{04  - Experimentos e Resultados}
     \framesubtitle{Ambiente e Instâncias}
