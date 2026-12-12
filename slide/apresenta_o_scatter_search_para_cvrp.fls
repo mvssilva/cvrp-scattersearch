@@ -506,6 +506,14 @@ INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Bold-tlf-ts1--base.tfm
 INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Regular-tlf-ts1.tfm
 INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Regular-tlf-ts1.vf
 INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Regular-tlf-ts1--base.tfm
+INPUT C:\MiKTeX\fonts\tfm\public\cm\cmss10.tfm
+INPUT C:\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Italic-tlf-t1.tfm
+INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Italic-tlf-t1.vf
+INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Italic-tlf-t1--base.tfm
+INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Regular-tlf-t1.vf
+INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Regular-tlf-t1--base.tfm
 OUTPUT apresenta_o_scatter_search_para_cvrp.nav
 OUTPUT apresenta_o_scatter_search_para_cvrp.toc
 OUTPUT apresenta_o_scatter_search_para_cvrp.snm
@@ -530,6 +538,8 @@ INPUT C:\MiKTeX\fonts\type1\public\nunito\Nunito-Regular.pfb
 INPUT C:\MiKTeX\fonts\type1\public\nunito\Nunito-Regular.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cmextra\cmex8.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cmextra\cmex8.pfb
+INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi10.pfb
+INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi10.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi5.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi5.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi6.pfb
@@ -538,6 +548,8 @@ INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi7.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi7.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi8.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmmi8.pfb
+INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmss10.pfb
+INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmss10.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmss8.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmss8.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmsy5.pfb
