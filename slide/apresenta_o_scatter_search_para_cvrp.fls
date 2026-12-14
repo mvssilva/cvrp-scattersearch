@@ -412,8 +412,6 @@ INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Bold-tlf-t1.vf
 INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Bold-tlf-t1--base.tfm
 INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Regular-tlf-t1.vf
 INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Regular-tlf-t1--base.tfm
-INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Regular-tlf-t1.vf
-INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Regular-tlf-t1--base.tfm
 INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Bold-tlf-t1.vf
 INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Bold-tlf-t1--base.tfm
 INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Regular-tlf-t1.vf
@@ -432,6 +430,8 @@ INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Bold-tlf-t1--base.tfm
 INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Bold-tlf-t1.tfm
 INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Bold-tlf-t1.vf
 INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Bold-tlf-t1--base.tfm
+INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Regular-tlf-t1.vf
+INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Regular-tlf-t1--base.tfm
 INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Regular-tlf-t1.vf
 INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Regular-tlf-t1--base.tfm
 INPUT C:\MiKTeX\fonts\tfm\public\cm\cmss8.tfm
