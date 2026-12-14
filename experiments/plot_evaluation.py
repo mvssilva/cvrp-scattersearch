@@ -93,6 +93,247 @@ def _run_ttt_worker(args: Tuple[CVRPInstance, int, int, float]) -> dict:
     }
 
 
+def _fmt_pt(value: float, decimals: int = 1) -> str:
+    """Formata número decimal no padrão português (vírgula decimal)."""
+    return f"{value:.{decimals}f}".replace(".", ",")
+
+
+def render_convergence_plot(
+    iters: List[int],
+    costs: List[int],
+    times: List[float],
+    rebs: List[int],
+    bks: int,
+    out_png: Path,
+) -> None:
+    """Renderiza o Gráfico 1 (Evolução das Iterações) integrado ao visual dos slides Beamer."""
+    # Paleta oficial dos slides
+    blue_primary = "#1976D2"
+    green_secondary = "#43A047"
+    charcoal = "#1F2937"
+    gray_medium = "#6B7280"
+    gray_subtle = "#9CA3AF"
+    grid_color = "#E5E7EB"
+
+    best_cost = min(costs)
+    first_best_idx = next(i for i, c in enumerate(costs) if c == best_cost)
+    first_best_iter = iters[first_best_idx]
+    first_best_time = times[first_best_idx]
+
+    # Iterações imediatamente após uma reconstrução do RefSet (até atingir o melhor custo)
+    rebuild_iters = [
+        iters[i]
+        for i in range(1, len(rebs))
+        if rebs[i] > rebs[i - 1] and iters[i] <= first_best_iter
+    ]
+
+    fig, ax = plt.subplots(figsize=(10.5, 4.6), facecolor="white")
+    ax.set_facecolor("white")
+
+    # Marcas discretas das reconstruções do RefSet (apenas até o ótimo)
+    for r_idx, r_it in enumerate(rebuild_iters):
+        ax.axvline(
+            x=r_it,
+            color=gray_subtle,
+            linestyle=":",
+            linewidth=1.1,
+            alpha=0.48,
+            label="Reconstrução do RefSet" if r_idx == 0 else None,
+            zorder=1,
+        )
+
+    # Linha horizontal tracejada do ótimo conhecido
+    ax.axhline(
+        y=bks,
+        color=green_secondary,
+        linestyle="--",
+        linewidth=1.6,
+        label=f"Ótimo conhecido ({bks})",
+        zorder=2,
+    )
+
+    # Curva principal (step post) da melhor solução incumbente
+    ax.step(
+        iters,
+        costs,
+        where="post",
+        color=blue_primary,
+        linewidth=2.2,
+        label="Melhor solução (RefSet)",
+        zorder=3,
+    )
+
+    # Marcadores sutis apenas nos pontos onde houve melhora (exclui o ótimo, destacado em verde)
+    drop_x = [iters[0]] + [
+        iters[i]
+        for i in range(1, len(costs))
+        if costs[i] < costs[i - 1] and iters[i] != first_best_iter
+    ]
+    drop_y = [costs[0]] + [
+        costs[i]
+        for i in range(1, len(costs))
+        if costs[i] < costs[i - 1] and iters[i] != first_best_iter
+    ]
+    ax.scatter(
+        drop_x,
+        drop_y,
+        color=blue_primary,
+        edgecolors="white",
+        linewidths=0.8,
+        s=32,
+        zorder=4,
+    )
+
+    # Destaque no ponto em que o ótimo conhecido foi atingido
+    ax.scatter(
+        [first_best_iter],
+        [best_cost],
+        color=green_secondary,
+        edgecolors="white",
+        linewidths=1.8,
+        s=95,
+        zorder=6,
+    )
+
+    # Identifica a maior queda imediatamente após uma reconstrução (ex.: Iter. 11: 1176 -> 1160)
+    rebuild_drops = [
+        (costs[i - 1] - costs[i], i)
+        for i in range(1, first_best_idx + 1)
+        if rebs[i] > rebs[i - 1] and costs[i] < costs[i - 1]
+    ]
+    y_span = max(10, costs[0] - bks)
+
+    if rebuild_drops:
+        _, jump_idx = max(rebuild_drops, key=lambda item: item[0])
+        jump_it = iters[jump_idx]
+        c_before = costs[jump_idx - 1]
+        c_after = costs[jump_idx]
+        ax.annotate(
+            f"Saída do platô: {c_before} → {c_after}\n(após reconstrução, Iter. {jump_it})",
+            xy=(jump_it, (c_before + c_after) / 2.0),
+            xytext=(jump_it + 6.5, c_before + y_span * 0.06),
+            arrowprops=dict(arrowstyle="->", color=gray_medium, lw=1.1, connectionstyle="arc3,rad=0.12"),
+            fontsize=8.8,
+            color=charcoal,
+            bbox=dict(boxstyle="round,pad=0.32", facecolor="white", edgecolor=grid_color, lw=0.9),
+            zorder=7,
+        )
+
+    # Anotação do ponto ótimo atingido
+    ax.annotate(
+        f"Ótimo: {best_cost} | Iter. {first_best_iter} ({_fmt_pt(first_best_time, 1)} s)",
+        xy=(first_best_iter, best_cost),
+        xytext=(first_best_iter + 1.8, best_cost + y_span * 0.27),
+        arrowprops=dict(
+            arrowstyle="->",
+            color=green_secondary,
+            lw=1.3,
+            shrinkB=6,
+            relpos=(0.08, 0.0),
+            connectionstyle="arc3,rad=0.14",
+        ),
+        fontsize=9.0,
+        fontweight="bold",
+        color=green_secondary,
+        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F4FBF4", edgecolor=green_secondary, lw=1.0),
+        zorder=7,
+    )
+
+    # Indicação discreta da região plana (critério de parada)
+    tail_iters = iters[-1] - first_best_iter
+    if tail_iters >= 10:
+        y_arrow = best_cost + y_span * 0.062
+        x_arrow_start = first_best_iter + 1.4
+        ax.annotate(
+            "",
+            xy=(iters[-1], y_arrow),
+            xytext=(x_arrow_start, y_arrow),
+            arrowprops=dict(arrowstyle="<->", color=gray_subtle, lw=1.0),
+            zorder=5,
+        )
+        ax.text(
+            (x_arrow_start + iters[-1]) / 2.0,
+            y_arrow + y_span * 0.026,
+            f"{tail_iters} iterações sem melhora (critério de parada)",
+            ha="center",
+            va="bottom",
+            fontsize=8.6,
+            color=gray_medium,
+            zorder=5,
+        )
+
+    # Limpeza visual de spines, eixos e grade (apenas horizontal)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color(charcoal)
+    ax.spines["bottom"].set_color(charcoal)
+    ax.spines["left"].set_linewidth(0.9)
+    ax.spines["bottom"].set_linewidth(0.9)
+
+    ax.tick_params(axis="both", colors=charcoal, labelsize=9.5, length=4)
+    ax.set_xlim(0, iters[-1] + 1.5)
+    xticks = [1] + list(range(10, iters[-1] + 1, 10))
+    if iters[-1] not in xticks:
+        xticks.append(iters[-1])
+    ax.set_xticks(xticks)
+    ax.set_ylim(bks - y_span * 0.09, costs[0] + y_span * 0.13)
+    ax.set_xlabel("Iteração", fontsize=10.5, color=charcoal, labelpad=6)
+    ax.set_ylabel("Função Objetivo (Distância Total)", fontsize=10.5, color=charcoal, labelpad=8)
+
+    ax.grid(axis="y", color=grid_color, linestyle="-", linewidth=0.8, alpha=0.9)
+    ax.grid(axis="x", visible=False)
+
+    # Ordem limpa na legenda
+    handles, labels = ax.get_legend_handles_labels()
+    desired_order = [
+        "Melhor solução (RefSet)",
+        f"Ótimo conhecido ({bks})",
+        "Reconstrução do RefSet",
+    ]
+    by_label = dict(zip(labels, handles))
+    ordered_labels = [lbl for lbl in desired_order if lbl in by_label]
+    ordered_handles = [by_label[lbl] for lbl in ordered_labels]
+
+    leg = ax.legend(
+        ordered_handles,
+        ordered_labels,
+        loc="upper right",
+        fontsize=9.0,
+        frameon=True,
+        facecolor="white",
+        edgecolor=grid_color,
+        framealpha=0.96,
+        borderpad=0.55,
+        handlelength=2.2,
+    )
+    leg.get_frame().set_linewidth(0.9)
+    for txt in leg.get_texts():
+        txt.set_color(charcoal)
+
+    fig.tight_layout()
+    fig.savefig(out_png, dpi=300, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def plot_convergence_from_csv(csv_path: Path, out_png: Path) -> None:
+    """Regera o gráfico de convergência diretamente a partir do CSV já salvo."""
+    iters: List[int] = []
+    costs: List[int] = []
+    times: List[float] = []
+    rebs: List[int] = []
+    bks = 0
+
+    with open(csv_path, "r", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            iters.append(int(row["Iteracao"]))
+            costs.append(int(row["Melhor_Custo"]))
+            bks = int(row["BKS"])
+            rebs.append(int(row["Rebuilds"]))
+            times.append(float(row["Tempo_s"]))
+
+    render_convergence_plot(iters, costs, times, rebs, bks, out_png)
+
+
 def plot_convergence(
     inst: CVRPInstance,
     bks: int,
@@ -101,7 +342,7 @@ def plot_convergence(
     out_png: Path,
     out_csv: Path,
 ) -> None:
-    """Gera o Gráfico 1: Evolução das iterações (escadinha) + linha do ótimo (BKS)."""
+    """Salva o CSV da trajetória e gera o Gráfico 1: Evolução das iterações."""
     iters = [row[0] for row in res.history]
     costs = [row[1] for row in res.history]
     times = [row[2] for row in res.history]
@@ -115,94 +356,7 @@ def plot_convergence(
             gap = (c - bks) / bks * 100
             writer.writerow([it, c, bks, round(gap, 4), rb, round(t, 4)])
 
-    # Detecta iterações imediatamente após um rebuild e a primeira iteração que atingiu o melhor final
-    rebuild_iters = [iters[i] for i in range(1, len(rebs)) if rebs[i] > rebs[i - 1]]
-    first_best_idx = next(i for i, c in enumerate(costs) if c == res.best_cost)
-    first_best_iter = iters[first_best_idx]
-    first_best_time = times[first_best_idx]
-
-    fig, ax = plt.subplots(figsize=(10.5, 5.8))
-
-    # Marcadores sutis dos momentos de Rebuild do RefSet
-    for r_idx, r_it in enumerate(rebuild_iters):
-        ax.axvline(
-            x=r_it,
-            color="#9ca3af",
-            linestyle=":",
-            linewidth=0.9,
-            alpha=0.55,
-            label="Reconstrução do RefSet (Rebuild)" if r_idx == 0 else None,
-            zorder=1,
-        )
-
-    # Curva principal em degraus (melhor solução incumbente no RefSet por iteração)
-    ax.step(
-        iters,
-        costs,
-        where="post",
-        color="#1d4ed8",
-        linewidth=2.3,
-        label="Melhor solução obtida (RefSet)",
-        zorder=3,
-    )
-
-    # Destaca os pontos em que houve queda efetiva de custo
-    drop_x = [iters[0]] + [iters[i] for i in range(1, len(costs)) if costs[i] < costs[i - 1]]
-    drop_y = [costs[0]] + [costs[i] for i in range(1, len(costs)) if costs[i] < costs[i - 1]]
-    ax.scatter(drop_x, drop_y, color="#1d4ed8", s=28, zorder=4)
-
-    # Linha horizontal paralela ao eixo X exatamente no valor ótimo (BKS)
-    ax.axhline(
-        y=bks,
-        color="#dc2626",
-        linestyle="--",
-        linewidth=1.8,
-        label=f"Ótimo conhecido (BKS = {bks})",
-        zorder=2,
-    )
-
-    # Destaque no ponto em que o ótimo/melhor final foi atingido
-    ax.scatter(
-        [first_best_iter],
-        [res.best_cost],
-        color="#059669",
-        edgecolors="black",
-        s=90,
-        zorder=5,
-        label=f"Melhor atingido: {res.best_cost} (Iter {first_best_iter}, {first_best_time:.2f}s)",
-    )
-
-    y_span = max(10, costs[0] - bks)
-    ax.annotate(
-        f"Ótimo ({res.best_cost})\nIter {first_best_iter} ({first_best_time:.1f}s)",
-        xy=(first_best_iter, res.best_cost),
-        xytext=(min(iters[-1] - 12, first_best_iter + max(4, len(iters) * 0.08)), res.best_cost + y_span * 0.16),
-        arrowprops=dict(arrowstyle="->", color="#059669", lw=1.4),
-        fontsize=9,
-        fontweight="bold",
-        color="#065f46",
-        bbox=dict(boxstyle="round,pad=0.3", facecolor="#ecfdf5", edgecolor="#059669", alpha=0.95),
-        zorder=6,
-    )
-
-    ax.set_xlim(1, iters[-1])
-    ax.set_ylim(bks - y_span * 0.08, costs[0] + y_span * 0.12)
-    ax.set_xlabel("Iteração", fontsize=11)
-    ax.set_ylabel("Valor da Função Objetivo (Distância Total)", fontsize=11)
-    ax.set_title(
-        f"Evolução das Iterações — Melhor Execução em {inst.name} (Seed {best_seed})\n"
-        f"Init (M1+M2) = {res.init_best_cost} → Iter 1 = {costs[0]} → Final = {res.best_cost} "
-        f"(BKS = {bks} | {len(iters)} iterações | {res.rebuilds_done} rebuilds)",
-        fontsize=11.5,
-        fontweight="bold",
-        pad=10,
-    )
-    ax.grid(True, linestyle="--", alpha=0.3)
-    ax.legend(loc="upper right", fontsize=9, frameon=True, framealpha=0.95)
-
-    fig.tight_layout()
-    fig.savefig(out_png, dpi=300, bbox_inches="tight")
-    plt.close(fig)
+    render_convergence_plot(iters, costs, times, rebs, bks, out_png)
 
 
 def plot_ttt(
@@ -331,6 +485,13 @@ def plot_ttt(
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--replot-convergence":
+        csv_path = Path(sys.argv[2]) if len(sys.argv) > 2 else OUTPUT_DIR / "convergence_B-n57-k7.csv"
+        out_png = Path(sys.argv[3]) if len(sys.argv) > 3 else csv_path.with_suffix(".png")
+        plot_convergence_from_csv(csv_path, out_png)
+        print(f"Gráfico de convergência regerado a partir de {csv_path} -> {out_png}")
+        return
+
     vrp_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(DEFAULT_INSTANCE)
     n_ttt = int(sys.argv[2]) if len(sys.argv) > 2 else N_TTT_RUNS
 

@@ -506,6 +506,9 @@ INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Bold-tlf-ts1--base.tfm
 INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Regular-tlf-ts1.tfm
 INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Regular-tlf-ts1.vf
 INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Regular-tlf-ts1--base.tfm
+INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Regular-tlf-ts1.tfm
+INPUT C:\MiKTeX\fonts\vf\public\nunito\Nunito-Regular-tlf-ts1.vf
+INPUT C:\MiKTeX\fonts\tfm\public\nunito\Nunito-Regular-tlf-ts1--base.tfm
 INPUT C:\MiKTeX\fonts\tfm\public\cm\cmss10.tfm
 INPUT C:\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
 INPUT C:\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
@@ -520,10 +523,10 @@ OUTPUT apresenta_o_scatter_search_para_cvrp.snm
 INPUT apresenta_o_scatter_search_para_cvrp.aux
 INPUT .\apresenta_o_scatter_search_para_cvrp.out
 INPUT .\apresenta_o_scatter_search_para_cvrp.out
-INPUT C:\Users\marco\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi525\ectt0800.pk
-INPUT C:\Users\marco\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi525\ectt0800.pk
 INPUT C:\Users\marco\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi375\ectt0800.pk
 INPUT C:\Users\marco\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi375\ectt0800.pk
+INPUT C:\Users\marco\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi525\ectt0800.pk
+INPUT C:\Users\marco\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi525\ectt0800.pk
 INPUT C:\Users\marco\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt0800.pk
 INPUT C:\Users\marco\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt0800.pk
 INPUT C:\Users\marco\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi450\ectt0800.pk
@@ -560,5 +563,7 @@ INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmsy7.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmsy7.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmsy8.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmsy8.pfb
+INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmsy9.pfb
+INPUT C:\MiKTeX\fonts\type1\public\amsfonts\cm\cmsy9.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\symbols\msam5.pfb
 INPUT C:\MiKTeX\fonts\type1\public\amsfonts\symbols\msam5.pfb

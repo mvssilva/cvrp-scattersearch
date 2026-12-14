@@ -249,64 +249,98 @@ def plot_validated_solution(
     bks: int | None,
     out_path: Path,
 ) -> None:
-    """Plota as rotas validadas usando exclusivamente as coordenadas brutas do .vrp."""
+    """Plota as rotas validadas com visual limpo integrado aos slides Beamer."""
     coords = raw_data["coords"]
     depot = raw_data["depot_id"]
     Q = raw_data["capacity"]
-    name = raw_data["name"]
-    cost = audit["total_raw_cost"]
 
-    cmap = plt.get_cmap("tab10" if len(audit["route_reports"]) <= 10 else "tab20")
-    fig, ax = plt.subplots(figsize=(10, 7.5))
+    # Paleta harmônica ancorada nas cores oficiais dos slides (#1976D2 e #43A047)
+    charcoal = "#1F2937"
+    grid_color = "#E5E7EB"
+    route_palette = [
+        "#1976D2",  # Azul principal (slides)
+        "#43A047",  # Verde secundário (slides)
+        "#E65100",  # Laranja escuro
+        "#7B1FA2",  # Roxo
+        "#00838F",  # Petróleo / ciano escuro
+        "#D81B60",  # Magenta
+        "#8D6E63",  # Marrom suave
+        "#F9A825",  # Âmbar
+        "#3949AB",  # Índigo
+        "#546E7A",  # Azul acinzentado
+    ]
+    fallback_cmap = plt.get_cmap("tab20")
+
+    fig, ax = plt.subplots(figsize=(9.6, 5.4), facecolor="white")
+    ax.set_facecolor("white")
 
     dx, dy = coords[depot]
 
     for i, rep in enumerate(audit["route_reports"]):
-        color = cmap(i % cmap.N)
+        color = route_palette[i] if i < len(route_palette) else fallback_cmap(i % fallback_cmap.N)
         seq = [depot] + rep["customers_orig"] + [depot]
         xs = [coords[nid][0] for nid in seq]
         ys = [coords[nid][1] for nid in seq]
 
         label = (
             f"R{rep['route_num']:02d}: "
-            f"carga={rep['load']:3d}/{Q} | custo={rep['cost']:3d} ({len(rep['customers_orig'])} cli)"
+            f"{rep['load']}/{Q} | custo {rep['cost']} ({len(rep['customers_orig'])} cli.)"
         )
-        ax.plot(xs, ys, "-o", color=color, linewidth=1.7, markersize=5, label=label, zorder=2)
+        ax.plot(
+            xs,
+            ys,
+            "-o",
+            color=color,
+            linewidth=1.9,
+            markersize=4.8,
+            markeredgecolor="white",
+            markeredgewidth=0.6,
+            label=label,
+            zorder=3,
+        )
 
-        # Rótulo discreto com o ID original de cada cliente
-        for cid in rep["customers_orig"]:
-            cx, cy = coords[cid]
-            ax.annotate(
-                str(cid),
-                (cx, cy),
-                textcoords="offset points",
-                xytext=(4, 4),
-                fontsize=7,
-                color="#222222",
-                zorder=4,
-            )
-
-    # Depósito em destaque
-    ax.scatter([dx], [dy], c="crimson", marker="s", s=130, edgecolors="black", linewidths=1.2, zorder=5, label=f"Depósito (ID {depot})")
-
-    gap_str = f" | BKS={bks} (Gap={(cost - bks) / bks * 100:.2f}%)" if bks else ""
-    occ = audit["total_load"] / audit["fleet_capacity"] * 100
-    status = "VÁLIDA" if audit["valid"] else "INVÁLIDA"
-
-    ax.set_title(
-        f"{name} — Auditoria Independente: {status}\n"
-        f"Custo Bruto EUC_2D = {cost}{gap_str} | Ocupação Frota = {occ:.1f}%",
-        fontsize=11,
-        fontweight="bold",
-        pad=12,
+    # Depósito em destaque (quadrado escuro da paleta dos slides)
+    ax.scatter(
+        [dx],
+        [dy],
+        c=charcoal,
+        marker="s",
+        s=125,
+        edgecolors="white",
+        linewidths=1.4,
+        zorder=5,
+        label="Depósito",
     )
-    ax.set_xlabel("Coordenada X")
-    ax.set_ylabel("Coordenada Y")
-    ax.grid(True, linestyle="--", alpha=0.35)
-    ax.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=8, frameon=True)
+
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color(charcoal)
+    ax.spines["bottom"].set_color(charcoal)
+    ax.spines["left"].set_linewidth(0.9)
+    ax.spines["bottom"].set_linewidth(0.9)
+
+    ax.tick_params(axis="both", colors=charcoal, labelsize=9.0, length=4)
+    ax.set_xlabel("Coordenada X", fontsize=10.0, color=charcoal, labelpad=6)
+    ax.set_ylabel("Coordenada Y", fontsize=10.0, color=charcoal, labelpad=6)
+    ax.grid(True, color=grid_color, linestyle="-", linewidth=0.75, alpha=0.85, zorder=0)
+
+    leg = ax.legend(
+        loc="center left",
+        bbox_to_anchor=(1.02, 0.5),
+        fontsize=8.6,
+        frameon=True,
+        facecolor="white",
+        edgecolor=grid_color,
+        framealpha=0.98,
+        borderpad=0.65,
+        labelspacing=0.55,
+    )
+    leg.get_frame().set_linewidth(0.9)
+    for txt in leg.get_texts():
+        txt.set_color(charcoal)
 
     fig.tight_layout()
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 

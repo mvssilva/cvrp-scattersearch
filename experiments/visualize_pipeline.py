@@ -322,6 +322,42 @@ def _compute_axis_bounds(instance: CVRPInstance) -> Tuple[Tuple[float, float], T
     )
 
 
+SLIDE_BLUE = "#1976D2"
+SLIDE_GREEN = "#43A047"
+SLIDE_CHARCOAL = "#1F2937"
+SLIDE_GRAY = "#6B7280"
+SLIDE_GRID = "#E5E7EB"
+SLIDE_ROUTE_PALETTE = [
+    "#1976D2",  # Azul principal
+    "#43A047",  # Verde secundário
+    "#E65100",  # Laranja escuro
+    "#7B1FA2",  # Roxo
+    "#00838F",  # Petróleo
+    "#D81B60",  # Magenta
+    "#8D6E63",  # Marrom suave
+    "#F9A825",  # Âmbar
+    "#3949AB",  # Índigo
+    "#546E7A",  # Cinza azulado
+]
+
+
+def _style_slide_axes(ax, xlim: Tuple[float, float], ylim: Tuple[float, float], title: str) -> None:
+    """Aplica o acabamento visual limpo dos slides Beamer em um eixo."""
+    ax.set_facecolor("white")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color(SLIDE_CHARCOAL)
+    ax.spines["bottom"].set_color(SLIDE_CHARCOAL)
+    ax.spines["left"].set_linewidth(0.85)
+    ax.spines["bottom"].set_linewidth(0.85)
+
+    ax.set_xlim(xlim)
+    ax.set_ylim(ylim)
+    ax.set_title(title, fontsize=9.8, fontweight="bold", color=SLIDE_CHARCOAL, pad=6)
+    ax.grid(True, color=SLIDE_GRID, linestyle="-", linewidth=0.7, alpha=0.85, zorder=0)
+    ax.tick_params(axis="both", colors=SLIDE_GRAY, labelsize=8.0, length=3.5)
+
+
 def _draw_standard_solution(
     ax,
     instance: CVRPInstance,
@@ -334,12 +370,11 @@ def _draw_standard_solution(
     highlight_overflow: bool = False,
     fixed_color: Optional[str] = None,
 ) -> None:
-    """Desenha uma solução do CVRP com estilo limpo e consistente."""
+    """Desenha uma solução do CVRP com estilo limpo integrado aos slides Beamer."""
     coords = instance.coords
     depot = instance.depot
     dx, dy = coords[depot]
     K = instance.num_vehicles
-    show_labels = instance.dimension <= 45
 
     # Raio polar opcional indicando o ângulo de corte do Método 1
     if sweep_angle_deg is not None:
@@ -349,53 +384,57 @@ def _draw_standard_solution(
             [dx, dx + max_r * math.cos(rad)],
             [dy, dy + max_r * math.sin(rad)],
             linestyle=":",
-            color="#374151",
-            linewidth=1.5,
+            color=SLIDE_GRAY,
+            linewidth=1.3,
             zorder=1,
         )
 
-    cmap = plt.get_cmap("tab10" if len(sol.routes) <= 10 else "tab20")
+    fallback_cmap = plt.get_cmap("tab20")
     for idx, route in enumerate(sol.routes):
         if not route.customers:
             continue
         is_extra = highlight_overflow and idx >= K
-        color = "#dc2626" if is_extra else (fixed_color if fixed_color else cmap(idx % cmap.N))
+        if is_extra:
+            color = "#D32F2F"
+        elif fixed_color:
+            color = fixed_color
+        elif idx < len(SLIDE_ROUTE_PALETTE):
+            color = SLIDE_ROUTE_PALETTE[idx]
+        else:
+            color = fallback_cmap(idx % fallback_cmap.N)
+
         ls = "--" if is_extra else "-"
-        lw = 1.9 if not is_extra else 1.6
+        lw = 1.8 if not is_extra else 1.5
 
         seq = [depot] + route.customers + [depot]
         xs = [coords[n][0] for n in seq]
         ys = [coords[n][1] for n in seq]
-        ax.plot(xs, ys, linestyle=ls, marker="o", color=color, linewidth=lw, markersize=4.5, zorder=2)
-
-        if show_labels:
-            for c in route.customers:
-                ax.annotate(
-                    str(c),
-                    (coords[c][0], coords[c][1]),
-                    textcoords="offset points",
-                    xytext=(3, 3),
-                    fontsize=6.5,
-                    color="#374151",
-                    zorder=4,
-                )
+        ax.plot(
+            xs,
+            ys,
+            linestyle=ls,
+            marker="o",
+            color=color,
+            linewidth=lw,
+            markersize=4.4,
+            markeredgecolor="white",
+            markeredgewidth=0.5,
+            zorder=3,
+        )
 
     ax.scatter(
         [dx],
         [dy],
-        c="#111827",
+        c=SLIDE_CHARCOAL,
         marker="s",
-        s=95,
+        s=90,
         edgecolors="white",
-        linewidths=1.2,
+        linewidths=1.3,
         zorder=5,
     )
 
-    ax.set_xlim(xlim)
-    ax.set_ylim(ylim)
-    ax.set_title(f"{title}\n{subtitle}", fontsize=10, fontweight="bold", pad=8)
-    ax.grid(True, linestyle="--", alpha=0.3)
-    ax.tick_params(labelsize=8)
+    full_title = f"{title}\n{subtitle}" if subtitle else title
+    _style_slide_axes(ax, xlim, ylim, full_title)
 
 
 def _draw_combination_child(
@@ -411,45 +450,43 @@ def _draw_combination_child(
 ) -> None:
     """
     Desenha o filho bruto do Método 5 colorindo cada rota por sua origem:
-      - Azul (#1d4ed8): rota herdada do Pai 1
-      - Verde (#059669): rota herdada do Pai 2
-      - Cinza (#6b7280): rota aberta por Regret-2 / overflow
-      - Anel laranja (#d97706): clientes órfãos reinseridos via Regret-2
+      - Azul (#1976D2): rota herdada do Pai 1
+      - Verde (#43A047): rota herdada do Pai 2
+      - Cinza (#6B7280): rota aberta por Regret-2 / overflow
+      - Anel âmbar (#D97706): clientes órfãos reinseridos via Regret-2
     """
     coords = instance.coords
     depot = instance.depot
     dx, dy = coords[depot]
-    show_labels = instance.dimension <= 45
 
     origin_colors = {
-        "P1": "#1d4ed8",
-        "P2": "#059669",
-        "Regret-2": "#6b7280",
+        "P1": SLIDE_BLUE,
+        "P2": SLIDE_GREEN,
+        "Regret-2": SLIDE_GRAY,
     }
 
     for idx, route in enumerate(raw_child.routes):
         if not route.customers:
             continue
         origin = route_origins[idx] if idx < len(route_origins) else "Regret-2"
-        color = origin_colors.get(origin, "#6b7280")
+        color = origin_colors.get(origin, SLIDE_GRAY)
         ls = "--" if origin == "Regret-2" else "-"
 
         seq = [depot] + route.customers + [depot]
         xs = [coords[n][0] for n in seq]
         ys = [coords[n][1] for n in seq]
-        ax.plot(xs, ys, linestyle=ls, marker="o", color=color, linewidth=1.8, markersize=4.5, zorder=2)
-
-        if show_labels:
-            for c in route.customers:
-                ax.annotate(
-                    str(c),
-                    (coords[c][0], coords[c][1]),
-                    textcoords="offset points",
-                    xytext=(3, 3),
-                    fontsize=6.5,
-                    color="#374151",
-                    zorder=5,
-                )
+        ax.plot(
+            xs,
+            ys,
+            linestyle=ls,
+            marker="o",
+            color=color,
+            linewidth=1.8,
+            markersize=4.4,
+            markeredgecolor="white",
+            markeredgewidth=0.5,
+            zorder=3,
+        )
 
     # Destaca todos os clientes órfãos reinseridos pelo Regret-2
     if orphans:
@@ -458,51 +495,63 @@ def _draw_combination_child(
         ax.scatter(
             ox,
             oy,
-            facecolors="#fef3c7",
-            edgecolors="#d97706",
+            facecolors="#FEF3C7",
+            edgecolors="#D97706",
             marker="o",
-            s=85,
-            linewidths=1.8,
+            s=82,
+            linewidths=1.7,
             zorder=4,
         )
 
     ax.scatter(
         [dx],
         [dy],
-        c="#111827",
+        c=SLIDE_CHARCOAL,
         marker="s",
-        s=95,
+        s=90,
         edgecolors="white",
-        linewidths=1.2,
+        linewidths=1.3,
         zorder=6,
     )
 
     legend_handles = [
-        Line2D([0], [0], color="#1d4ed8", lw=2, label="Herdada Pai 1"),
-        Line2D([0], [0], color="#059669", lw=2, label="Herdada Pai 2"),
+        Line2D([0], [0], color=SLIDE_BLUE, lw=2.0, label="Herdada Pai 1"),
+        Line2D([0], [0], color=SLIDE_GREEN, lw=2.0, label="Herdada Pai 2"),
         Line2D(
             [0],
             [0],
             marker="o",
             color="none",
-            markerfacecolor="#fef3c7",
-            markeredgecolor="#d97706",
+            markerfacecolor="#FEF3C7",
+            markeredgecolor="#D97706",
             markeredgewidth=1.6,
-            markersize=7,
-            label=f"Órfãos Regret-2 ({len(orphans)})",
+            markersize=6.8,
+            label="Órfãos Regret-2",
         ),
     ]
-    ax.legend(handles=legend_handles, loc="best", fontsize=7.5, frameon=True, framealpha=0.92)
+    leg = ax.legend(
+        handles=legend_handles,
+        loc="lower center",
+        bbox_to_anchor=(0.68, 0.03),
+        fontsize=7.2,
+        frameon=True,
+        facecolor="white",
+        edgecolor=SLIDE_GRID,
+        framealpha=0.96,
+        borderpad=0.40,
+        labelspacing=0.32,
+        handlelength=1.6,
+    )
+    leg.get_frame().set_linewidth(0.85)
+    for txt in leg.get_texts():
+        txt.set_color(SLIDE_CHARCOAL)
 
-    ax.set_xlim(xlim)
-    ax.set_ylim(ylim)
-    ax.set_title(f"{title}\n{subtitle}", fontsize=10, fontweight="bold", pad=8)
-    ax.grid(True, linestyle="--", alpha=0.3)
-    ax.tick_params(labelsize=8)
+    full_title = f"{title}\n{subtitle}" if subtitle else title
+    _style_slide_axes(ax, xlim, ylim, full_title)
 
 
 def save_pipeline_storyboard(instance: CVRPInstance, trace: dict, out_path: Path) -> None:
-    """Gera a figura 2x2: M1 (Bruta) -> M2 (VND) -> M5 (Combinação) -> Final."""
+    """Gera a figura 2x2 limpa (sem título superior) integrada aos slides Beamer."""
     bks = CVRPLIB_BKS.get(instance.name)
     xlim, ylim = _compute_axis_bounds(instance)
 
@@ -513,22 +562,15 @@ def save_pipeline_storyboard(instance: CVRPInstance, trace: dict, out_path: Path
     raw_sol = init_info["raw_sol"]
     vnd_sol = init_info["vnd_sol"]
 
-    def gap_txt(cost: int) -> str:
-        return f" | Gap={(cost - bks) / bks * 100:.2f}%" if bks else ""
+    fig, axes = plt.subplots(2, 2, figsize=(11.0, 5.2), facecolor="white")
 
-    fig, axes = plt.subplots(2, 2, figsize=(13.5, 10.5))
-
-    # Painel 1: Método 1 (Diversificação)
-    extra_flag = f" | {len(raw_sol.routes)}/{instance.num_vehicles} rotas" if len(raw_sol.routes) > instance.num_vehicles else ""
+    # Painel 1: Método 1 (Varredura Polar)
     _draw_standard_solution(
         axes[0, 0],
         instance,
         raw_sol,
-        title="1. Diversificação — Varredura Polar (Método 1)",
-        subtitle=(
-            f"Corte {init_info['angle_deg']:.1f}° ({init_info['direction']}) | "
-            f"Custo = {raw_sol.total_cost}{gap_txt(raw_sol.total_cost)}{extra_flag}"
-        ),
+        title=f"1. Varredura Polar (Custo: {raw_sol.total_cost})",
+        subtitle="",
         xlim=xlim,
         ylim=ylim,
         sweep_angle_deg=init_info["angle_deg"],
@@ -536,21 +578,17 @@ def save_pipeline_storyboard(instance: CVRPInstance, trace: dict, out_path: Path
     )
 
     # Painel 2: Método 2 (Reparo + VND)
-    drop_m2 = (raw_sol.total_cost - vnd_sol.total_cost) / raw_sol.total_cost * 100
     _draw_standard_solution(
         axes[0, 1],
         instance,
         vnd_sol,
-        title="2. Melhoria Inicial — Reparo + VND (Método 2)",
-        subtitle=(
-            f"Custo = {vnd_sol.total_cost}{gap_txt(vnd_sol.total_cost)} "
-            f"(−{drop_m2:.1f}% sobre M1 | Entra no RefSet)"
-        ),
+        title=f"2. Reparo + VND (Custo: {vnd_sol.total_cost})",
+        subtitle="",
         xlim=xlim,
         ylim=ylim,
     )
 
-    # Painel 3: Método 5 (Combinação no RefSet)
+    # Painel 3: Método 5 (Combinação + Regret-2)
     if comb is not None:
         _draw_combination_child(
             axes[1, 0],
@@ -558,39 +596,30 @@ def save_pipeline_storyboard(instance: CVRPInstance, trace: dict, out_path: Path
             comb["raw_child"],
             comb["route_origins"],
             comb["orphans"],
-            title=f"3. Combinação no RefSet — Rotas + Regret-2 (Iter {comb['iteration']}, {comb['group']})",
-            subtitle=(
-                f"Pais ({comb['parent_1'].total_cost} + {comb['parent_2'].total_cost}) "
-                f"→ Filho bruto = {comb['raw_child'].total_cost} → Pós-VND = {comb['improved_child'].total_cost}"
-            ),
+            title=f"3. Combinação + Regret-2 (Filho: {comb['raw_child'].total_cost})",
+            subtitle="",
             xlim=xlim,
             ylim=ylim,
         )
 
     # Painel 4: Solução Final
-    drop_total = (raw_sol.total_cost - final_sol.total_cost) / raw_sol.total_cost * 100
+    final_tag = (
+        f"Ótimo: {final_sol.total_cost}"
+        if bks is not None and final_sol.total_cost <= bks
+        else f"Custo: {final_sol.total_cost}"
+    )
     _draw_standard_solution(
         axes[1, 1],
         instance,
         final_sol,
-        title="4. Solução Final — Scatter Search + Rebuild",
-        subtitle=(
-            f"Custo = {final_sol.total_cost}{gap_txt(final_sol.total_cost)} "
-            f"(−{drop_total:.1f}% total | {trace['total_iterations']} iterações)"
-        ),
+        title=f"4. Solução Final ({final_tag})",
+        subtitle="",
         xlim=xlim,
         ylim=ylim,
     )
 
-    bks_header = f" | BKS = {bks}" if bks else ""
-    fig.suptitle(
-        f"Evolução de uma Solução no Pipeline Scatter Search — {instance.name}{bks_header}",
-        fontsize=13.5,
-        fontweight="bold",
-        y=0.98,
-    )
-    fig.tight_layout(rect=[0, 0, 1, 0.955])
-    fig.savefig(out_path, dpi=300, bbox_inches="tight")
+    fig.tight_layout(w_pad=1.6, h_pad=1.4)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
